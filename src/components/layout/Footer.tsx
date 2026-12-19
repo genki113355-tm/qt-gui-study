@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
                     シロクマ技術総合ポータル（全ラボの学習記録を集約）
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-0.5">
-                    C++設計・開発自動化・Qt GUI・ソナー音響・Linux/Git・ネスペ・組込みES・AIパスポートの総合学習プラットフォーム
+                    C++設計・開発自動化・Qt GUI・ソナー音響・Linux/Git・NW技術・組込みES・AIパスポートの総合学習プラットフォーム
                   </p>
                 </div>
               </div>
@@ -175,7 +175,7 @@ export const Footer: React.FC = () => {
                 </div>
               </a>
 
-              {/* リンク6: ネスペ直前対策ナビ */}
+              {/* リンク6: ネットワーク技術＆新試験ラボ */}
               <a
                 href="/nw/"
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-sky-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 dark:hover:border-sky-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(14,165,233,0.1)] text-left"
@@ -191,7 +191,7 @@ export const Footer: React.FC = () => {
                       </span>
                     </div>
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-700 dark:group-hover:text-sky-300 transition text-xs font-sans truncate block">
-                      ネスペ直前対策ナビ
+                      NW・新試験ラボ
                     </span>
                     <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
                       午後記述 / DNS / 要点まとめ
@@ -249,6 +249,30 @@ export const Footer: React.FC = () => {
                   </div>
                 </div>
               </a>
+              {/* リンク9: シロクマTech 動画講座・SonarSim */}
+              <a
+                href="/sonarsim/"
+                className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-cyan-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-cyan-400/60 dark:hover:border-cyan-500/30 transition-all duration-300 shadow-sm dark:shadow-lg text-left"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
+                    🎛️
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1 mb-0.5">
+                      <span className="text-xs tracking-wider font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800/80 text-cyan-700 dark:text-cyan-400 border border-slate-200 dark:border-slate-700/50">
+                        SIM / YT
+                      </span>
+                    </div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition text-xs font-sans truncate block">
+                      シロクマTech 動画講座
+                    </span>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                      SonarSim C++98 ＆解説動画
+                    </p>
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
 
@@ -266,8 +290,8 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* プライバシーポリシー */}
-          <div className="pt-4 flex items-center justify-center gap-4 text-xs font-sans">
+          {/* プライバシーポリシー & 公式リンク */}
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-sans">
             <button
               onClick={() => setIsPrivacyModalOpen(true)}
               className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300 underline underline-offset-4 flex items-center gap-1.5 transition cursor-pointer"
@@ -275,6 +299,9 @@ export const Footer: React.FC = () => {
               <Shield className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
               <span>プライバシーポリシー ＆ 技術監修・免責事項</span>
             </button>
+            <a href="/privacy/" className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 underline underline-offset-4">全体ポリシー(/privacy/)</a>
+            <a href="https://www.youtube.com/@sonarsim-lab" target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-rose-600 underline underline-offset-4">▶ YouTube｜シロクマTech</a>
+            <a href="https://x.com/shirokuma_tech" target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-sky-600 underline underline-offset-4">𝕏 @shirokuma_tech</a>
           </div>
 
           <p className="text-slate-500 flex items-center justify-center gap-1 text-xs pt-4 font-mono">

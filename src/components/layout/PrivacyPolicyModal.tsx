@@ -46,10 +46,10 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
           <section className="space-y-2 rounded-2xl bg-slate-50 dark:bg-slate-900/60 p-4 border border-slate-200 dark:border-slate-800">
             <h3 className="text-sm sm:text-base font-bold text-cyan-800 dark:text-cyan-300 flex items-center gap-2">
               <Eye className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-              <span>1. 広告の配信（Google AdSense 等）について</span>
+              <span>1. 広告の配信（Google AdSense・アフィリエイト等）について</span>
             </h3>
             <p>
-              当サイト（シロクマQt×C++ラボ：https://shirokuma-tech.jp/qt/）では、第三者配信の広告サービス「Google AdSense（グーグルアドセンス）」を利用しています。
+              当サイト（シロクマQt×C++ラボ：https://shirokuma-tech.jp/qt/）では、第三者配信の広告サービス「Google AdSense（グーグルアドセンス）」や、A8.net・楽天アフィリエイト・Amazonアソシエイト・プログラム等のアフィリエイトプログラムを利用しています。Amazonのアソシエイトとして、シロクマ技術開発室は適格販売により収入を得ています。
             </p>
             <p>
               Google などの第三者広告配信事業者は、ユーザーの興味に応じた商品やサービスの広告を表示するため、当サイトや他のウェブサイトへのアクセス情報に基づき「Cookie（クッキー）」を使用することがあります。Cookieには氏名、住所、メールアドレス、電話番号などの個人を特定する情報は含まれません。
@@ -60,7 +60,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
                 href="https://adssettings.google.com/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-cyan-400 hover:underline mx-1 font-semibold"
+                className="text-cyan-700 dark:text-cyan-400 hover:underline mx-1 font-semibold"
               >
                 Google 広告設定
               </a>
@@ -69,11 +69,11 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
                 href="https://www.aboutads.info/choices/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-cyan-400 hover:underline mx-1 font-semibold"
+                className="text-cyan-700 dark:text-cyan-400 hover:underline mx-1 font-semibold"
               >
                 www.aboutads.info
               </a>
-              をご参照ください。
+              をご参照ください。全体方針は <a href="/privacy/" className="text-cyan-700 dark:text-cyan-400 hover:underline font-semibold">/privacy/</a> もあわせてご確認ください。
             </p>
           </section>
 
@@ -138,8 +138,8 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
 
           {/* 制定日 */}
           <div className="pt-2 text-right text-xs text-slate-500 font-mono">
-            制定日：2026年9月19日<br />
-            運営者：シロクマQt×C++ラボ 技術編集部
+            制定日：2026年9月19日 / 最終改定日：2026年12月18日<br />
+            運営者：シロクマ技術開発室（シロクマQt×C++ラボ 技術編集部）
           </div>
         </div>
 

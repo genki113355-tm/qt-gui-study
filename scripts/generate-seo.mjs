@@ -10,7 +10,7 @@ const distDir = path.resolve(rootDir, 'dist');
 const baseUrl = 'https://shirokuma-tech.jp/qt';
 const siteTitle = 'シロクマQt×C++ラボ 〜Linuxで動くリアルタイム計器・産業用GUI開発〜';
 const siteDesc = 'Qt/QMLとモダンC++を駆使し、Linux環境で動くリアルタイム波形描画・計器HMIダッシュボードを構築する実践型エンジニアリング学習メディア。';
-const ogImage = `${baseUrl}/images/ogp.jpg`;
+const ogImage = `${baseUrl}/images/characters_mission.jpg`;
 
 async function generateSEO() {
   console.log('🚀 Starting SEO Prerender & Sitemap/Feed Generator...');
@@ -49,7 +49,7 @@ async function generateSEO() {
 
     const pageTitle = `${article.title} | シロクマQt×C++ラボ`;
     const pageDesc = article.seoDescription || `${article.subtitle}。${article.description.slice(0, 130)}...`;
-    const pageUrl = `${baseUrl}/${article.slug}`;
+    const pageUrl = `${baseUrl}/${article.slug}/`;
 
     // 構造化データグラフの構築
     const jsonLdGraph = [
@@ -64,7 +64,7 @@ async function generateSEO() {
         'author': {
           '@type': 'Organization',
           'name': 'シロクマQt×C++ラボ',
-          'url': baseUrl
+          'url': `${baseUrl}/`
         },
         'publisher': {
           '@type': 'Organization',
@@ -139,16 +139,20 @@ async function generateSEO() {
     const initialContent = `
       <div style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: sans-serif; line-height: 1.6; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>${article.badge}</span>
+          <a href="/qt/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>${article.badge}</span>
         </nav>
         <h1 style="font-size: 28px; margin-bottom: 12px; color: #ffffff;">${article.title}</h1>
         <p style="font-size: 18px; color: #38bdf8; margin-bottom: 20px;"><strong>${article.subtitle}</strong></p>
         <p style="font-size: 16px; color: #94a3b8; margin-bottom: 30px;">${article.description}</p>
         <hr style="border: 0; border-top: 1px solid #1e293b; margin: 30px 0;" />
         <div style="background: #040810; padding: 20px; border-radius: 12px; border: 1px solid #0ea5e9;">
-          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">🐻‍❄️ シロクマQt×C++ラボ インタラクティブ学習システム</h2>
-          <p style="color: #cbd5e1;">JavaScriptを実行すると、ブラウザ内インベーダーゲームエミュレータ、メモリマップ可視化、UMLクラス図、対話型解説、理解度クイズが起動します。</p>
-          <p><a href="/#${article.slug}" style="display: inline-block; padding: 10px 20px; background: #0284c7; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">インタラクティブ学習を開始する →</a></p>
+          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">🐻‍❄️ シロクマQt×C++ラボ（Qt 6 / QML / CMake 実践学習）</h2>
+          <p style="color: #cbd5e1;">Qt 6・QML・C++17 による 60fps リアルタイム波形描画・QThread 非同期設計・UDP 通信・AppImage 配布までを、全 13 章のテキストと配布コード（qt-examples.zip）＆ YouTube 解説動画で学べます。</p>
+          <p>
+            <a href="/qt/${article.slug}/" style="display: inline-block; padding: 10px 20px; background: #0284c7; color: white; border-radius: 8px; text-decoration: none; font-weight: bold; margin-right: 10px;">この章を読む →</a>
+            <a href="https://youtu.be/LvvktGpUJok" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 16px; background: #0f172a; color: #34d399; border: 1px solid #10b981; border-radius: 8px; text-decoration: none; font-weight: bold; margin-right: 8px;">🎬 動画 Part 1 ↗</a>
+            <a href="https://youtu.be/SPaCk9WuRZ4" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 16px; background: #0f172a; color: #38bdf8; border: 1px solid #0ea5e9; border-radius: 8px; text-decoration: none; font-weight: bold;">🎬 動画 Part 2 ↗</a>
+          </p>
         </div>
       </div>
     `;
@@ -215,10 +219,41 @@ async function generateSEO() {
 
   console.log(`✅ Successfully prerendered all ${ALL_ARTICLES.length} static HTML pages!`);
 
+  // 2-B. トップページ (dist/index.html) にクローラー向け静的サマリーHTMLを注入
+  {
+    const chapterLinksHtml = ALL_ARTICLES.map((a) => `
+      <li style="margin-bottom: 6px;">
+        <a href="/qt/${a.slug}/" style="color: #38bdf8; text-decoration: none; font-weight: bold;">${escapeHtml(a.title)}</a>
+        <span style="color: #94a3b8; font-size: 13px;"> — ${escapeHtml(a.subtitle)}</span>
+      </li>
+    `).join('');
+
+    const topInitialContent = `
+      <main style="max-width: 960px; margin: 36px auto; padding: 24px; font-family: sans-serif; line-height: 1.7; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
+        <p style="font-size: 12px; font-weight: bold; color: #34d399; margin: 0 0 8px;">シロクマTech // Qt 6 × QML × モダンC++17 実践GUI開発</p>
+        <h1 style="font-size: 28px; color: #ffffff; margin: 0 0 12px;">${escapeHtml(siteTitle)}</h1>
+        <p style="font-size: 15px; color: #cbd5e1; margin: 0 0 20px;">${escapeHtml(siteDesc)} CMake環境構築からシグナル＆スロット、QThread非同期設計、60fpsリアルタイム波形描画、QUdpSocket通信、Linux AppImage配布まで全章テキストと配布ソースコード（qt-examples.zip）＆ YouTube 解説動画で学べます。</p>
+        <section style="margin-bottom: 24px;">
+          <h2 style="font-size: 20px; color: #38bdf8; margin: 0 0 12px;">📚 全カリキュラム・技術ガイド一覧</h2>
+          <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
+            ${chapterLinksHtml}
+          </ul>
+        </section>
+      </main>
+    `;
+
+    const topHtml = baseHtml.replace(
+      /<div id="root"><\/div>/s,
+      `<div id="root">${topInitialContent}</div>`
+    );
+    fs.writeFileSync(indexHtmlPath, topHtml, 'utf8');
+    console.log('✅ Prerendered TOP summary content into dist/index.html');
+  }
+
   // 3. RSS 2.0 フィード (feed.xml) の生成
   const now = new Date().toUTCString();
   const rssItems = ALL_ARTICLES.map((article) => {
-    const link = `${baseUrl}/${article.slug}`;
+    const link = `${baseUrl}/${article.slug}/`;
     return `    <item>
       <title><![CDATA[${article.title}]]></title>
       <link>${link}</link>
@@ -259,7 +294,7 @@ ${rssItems}
       const isGuide = a.category === 'guide' || a.category === 'column';
       const priority = isGuide ? '0.9' : '0.8';
       return `  <url>
-    <loc>${baseUrl}/${a.slug}</loc>
+    <loc>${baseUrl}/${a.slug}/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
@@ -274,7 +309,7 @@ ${sitemapUrls}
 
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
   fs.writeFileSync(path.join(rootDir, 'public', 'sitemap.xml'), sitemapXml, 'utf8');
-  console.log('✅ Generated updated sitemap.xml with 25 articles');
+  console.log(`✅ Generated updated sitemap.xml with ${ALL_ARTICLES.length + 1} URLs`);
 
   console.log('🎉 SEO Generation Finished Successfully!');
 }

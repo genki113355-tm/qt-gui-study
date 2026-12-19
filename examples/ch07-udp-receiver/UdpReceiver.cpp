@@ -1,5 +1,6 @@
 #include "UdpReceiver.h"
 #include <QDebug>
+#include <cstring>
 
 UdpReceiver::UdpReceiver(quint16 port, QObject *parent)
     : QObject(parent), m_socket(new QUdpSocket(this))

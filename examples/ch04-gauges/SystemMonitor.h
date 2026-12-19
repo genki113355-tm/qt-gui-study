@@ -1,6 +1,7 @@
 #pragma once
 #include <QObject>
 #include <QTimer>
+#include <QRandomGenerator>
 
 class SystemMonitor : public QObject
 {
@@ -15,7 +16,7 @@ public:
         // 疑似CPU負荷更新タイマー
         auto timer = new QTimer(this);
         connect(timer, &QTimer::timeout, this, [this]() {
-            int delta = (qrand() % 11) - 5;
+            int delta = QRandomGenerator::global()->bounded(-5, 6);
             updateLoad(qBound(5, m_cpuLoad + delta, 95));
         });
         timer->start(1000);

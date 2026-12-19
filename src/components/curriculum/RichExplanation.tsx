@@ -166,7 +166,7 @@ export const RichExplanation: React.FC<RichExplanationProps> = ({ content }) => 
       renderedElements.push(
         <UmlStateSvgDiagram
           key={`diag-state-${i}`}
-          title="インベーダーゲームの状態遷移図（SVG幾何ベクトル）"
+          title="状態遷移図（SVG幾何ベクトル）"
           subtitle="各状態ノードと、キー入力・被弾・リトライによる双方向遷移パス"
           transitions={[
             { from: "Title", to: "Playing", event: "スペースキー押下" },

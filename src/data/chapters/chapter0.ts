@@ -81,18 +81,18 @@ export const chapter0: Chapter = {
         {
           filename: 'Terminal',
           language: 'bash',
-          description: '以下のコマンドを実行して必要なツール群を一括インストールします。',
-          code: 'sudo apt update\nsudo apt install -y build-essential cmake gdb\nsudo apt install -y qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools\nsudo apt install -y qtdeclarative5-dev qml-module-qtquick-controls2'
+          description: '以下のコマンドを実行して Qt 6 開発用ツール群を一括インストールします（Ubuntu 24.04 では Qt 6.4.2 が導入され、qt-examples.zip の全章がそのままビルド可能です）。',
+          code: 'sudo apt update\nsudo apt install -y build-essential cmake ninja-build gdb\nsudo apt install -y qt6-base-dev qt6-declarative-dev qml6-module-qtquick-controls qml6-module-qtquick-layouts qt6-tools-dev'
         }
       ],
       takeaways: [
         {
-          title: '【コラム】実務でRedHat系（AlmaLinux / Rocky Linux）を使いたい場合',
-          description: '実務のターゲット機器がRedHat系の場合、開発環境もそちらに合わせたいことがあります。Microsoft StoreからAlmaLinux等をWSL2にインストール可能ですが、以下の違いに注意してください。\n\n1. コマンドとパッケージ名の違い: `sudo dnf install gcc-c++ qt5-qtbase-devel qt5-qtdeclarative-devel` のように読み替えます。\n2. Qtバージョンの罠: RedHat系の標準リポジトリはQtが古い(Qt5.9等)ことが多いです。最新のQtを使う場合は「EPELリポジトリ」を追加するか、Qt公式サイトのインストーラー(.run)を使って直接インストールする工夫が必要です。'
+          title: '【コラム】最新の Qt 6.5〜6.8 を使いたい場合 / RedHat 系の場合',
+          description: 'Ubuntu 24.04 標準リポジトリの Qt 6.4.2 でも本講座の `qt-examples.zip` は全章ビルド可能ですが、最新の Qt 6.5+ や Qt Graphs を使いたい場合は `aqtinstall`（`pip install aqtinstall`）または Qt 公式オンラインインストーラをご利用ください。AlmaLinux / Rocky Linux の場合は `sudo dnf install gcc-c++ cmake ninja-build qt6-qtbase-devel qt6-qtdeclarative-devel` に読み替えます。'
         },
         {
           title: '【重要コラム】実務における Qt 5 と Qt 6 の違い・移行ポイント',
-          description: '本カリキュラムではUbuntu標準リポジトリで最も安定して導入できる Qt 5.15系 を基準に解説していますが、実務で最新の Qt 6 を扱う場合もアーキテクチャの根幹は共通です。以下の違いだけ頭に入れておけばスムーズに移行できます。\n\n1. **CMakeターゲット名**: Qt5では `Qt5::Widgets Qt5::Quick` と書きますが、Qt6では `Qt6::Widgets Qt6::Quick`（または `Qt::Widgets`）と記述します。\n2. **QMLのバージョン記述**: Qt5では `import QtQuick 2.15` のように明示しますが、Qt6ではバージョン番号を省略した `import QtQuick` が標準になります。\n3. **グラフィックスAPI**: Qt5はOpenGLが主軸でしたが、Qt6ではVulkan/Metal/DirectXを抽象化する「RHI (Rendering Hardware Interface)」が導入され、より高効率にGPUを活用できます。'
+          description: '本カリキュラムおよび配布サンプル（`qt-examples.zip`）は **Qt 6（6.4+ / C++17）** を基準に解説していますが、保守現場で Qt 5.15 系を扱う場合もアーキテクチャの根幹は共通です。以下の違いを押さえておけば相互に行き来できます。\n\n1. **CMakeターゲット名**: Qt 6 では `Qt6::Widgets Qt6::Quick` と `qt_standard_project_setup()` を使いますが、Qt 5 では `Qt5::Widgets Qt5::Quick`＋`set(CMAKE_AUTOMOC ON)` と記述します。\n2. **QMLのバージョン記述**: Qt 6 ではバージョン番号を省略した `import QtQuick` が標準ですが、Qt 5 では `import QtQuick 2.15` のように明示します。\n3. **グラフィックスAPI**: Qt 5 は OpenGL が主軸でしたが、Qt 6 では Vulkan/Metal/DirectX を抽象化する「RHI (Rendering Hardware Interface)」が導入され、より高効率に GPU を活用できます。'
         }
       ]
     },
@@ -123,8 +123,8 @@ export const chapter0: Chapter = {
         {
           filename: 'CMakeLists.txt',
           language: 'cmake',
-          description: 'Qt5をリンクし、自動でMOC（Meta-Object Compiler）を走らせるCMake設定',
-          code: 'cmake_minimum_required(VERSION 3.10)\nproject(QtDashboard VERSION 1.0.0 LANGUAGES CXX)\n\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\n# QtのMOC, RCC, UICを自動化\nset(CMAKE_AUTOMOC ON)\nset(CMAKE_AUTORCC ON)\nset(CMAKE_AUTOUIC ON)\n\n# Qt5の必要なモジュールを検索\nfind_package(Qt5 COMPONENTS Widgets Quick REQUIRED)\n\nadd_executable(QtDashboard\n    main.cpp\n)\n\ntarget_link_libraries(QtDashboard\n  PRIVATE Qt5::Widgets Qt5::Quick\n)'
+          description: 'Qt 6 をリンクし、qt_standard_project_setup() で MOC/RCC/UIC を自動化するモダン CMake 設定',
+          code: 'cmake_minimum_required(VERSION 3.20)\nproject(QtDashboard VERSION 1.0.0 LANGUAGES CXX)\n\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\n# Qt 6 の必要なモジュールを検索（Ubuntu 24.04 の 6.4.2 以降で動作）\nfind_package(Qt6 6.4 REQUIRED COMPONENTS Widgets Quick)\nqt_standard_project_setup()\n\nqt_add_executable(QtDashboard\n    main.cpp\n)\n\ntarget_link_libraries(QtDashboard\n  PRIVATE Qt6::Widgets Qt6::Quick\n)'
         },
         {
           filename: 'main.cpp',

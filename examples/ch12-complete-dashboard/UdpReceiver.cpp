@@ -1,4 +1,5 @@
 #include "UdpReceiver.h"
+#include <cstring>
 #include <QNetworkDatagram>
 #include <QDebug>
 
@@ -30,17 +31,20 @@ void UdpReceiver::onReadyRead() {
             continue;
         }
 
-        const auto *pkt = reinterpret_cast<const SensorPacket*>(data.constData());
-        if (pkt->magic != 0x51545F36) {
+        SensorPacket pkt{};
+        std::memcpy(&pkt, data.constData(), sizeof(SensorPacket));
+        if (pkt.magic != 0x51545F36u) {
             continue;
         }
 
-        emit dataReceived(pkt->temperature, pkt->pressure, pkt->waveformValue);
+        emit dataReceived(pkt.temperature, pkt.pressure, pkt.waveformValue);
 
-        if (pkt->temperature > 85.0f) {
-            emit alarmTriggered("CRITICAL", QString("温度危険レベル超過: %1 ℃").arg(pkt->temperature, 0, 'f', 1));
-        } else if (pkt->temperature > 70.0f) {
-            emit alarmTriggered("WARNING", QString("温度上昇注意: %1 ℃").arg(pkt->temperature, 0, 'f', 1));
+        if (pkt.temperature > 85.0f) {
+            emit alarmTriggered("CRITICAL", QString("温度危険レベル超過: %1 ℃").arg(pkt.temperature, 0, 'f', 1));
+        } else if (pkt.temperature > 70.0f) {
+            emit alarmTriggered("WARNING", QString("温度上昇注意: %1 ℃").arg(pkt.temperature, 0, 'f', 1));
+        } else {
+            emit alarmTriggered("NORMAL", QString("システム正常稼働中 (%1 ℃)").arg(pkt.temperature, 0, 'f', 1));
         }
     }
 }

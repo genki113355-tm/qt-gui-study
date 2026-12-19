@@ -1,36 +1,40 @@
-#include <QApplication>
+#include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QThread>
-#include <QTimer>
 #include "WaveformItem.h"
 #include "UdpReceiver.h"
 
-int main(int argc, char *argv[]) {
-    QApplication app(argc, argv);
+using namespace Qt::StringLiterals;
 
-    QQmlApplicationEngine engine;
+int main(int argc, char *argv[]) {
+    QGuiApplication app(argc, argv);
 
     // UDP受信用ワーカースレッドの構築
-    QThread *netThread = new QThread(&app);
-    UdpReceiver *udpReceiver = new UdpReceiver(9000);
-    udpReceiver->moveToThread(netThread);
+    QThread netThread;
+    auto *udpReceiver = new UdpReceiver(9000);
+    udpReceiver->moveToThread(&netThread);
 
-    QObject::connect(netThread, &QThread::started, udpReceiver, &UdpReceiver::startListening);
-    QObject::connect(netThread, &QThread::finished, udpReceiver, &QObject::deleteLater);
+    QObject::connect(&netThread, &QThread::started, udpReceiver, &UdpReceiver::startListening);
+    QObject::connect(&netThread, &QThread::finished, udpReceiver, &UdpReceiver::deleteLater);
 
-    netThread->start();
+    int ret = 0;
+    {
+        QQmlApplicationEngine engine;
+        engine.rootContext()->setContextProperty("udpReceiver", udpReceiver);
+        netThread.start();
 
-    const QUrl url(u"qrc:/qt/qml/TelemetryDashboard/DashboardMain.qml"_s);
-    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
-        &app, []() { QCoreApplication::exit(-1); },
-        Qt::QueuedConnection);
-    engine.load(url);
+        const QUrl url(u"qrc:/qt/qml/TelemetryDashboard/DashboardMain.qml"_s);
+        QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
+            &app, []() { QCoreApplication::exit(-1); },
+            Qt::QueuedConnection);
+        engine.load(url);
 
-    int ret = app.exec();
+        ret = app.exec();
+    }
 
-    netThread->quit();
-    netThread->wait();
+    netThread.quit();
+    netThread.wait();
 
     return ret;
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include <QObject>
 #include <QUdpSocket>
 #include <QTimer>

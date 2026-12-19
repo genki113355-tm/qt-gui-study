@@ -177,7 +177,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={schoolBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
             >
               <img
@@ -202,7 +202,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={schoolBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors flex items-center justify-between gap-1"
             >
               <span>{schoolBanner.name}</span>
@@ -232,7 +232,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={careerBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
             >
               <img
@@ -257,7 +257,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={careerBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center justify-between gap-1"
             >
               <span>{careerBanner.name}</span>
@@ -287,7 +287,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={onstudyBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
             >
               <img
@@ -312,7 +312,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={onstudyBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center justify-between gap-1"
             >
               <span>{onstudyBanner.name}</span>
@@ -342,7 +342,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={travelBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
             >
               <img
@@ -367,7 +367,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <a
               href={travelBanner.linkUrl}
               target="_blank"
-              rel="nofollow noopener noreferrer"
+              rel="nofollow sponsored noopener noreferrer"
               className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center justify-between gap-1"
             >
               <span>{travelBanner.name}</span>
@@ -398,8 +398,8 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             href="/nw/"
             className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-500/50 hover:bg-emerald-50/50 dark:hover:bg-slate-700/50 transition-colors text-slate-700 dark:text-slate-300"
           >
-            <span className="font-semibold">🌐 ネスペ特訓ラボ</span>
-            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-mono">午後記述 ➔</span>
+            <span className="font-semibold">🌐 NW・新試験ラボ</span>
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-mono">NW技術 ➔</span>
           </a>
           <a
             href="/sonar/"

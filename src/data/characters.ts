@@ -22,7 +22,7 @@ export const CHARACTERS: Record<CharacterId, CharacterInfo> = {
     borderColor: 'border-cyan-500/30',
     badgeBg: 'bg-cyan-500/20',
     badgeText: 'text-cyan-300 border border-cyan-500/30',
-    description: 'ネイビーの制服を着た歴戦のC++アーキテクト。司令室のレーダーでスパゲティコードを探知し、オブジェクト指向の規律で宇宙インベーダーを迎撃する。'
+    description: 'ネイビーの制服を着た歴戦のC++アーキテクト。オブジェクト指向とマルチスレッド設計で堅牢な Linux/Qt 産業用 GUI・HMI を構築する。'
   },
   penguin: {
     id: 'penguin',

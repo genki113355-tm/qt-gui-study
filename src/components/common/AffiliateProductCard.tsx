@@ -61,7 +61,7 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
           <a
             href={rakutenUrl}
             target="_blank"
-            rel="nofollow noopener noreferrer"
+            rel="nofollow sponsored noopener noreferrer"
             className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#bf0000] hover:bg-[#a60000] text-white text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
@@ -72,7 +72,7 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
           <a
             href={amazonUrl}
             target="_blank"
-            rel="nofollow noopener noreferrer"
+            rel="nofollow sponsored noopener noreferrer"
             className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#ff9900] hover:bg-[#e68a00] text-slate-950 text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
           >
             <Box className="w-3.5 h-3.5 shrink-0" />

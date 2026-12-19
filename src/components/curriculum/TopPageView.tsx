@@ -186,6 +186,110 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         </div>
       </section>
 
+      {/* 🎬 YouTube ずんだもん解説動画セクション（全 2 本・12 話完全連動） */}
+      <section aria-label="YouTube 解説動画" className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#071521] to-slate-900 border border-cyan-500/40 p-6 sm:p-8 shadow-xl text-white space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold mb-2">
+              <span>🎬</span>
+              <span>YOUTUBE 解説動画連動 • 全 12 話チャプター付き</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-white leading-snug">
+              ずんだもん解説動画で 16 分で全体像をつかむ
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              本サイトの全 12 章＆配布コード（<code className="text-cyan-300">qt-examples.zip</code>）に対応した解説動画 2 本を YouTube で無料公開中！
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs font-mono">
+            <a
+              href="https://youtu.be/wCk7bgxBAis"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/40 font-bold transition-colors"
+            >
+              関連：モダン C++ 動画（全8話）↗
+            </a>
+            <a
+              href="https://shirokuma-tech.jp/sonarsim/"
+              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-600 font-bold transition-colors"
+            >
+              SonarSim 動画講座へ →
+            </a>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <a
+            href="https://youtu.be/LvvktGpUJok"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-2xl bg-slate-950/80 border border-emerald-500/35 hover:border-emerald-400 overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 shadow-lg"
+          >
+            <div className="w-full aspect-video relative shrink-0 bg-slate-900 overflow-hidden">
+              <img
+                src="https://i.ytimg.com/vi/LvvktGpUJok/maxresdefault.jpg"
+                onError={(e) => {
+                  e.currentTarget.src = 'https://i.ytimg.com/vi/LvvktGpUJok/hqdefault.jpg';
+                }}
+                alt="Qt 6 × C++17 リアルタイム GUI 実践 Part 1（Q01〜Q06）"
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-black/85 text-white font-mono text-xs font-bold">8:00 • 全6話</span>
+            </div>
+            <div className="p-4 sm:p-5 flex flex-col justify-between gap-3 flex-1">
+              <div>
+                <span className="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-1.5">
+                  Part 1 / Q01〜Q06（基礎〜60fps 波形）
+                </span>
+                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                  Qt 6 × C++17 で 60fps リアルタイム GUI を作る！QML・MVVM・QThread 入門
+                </h3>
+              </div>
+              <span className="text-xs sm:text-sm font-mono font-bold text-emerald-300 flex items-center gap-1 whitespace-nowrap">
+                <span>▶ YouTube で視聴する</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </a>
+
+          <a
+            href="https://youtu.be/SPaCk9WuRZ4"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-2xl bg-slate-950/80 border border-cyan-500/35 hover:border-cyan-400 overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 shadow-lg"
+          >
+            <div className="w-full aspect-video relative shrink-0 bg-slate-900 overflow-hidden">
+              <img
+                src="https://i.ytimg.com/vi/SPaCk9WuRZ4/maxresdefault.jpg"
+                onError={(e) => {
+                  e.currentTarget.src = 'https://i.ytimg.com/vi/SPaCk9WuRZ4/hqdefault.jpg';
+                }}
+                alt="Qt 6 通信・テスト・AppImage 配布まで完結 Part 2（Q07〜Q12）"
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-black/85 text-white font-mono text-xs font-bold">8:10 • 全6話</span>
+            </div>
+            <div className="p-4 sm:p-5 flex flex-col justify-between gap-3 flex-1">
+              <div>
+                <span className="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 mb-1.5">
+                  Part 2 / Q07〜Q12（通信〜AppImage 完結）
+                </span>
+                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                  Qt 6 通信・テスト・AppImage 配布まで完結！QUdpSocket・perf・統合
+                </h3>
+              </div>
+              <span className="text-xs sm:text-sm font-mono font-bold text-cyan-300 flex items-center gap-1 whitespace-nowrap">
+                <span>▶ YouTube で視聴する</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
       {/* Introduction / Overview Section (折りたたみ整理) */}
       <details className="rounded-3xl bg-white/95 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden group">
         <summary className="list-none cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-sky-50/50 dark:hover:bg-slate-900/60 transition-colors">
@@ -251,9 +355,9 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <div>
                 <h4 className="font-bold text-slate-900 dark:text-slate-200 mb-2 border-b border-slate-200 dark:border-slate-800 pb-1">・検証済み環境</h4>
                 <ul className="space-y-1 text-slate-600 dark:text-slate-400 font-mono text-xs sm:text-sm">
-                  <li>・OS: <span className="text-slate-900 dark:text-slate-200 font-semibold">Linux (Ubuntu 22.04 LTS 等)</span></li>
+                  <li>・OS: <span className="text-slate-900 dark:text-slate-200 font-semibold">Linux (Ubuntu 24.04 / 22.04 LTS 等)</span></li>
                   <li>・Language / Build: <span className="text-slate-900 dark:text-slate-200 font-semibold">C++17 / CMake</span></li>
-                  <li>・Library: <span className="text-slate-900 dark:text-slate-200 font-semibold">Qt 5.15+ (Qt 6 Compatible)</span></li>
+                  <li>・Library: <span className="text-slate-900 dark:text-slate-200 font-semibold">Qt 6.4+ (CMake / Qt Quick)</span></li>
                 </ul>
               </div>
               <div>
@@ -309,10 +413,16 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
       {/* メルマガ＆推奨教材セクション */}
       <NewsletterSection />
 
-      {/* おすすめ学習リソース ＆ スクール（PR） */}
-      <section className="pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
-        <AffiliatePromoBanner defaultCategory="school" limit={3} showTabs={true} />
-      </section>
+      {/* おすすめ学習リソース ＆ スクール（折りたたみ） */}
+      <details className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 shadow-sm overflow-hidden group">
+        <summary className="list-none cursor-pointer px-4 py-3.5 flex items-center justify-between text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 select-none">
+          <span>📚 おすすめ学習リソース・ITスクール [PR]</span>
+          <span className="text-xs text-cyan-700 dark:text-cyan-400">表示 ▼</span>
+        </summary>
+        <div className="p-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <AffiliatePromoBanner defaultCategory="school" limit={3} showTabs={true} className="!my-2" />
+        </div>
+      </details>
 
     </div>
   );

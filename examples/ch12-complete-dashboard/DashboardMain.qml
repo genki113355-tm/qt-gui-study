@@ -14,14 +14,35 @@ ApplicationWindow {
     property real currentTemp: 24.5
     property real currentPressure: 101.3
     property string alertLevel: "NORMAL"
-    property string alertText: "システム正常稼働中"
+    property string alertText: "UDP ポート 9000 待機中（デモ波形表示中）"
+    property bool hasUdpStream: false
+
+    Connections {
+        target: udpReceiver
+        function onDataReceived(temp, pressure, waveVal) {
+            rootWindow.hasUdpStream = true
+            rootWindow.currentTemp = temp
+            rootWindow.currentPressure = pressure
+            waveformDisplay.addDataPoint(waveVal)
+            waveformDisplay.update()
+        }
+        function onAlarmTriggered(level, message) {
+            rootWindow.alertLevel = level
+            rootWindow.alertText = message
+        }
+        function onConnectionLost() {
+            rootWindow.hasUdpStream = false
+            rootWindow.alertLevel = "WARNING"
+            rootWindow.alertText = "UDP 通信途絶検知（デモ波形フォールバック）"
+        }
+    }
 
     Timer {
         interval: 16 // 60fps
-        running: true
+        running: !rootWindow.hasUdpStream
         repeat: true
         onTriggered: {
-            // デモ用波形サンプリング
+            // UDP 未受信時のみのデモ用波形サンプリング
             let t = Date.now() / 150.0;
             let val = Math.sin(t) * 0.7 + (Math.random() - 0.5) * 0.2;
             waveformDisplay.addDataPoint(val);
@@ -49,11 +70,18 @@ ApplicationWindow {
 
             Item { Layout.fillWidth: true }
 
+            Text {
+                text: alertText
+                color: "#94a3b8"
+                font.pixelSize: 12
+                font.family: "monospace"
+            }
+
             Rectangle {
                 width: 140
                 height: 36
                 radius: 18
-                color: alertLevel === "CRITICAL" ? "#ef4444" : "#10b981"
+                color: alertLevel === "CRITICAL" ? "#ef4444" : (alertLevel === "WARNING" ? "#f59e0b" : "#10b981")
 
                 Text {
                     anchors.centerIn: parent

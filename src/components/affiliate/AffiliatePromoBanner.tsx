@@ -258,7 +258,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
                 <a
                   href={banner.linkUrl}
                   target="_blank"
-                  rel="nofollow noopener noreferrer"
+                  rel="nofollow sponsored noopener noreferrer"
                   className="block w-[300px] max-w-full h-[250px] flex items-center justify-center"
                 >
                   <img
@@ -290,7 +290,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
                   <a
                     href={banner.linkUrl}
                     target="_blank"
-                    rel="nofollow noopener noreferrer"
+                    rel="nofollow sponsored noopener noreferrer"
                     className="text-cyan-700 dark:text-cyan-400 hover:underline flex items-center gap-1 font-bold"
                   >
                     <span>公式サイトを見る</span>

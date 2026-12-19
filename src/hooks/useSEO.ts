@@ -21,7 +21,7 @@ export const useSEO = ({ currentSlug, chapter }: UseSEOProps) => {
       : chapter.seoDescription || `${chapter.subtitle}。${chapter.description.slice(0, 120)}...`;
     const pageUrl = currentSlug === 'top' || !chapter
       ? `${baseUrl}/`
-      : `${baseUrl}/${chapter.slug}`;
+      : `${baseUrl}/${chapter.slug}/`;
 
     document.title = pageTitle;
 
@@ -84,7 +84,7 @@ export const useSEO = ({ currentSlug, chapter }: UseSEOProps) => {
           'author': {
             '@type': 'Organization',
             'name': 'シロクマQt×C++ラボ',
-            'url': baseUrl
+            'url': `${baseUrl}/`
           },
           'publisher': {
             '@type': 'Organization',

@@ -16,7 +16,7 @@ public:
     explicit WaveformItem(QQuickItem *parent = nullptr);
 
     void paint(QPainter *painter) override;
-    void addDataPoint(float value);
+    Q_INVOKABLE void addDataPoint(float value);
 
     QColor lineColor() const { return m_lineColor; }
     void setLineColor(const QColor &color);

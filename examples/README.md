@@ -1,6 +1,6 @@
 # シロクマQt×C++ラボ サンプルコード一覧
 
-本ディレクトリには、Webサイト「シロクマQt×C++ラボ（https://shirokuma-tech.jp/qt/）」で解説されている全章の実機ビルド可能なQt 6 / CMakeプロジェクトが収録されています。
+本ディレクトリには、Webサイト「シロクマQt×C++ラボ（https://shirokuma-tech.jp/qt/）」で解説されている全 13 章（準備編＋第 1〜12 章）の Qt 6 / CMake プロジェクトが収録されています。
 
 ---
 
@@ -8,26 +8,26 @@
 
 | ディレクトリ | 章・内容 | 技術スタック |
 | :--- | :--- | :--- |
-| **`ch00-env-setup/`** | 🔰 準備編：開発環境セットアップ | Qt 6.5+, CMake, Ninja, C++17 |
+| **`ch00-env-setup/`** | 🔰 準備編：開発環境セットアップ | Qt 6.4+, CMake, Ninja, C++17 |
 | **`ch01-qml-basics/`** | 第1章：Qt/QMLクイックスタート | QML宣言型シーングラフ, C++ハイブリッド |
-| **`ch02-signals-slots/`** | 第2章：シグナル＆スロット基礎 | 新旧connect構文, 型安全ポインタ, MOC |
-| **`ch03-data-binding/`** | 第3章：C++とQMLのデータバインディング | `Q_PROPERTY`, `Q_INVOKABLE`, ViewModel |
-| **`ch04-custom-components/`** | 第4章：QMLカスタムコンポーネント | 円形ゲージ, Canvas, State, アニメーション |
-| **`ch05-multithreading/`** | 第5章：QThreadとマルチスレッド | `moveToThread`, Workerパターン, GUI分離 |
-| **`ch06-realtime-waveform/`** | 第6章：60fpsリアルタイム波形描画 | `QQuickPaintedItem`, 固定長リングバッファ |
-| **`ch07-udp-telemetry/`** | 第7章：産業用非同期通信 | `QUdpSocket`, アラーム判定, ウォッチドッグ |
-| **`ch08-memory-management/`** | 第8章：メモリ管理と所有権 | `QObject` 親子ツリー, `std::shared_ptr`, `QPointer` |
-| **`ch09-qt-test/`** | 第9章：Qtアプリケーションのテスト | `Qt Test`, `QSignalSpy`, UIシミュレーション |
-| **`ch10-packaging-deploy/`** | 第10章：Linux配布とパッケージング | `linuxdeployqt`, `AppImage`, CPack |
-| **`ch11-troubleshooting/`** | 第11章：トラブルシューティング | AddressSanitizer, QML Profiler |
-| **`ch12-complete-dashboard/`** | 第12章：総合演習：産業用ダッシュボード | 全機能統合（マルチスレッド・波形・UDP・GUI） |
+| **`ch02-qml-layout/`** | 第2章：ダッシュボード画面レイアウト | `RowLayout`, `GridLayout`, `anchors` |
+| **`ch03-data-binding/`** | 第3章：シグナル＆スロット／データバインディング | `Q_PROPERTY`, `Q_INVOKABLE`, `SensorViewModel` |
+| **`ch04-gauges/`** | 第4章：C++ と QML の分離（MVVM） | `SystemMonitor`, `Q_PROPERTY`, `ProgressBar` |
+| **`ch05-multithreading/`** | 第5章：QThread とマルチスレッド | `moveToThread`, `WorkerObject`, `QueuedConnection` |
+| **`ch06-realtime-waveform/`** | 第6章：60fps リアルタイム波形描画 | `QQuickPaintedItem`, 固定長 `RingBuffer` |
+| **`ch07-udp-receiver/`** | 第7章：産業用非同期 UDP 受信 | `QUdpSocket`, `readyRead`, `#pragma pack(1)` |
+| **`ch08-memory-management/`** | 第8章：メモリ管理とスマートポインタ | `QObject` 親子ツリー, `std::shared_ptr`, `QPointer` |
+| **`ch09-test-automation/`** | 第9章：Qt Test と CTest 自動化 | `Qt Test`, `QVERIFY`, `QCOMPARE`, `CTest` |
+| **`ch10-performance-profiling/`** | 第10章：パフォーマンス・プロファイリング | `Valgrind`, `Linux perf`, `Hotspot`, `QML Profiler` |
+| **`ch11-deployment/`** | 第11章：Linux 配布と AppImage 化 | `linuxdeployqt`, `AppImage`, `.so` 同梱 |
+| **`ch12-complete-dashboard/`** | 第12章：総合演習：産業用ダッシュボード | 全機能統合（マルチスレッド・波形・UDP・QML） |
 
 ---
 
 ## 🚀 ビルド＆実行方法
 
 ### 前提条件
-- Qt 6.5 以上（Core, Gui, Quick, Network, Test）
+- Qt 6.4 以上（Ubuntu 24.04 標準 `apt` の Qt 6.4.2 以降で動作。Core, Gui, Quick, Network, Widgets, Test）
 - CMake 3.20 以上
 - C++17 対応コンパイラ（GCC 11+, Clang 14+, MSVC 2019+）
 - Ninja（推奨）
@@ -44,5 +44,5 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 
 # 4. アプリケーション実行
-./build/TelemetryDashboard
+./build/Ch12_DashboardComplete
 ```

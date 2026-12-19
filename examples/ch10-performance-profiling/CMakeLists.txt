@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_BUILD_TYPE RelWithDebInfo)
 
 find_package(Qt6 REQUIRED COMPONENTS Core)
+qt_standard_project_setup()
 
 add_executable(ch10_profiler_target
     main.cpp

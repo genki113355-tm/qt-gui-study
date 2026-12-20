@@ -157,7 +157,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     priceNote: '長期保証付き・実機検証向け',
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
     officialAnchorText: '長期保証付きで常時400種4000台の中古PCを販売【PC WRAP】',
-    trackingPixelUrl: 'https://www19.a8.net/0.gif?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
+    trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
     icon: '💻',
     recommendPoint: 'サブ機にLinuxをクリーンインストールしておけば、AppImage配布確認も一瞬じゃぞ！'
   },

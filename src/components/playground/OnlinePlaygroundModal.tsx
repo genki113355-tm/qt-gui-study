@@ -115,7 +115,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
               className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-mono transition border border-slate-300 dark:border-slate-700"
               title="Compiler Explorerで開く"
             >
-              <span>⚡ Godbolt</span>
+              <span>Godbolt</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
 

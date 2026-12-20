@@ -728,7 +728,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
           <div className="space-y-2 text-center md:text-left relative z-10">
             <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono text-blue-800 dark:text-blue-300 font-bold">
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-300 dark:bg-blue-950 dark:border-blue-500/40 dark:text-blue-300">NEXT STAGE 🌊</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-300 dark:bg-blue-950 dark:border-blue-500/40 dark:text-blue-300">NEXT STAGE</span>
               <span>シロクマ技術探検隊・第4ステージ</span>
             </div>
             <h4 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
@@ -773,7 +773,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 className="group p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 hover:bg-cyan-50/50 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400/60 dark:hover:border-cyan-500/40 transition shadow-sm flex items-start gap-3.5"
                 aria-label={`${lab.labName}: ${lab.title} へ進む`}
               >
-                <span className="text-2xl sm:text-3xl p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-[11px] font-mono font-extrabold tracking-wider text-cyan-700 dark:text-cyan-300 px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover:scale-105 transition-transform shrink-0 whitespace-nowrap">
                   {lab.icon}
                 </span>
                 <div className="flex-1 min-w-0">

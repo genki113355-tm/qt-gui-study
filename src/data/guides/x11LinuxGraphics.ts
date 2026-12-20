@@ -174,7 +174,7 @@ connect(pingButton, &QPushButton::clicked, engine, &SonarEngine::triggerPing);
 - **\`QQuickPaintedItem\`**: QMLの滑らかなUI要素として、C++の高速描画コールバックを組み込める（本サイトの第6章で実践）。
 - **\`Qt Graphs\` / \`QCustomPlot\`**: 数万〜数十万ポイントのリアルタイム波形描画を、数行のC++コードでGPUアクセラレーション付きで実現可能。
 
-> **🌊 水中音響・ソナーの信号処理を学びたい方へ**  
+> **水中音響・ソナーの信号処理を学びたい方へ**  
 > ソナーのLOFARグラムやBTR、ビームフォーミング、パッシブ／アクティブソナーの物理・数理アルゴリズムそのものについては、姉妹サイト**『[水中音響・ソナー技術入門](https://shirokuma-tech.jp/sonar/)』**にて徹底解説しています。音響物理から学びたい方はぜひあわせてご参照ください！`,
       takeaways: [
         {

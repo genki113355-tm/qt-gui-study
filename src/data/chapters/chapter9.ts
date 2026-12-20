@@ -42,7 +42,7 @@ export const chapter9: Chapter = {
       badge: 'Chap 4',
       url: '/auto/chapter/4',
       description: 'C++ビジネスロジックの網羅的テスト、フィクスチャ、モック（gmock）による自動テスト構築を学びます。',
-      icon: '🧪',
+      icon: 'TEST',
     },
     {
       title: 'CMake & CTestによるテスト実行自動化',
@@ -50,7 +50,7 @@ export const chapter9: Chapter = {
       badge: 'Chap 3',
       url: '/auto/chapter/3',
       description: 'CMakeLists.txtでのテストターゲット登録と、ctestコマンドによるテスト一括自動実行の手法を習得します。',
-      icon: '⚡',
+      icon: 'AUTO',
     },
     {
       title: 'GitHub ActionsによるCI/CD自動テスト構築',
@@ -58,7 +58,7 @@ export const chapter9: Chapter = {
       badge: 'Chap 10',
       url: '/auto/chapter/10',
       description: 'プッシュやPR時にCTestやビルドをGitHub Actions上で自動実行するCIパイプラインを構築します。',
-      icon: '🚀',
+      icon: 'CI/CD',
     },
   ],
   description: 'ロジックの単体テスト（Unit Test）と、GUIのボタンクリックなどをシミュレートする自動テストの実装。',

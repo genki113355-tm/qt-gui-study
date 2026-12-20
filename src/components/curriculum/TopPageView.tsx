@@ -335,7 +335,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                   onClick={() => onSelectChapter('x11-wayland-linux-graphics')}
                   className="flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-500/20 cursor-pointer"
                 >
-                  <span>🖥️ 【付録2】X11・MotifとQPAの仕組み</span>
+                  <span>【付録2】X11・MotifとQPAの仕組み</span>
                 </button>
               </div>
             </div>

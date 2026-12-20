@@ -60,7 +60,7 @@ export const Avatar: React.FC<AvatarProps> = ({
       case 'smug':
         return '✨';
       case 'shocked':
-        return '⚡';
+        return '‼';
       case 'sweating':
         return '💦';
       case 'question':

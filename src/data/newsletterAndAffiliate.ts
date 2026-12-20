@@ -82,7 +82,7 @@ export const QT_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: '専門技術コミュニティ 著',
     publisher: '技術評論社',
     category: 'GUIアーキテクチャ',
-    tag: '⚡️ 現代的なリッチUI＆C++バックエンド連携',
+    tag: '現代的なリッチUI＆C++バックエンド連携',
     icon: '📙',
     isbnOrKeyword: 'Qt Quick QML プログラミング',
     priceHint: '定価 ¥3,500 前後',

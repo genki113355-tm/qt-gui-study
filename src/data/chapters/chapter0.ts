@@ -28,7 +28,7 @@ export const chapter0: Chapter = {
       url: '/auto/chapter/3',
       badge: 'Chap 3',
       description: 'CMakeLists.txtのターゲット設計、Ninja高速ビルド、依存ライブラリのリンク手法を体系的に学習できます。',
-      icon: '⚡'
+      icon: 'AUTO'
     },
     {
       title: 'DockerによるC++開発環境のコンテナ化',
@@ -36,7 +36,7 @@ export const chapter0: Chapter = {
       url: '/auto/chapter/2',
       badge: 'Chap 2',
       description: 'マルチステージビルドを活用し、開発者ごとのPC環境差異ゼロで再現可能なC++ビルド環境を構築します。',
-      icon: '🐳'
+      icon: 'DOCKER'
     }
   ],
   sections: [

@@ -204,7 +204,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">👾</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-cyan-300 font-sans truncate">
                     シロクマC++ラボ
                   </div>
@@ -223,7 +222,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">⚡</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-300 font-sans truncate">
                     シロクマC++自動化ラボ
                   </div>
@@ -261,7 +259,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🌊</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-300 font-sans truncate">
                     水中音響・ソナー入門
                   </div>
@@ -299,7 +296,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🐧</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-orange-600 dark:group-hover:text-orange-300 font-sans truncate">
                     Linux・Git実践ラボ
                   </div>
@@ -318,7 +314,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🌐</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-300 font-sans truncate">
                     NW・新試験ラボ
                   </div>
@@ -337,7 +332,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">💾</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-teal-600 dark:group-hover:text-teal-300 font-sans truncate">
                     組込みES対策ラボ
                   </div>
@@ -356,7 +350,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🤖</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 font-sans truncate">
                     AIパスポートラボ
                   </div>

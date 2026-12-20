@@ -28,7 +28,7 @@ export const chapter3: Chapter = {
       url: '/cpp/chapter-classic-8-function-pointers-callbacks',
       badge: 'Classic 8',
       description: 'C言語スタイルの関数ポインタからモダンC++のstd::function、ラムダ式、Observerパターンへの進化を学べます。',
-      icon: '👾'
+      icon: 'C++'
     }
   ],
   umlDiagram: {

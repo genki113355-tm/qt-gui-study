@@ -206,7 +206,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
                   : 'bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-cyan-50 dark:hover:bg-slate-700'
               }`}
             >
-              <span className="font-bold text-xs truncate">⚡ Chapter 2</span>
+              <span className="font-bold text-xs truncate">Chapter 2</span>
               <span className="text-xs opacity-75 font-mono truncate">シグナル＆スロット</span>
             </button>
           </div>
@@ -262,28 +262,28 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             href="/cpp/"
             className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-cyan-300 dark:hover:border-cyan-500/50 hover:bg-cyan-50/50 dark:hover:bg-slate-700/50 transition-colors text-slate-700 dark:text-slate-300"
           >
-            <span className="font-semibold">👾 C++設計ラボ</span>
+            <span className="font-semibold">C++設計ラボ</span>
             <span className="text-xs text-cyan-700 dark:text-cyan-400 font-mono">OOP実践 ➔</span>
           </a>
           <a
             href="/nw/"
             className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-500/50 hover:bg-emerald-50/50 dark:hover:bg-slate-700/50 transition-colors text-slate-700 dark:text-slate-300"
           >
-            <span className="font-semibold">🌐 NW・新試験ラボ</span>
+            <span className="font-semibold">NW・新試験ラボ</span>
             <span className="text-xs text-emerald-700 dark:text-emerald-400 font-mono">NW技術 ➔</span>
           </a>
           <a
             href="/sonar/"
             className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-blue-300 dark:hover:border-blue-500/50 hover:bg-blue-50/50 dark:hover:bg-slate-700/50 transition-colors text-slate-700 dark:text-slate-300"
           >
-            <span className="font-semibold">🌊 水中音響ソナー</span>
+            <span className="font-semibold">水中音響ソナー</span>
             <span className="text-xs text-blue-700 dark:text-blue-400 font-mono">FFT信号 ➔</span>
           </a>
           <a
             href="/auto/"
             className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-amber-300 dark:hover:border-amber-500/50 hover:bg-amber-50/50 dark:hover:bg-slate-700/50 transition-colors text-slate-700 dark:text-slate-300"
           >
-            <span className="font-semibold">⚡ 開発自動化ラボ</span>
+            <span className="font-semibold">開発自動化ラボ</span>
             <span className="text-xs text-amber-700 dark:text-amber-400 font-mono">CI/CD ➔</span>
           </a>
         </div>

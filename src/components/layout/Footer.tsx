@@ -81,8 +81,8 @@ export const Footer: React.FC = () => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-cyan-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-cyan-400/60 dark:hover:border-cyan-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(34,211,238,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    👾
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-[10px] font-mono font-extrabold text-cyan-700 dark:text-cyan-400 flex-shrink-0">
+                    C++
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -106,8 +106,8 @@ export const Footer: React.FC = () => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-amber-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-amber-400/60 dark:hover:border-amber-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(251,191,36,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    ⚡
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-[10px] font-mono font-extrabold text-amber-700 dark:text-amber-400 flex-shrink-0">
+                    AUTO
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -131,8 +131,8 @@ export const Footer: React.FC = () => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-blue-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-blue-400/60 dark:hover:border-blue-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(59,130,246,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    🌊
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-[10px] font-mono font-extrabold text-blue-700 dark:text-blue-400 flex-shrink-0">
+                    SONAR
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -181,8 +181,8 @@ export const Footer: React.FC = () => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-orange-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-orange-400/60 dark:hover:border-orange-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(249,115,22,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    🐧
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-[10px] font-mono font-extrabold text-orange-700 dark:text-orange-400 flex-shrink-0">
+                    LINUX
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -206,8 +206,8 @@ export const Footer: React.FC = () => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-sky-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 dark:hover:border-sky-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(14,165,233,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    🌐
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-[10px] font-mono font-extrabold text-sky-700 dark:text-sky-400 flex-shrink-0">
+                    NW
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -231,8 +231,8 @@ export const Footer: React.FC = () => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-teal-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-teal-400/60 dark:hover:border-teal-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(20,184,166,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    💾
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-[10px] font-mono font-extrabold text-teal-700 dark:text-teal-400 flex-shrink-0">
+                    ES
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -256,8 +256,8 @@ export const Footer: React.FC = () => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-cyan-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-cyan-400/60 dark:hover:border-cyan-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(6,182,212,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    🤖
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-[10px] font-mono font-extrabold text-cyan-700 dark:text-cyan-400 flex-shrink-0">
+                    AI
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">

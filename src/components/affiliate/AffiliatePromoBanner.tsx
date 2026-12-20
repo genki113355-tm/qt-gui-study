@@ -160,7 +160,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
               }`}
             >
               <Monitor className="w-4 h-4 shrink-0" />
-              <span>🖥️ 実機PC・VPS環境 ({AFFILIATE_GROUPS.travel.banners.length})</span>
+              <span>実機PC・VPS環境 ({AFFILIATE_GROUPS.travel.banners.length})</span>
             </button>
           </div>
         )}

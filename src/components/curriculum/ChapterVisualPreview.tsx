@@ -44,7 +44,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
             <div className="w-3 h-3 rounded-full bg-amber-500/90 shadow-xs"></div>
             <div className="w-3 h-3 rounded-full bg-emerald-500/90 shadow-xs"></div>
             <span className="text-xs text-emerald-200 font-bold ml-1.5 truncate">
-              🖥️ Linux Graphics &amp; Sonar HMI Architecture Stack
+              Linux Graphics &amp; Sonar HMI Architecture Stack
             </span>
           </div>
           <span className="text-xs px-2 py-0.5 rounded-md bg-emerald-950 border border-emerald-500/40 text-emerald-300 font-bold shrink-0">
@@ -156,7 +156,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
               {/* 2000s */}
               <div className="p-2 rounded-lg bg-slate-900/60 border border-cyan-900/40">
                 <div className="flex justify-between items-center text-cyan-300 font-bold">
-                  <span>🌊 2000s: Linux ＋ Xlib ＋ OpenGL</span>
+                  <span>2000s: Linux ＋ Xlib ＋ OpenGL</span>
                   <span className="text-xs text-cyan-400">COTS化</span>
                 </div>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -470,7 +470,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
     return (
       <div className="w-full max-w-2xl mx-auto rounded-2xl bg-[#040810] border-2 border-cyan-500/40 p-3 sm:p-4 flex flex-col justify-between font-mono shadow-2xl relative overflow-hidden select-none">
         <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-          <span className="text-xs text-cyan-300 font-bold">⚡ Signal &amp; Slot Architecture Monitor</span>
+          <span className="text-xs text-cyan-300 font-bold">Signal &amp; Slot Architecture Monitor</span>
           <span className={`text-xs px-2 py-0.5 rounded-full font-bold transition-colors ${lampOn ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-slate-500'}`}>
             {lampOn ? '● SIGNAL RECEIVED' : '○ IDLE (WAITING)'}
           </span>
@@ -496,8 +496,8 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
 
           <div className="bg-[#0a1224] p-3 rounded-xl border border-cyan-500/30 text-center space-y-2">
             <span className="text-xs text-emerald-400 font-bold block">2. QML Frontend</span>
-            <div className={`w-9 h-9 mx-auto rounded-full flex items-center justify-center transition-all ${lampOn ? 'bg-emerald-400 text-slate-950 shadow-[0_0_20px_rgba(52,211,153,0.9)] animate-bounce' : 'bg-slate-800 text-slate-500'}`}>
-              ⚡
+            <div className={`w-9 h-9 mx-auto rounded-full flex items-center justify-center transition-all text-[10px] font-mono font-extrabold ${lampOn ? 'bg-emerald-400 text-slate-950 shadow-[0_0_20px_rgba(52,211,153,0.9)] animate-bounce' : 'bg-slate-800 text-slate-500'}`}>
+              SIG
             </div>
           </div>
         </div>

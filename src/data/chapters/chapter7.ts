@@ -42,7 +42,7 @@ export const chapter7: Chapter = {
       badge: 'Classic 19',
       url: '/cpp/classic/chapter-19',
       description: 'POSIXソケットAPI（socket, bind, select/epoll）の基本と低レイヤ通信の仕組みを学びます。',
-      icon: '🌐',
+      icon: 'NW',
     },
     {
       title: 'Pythonによるハードウェア・HIL模擬通信スクリプト',
@@ -50,7 +50,7 @@ export const chapter7: Chapter = {
       badge: 'Chap 11',
       url: '/auto/chapter/11',
       description: 'Pythonスクリプトを用いてUDPパケットをモック送信し、Qt側の受信テストを自動化するHILシミュレーション手法を習得します。',
-      icon: '🐍',
+      icon: 'PY',
     },
   ],
   description: '外部センサーや制御機器から届く高速なUDPバイナリパケットを、GUIを一切フリーズさせずに非同期受信し、温度異常や通信断絶を即座に検知するアラーム機能を実装します。',

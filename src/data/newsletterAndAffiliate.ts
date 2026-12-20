@@ -14,12 +14,14 @@ export interface BookItem {
 
 export interface ServiceAffiliateItem {
   id: string;
+  programId?: string;
   name: string;
   category: 'course' | 'career' | 'qual' | 'travel' | 'shopping';
   badge: string;
   description: string;
   priceNote?: string;
   linkUrl: string;
+  officialAnchorText?: string;
   trackingPixelUrl?: string;
   icon: string;
   recommendPoint: string;
@@ -132,13 +134,57 @@ export const NEWSLETTER_SAMPLES = [
 
 export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
   {
+    id: 'a8-audible-qt',
+    programId: 's00000027126001',
+    name: 'Amazon Audible（設計書・教養の耳学習）',
+    category: 'course',
+    badge: '30日間無料体験',
+    description: '移動時間や作業の合間にIT設計論・教養書を聴き放題でインプット。無料期間内での解約も簡単に行えます。',
+    priceNote: '初回30日間 ¥0',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
+    officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
+    trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
+    icon: '🎧',
+    recommendPoint: 'コード実装の息抜きに、耳からソフト設計やチーム開発の知見を増やすのがおすすめじゃ！'
+  },
+  {
+    id: 'a8-pcwrap-qt',
+    programId: 's00000022569001',
+    name: 'PC WRAP（Ubuntu・Qt実機検証用PC）',
+    category: 'shopping',
+    badge: '長期保証・中古PC',
+    description: 'Ubuntuデスクトップ＋Qt 6を気兼ねなく検証できるサブPCやデスクトップ開発機をリーズナブルに導入できます。',
+    priceNote: '長期保証付き・実機検証向け',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
+    officialAnchorText: '長期保証付きで常時400種4000台の中古PCを販売【PC WRAP】',
+    trackingPixelUrl: 'https://www19.a8.net/0.gif?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
+    icon: '💻',
+    recommendPoint: 'サブ機にLinuxをクリーンインストールしておけば、AppImage配布確認も一瞬じゃぞ！'
+  },
+  {
+    id: 'a8-makers-qt',
+    programId: 's00000024757005',
+    name: 'メーカーズジョブ（HMI・製造業特化キャリア）',
+    category: 'career',
+    badge: 'HMI・制御開発向け',
+    description: '産業機器・車載・医療装置など、Qt/C++による計器GUI開発力が直結するメーカー案件に特化した相談窓口です。',
+    priceNote: '相談無料',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BACLI+DB9YR6+5B0Y+TRVYQ',
+    officialAnchorText: 'メーカー・製造業に特化！経験豊富なコンサルが導く転職支援【メーカーズジョブ】',
+    trackingPixelUrl: 'https://www10.a8.net/0.gif?a8mat=4BACLI+DB9YR6+5B0Y+TRVYQ',
+    icon: '💼',
+    recommendPoint: 'Qtの実務評価が高い業界をピンポイントで探せるので効率的じゃ！'
+  },
+  {
     id: 'a8-rakuten-qt',
+    programId: 's00000011623001',
     name: '楽天市場 Linux・組込み開発ボード・専門書籍',
     category: 'shopping',
     badge: 'ポイント還元',
     description: 'Raspberry Pi・産業用シングルボードPC・Qt専門書・タッチ液晶モジュールをお得に購入。',
     priceNote: '楽天お買い物マラソン・ポイント最大利用',
     linkUrl: A8_RAKUTEN_TOP_URL,
+    officialAnchorText: '楽天市場で開発ボード・書籍を探す ↗',
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
     icon: '🛒',
     recommendPoint: 'ラズパイやタッチ液晶パネルなど、実機でQt GUIを動かすハードウェアを楽天ポイントでお得に調達じゃ！'

@@ -110,10 +110,12 @@ export const NewsletterSection: React.FC = () => {
                     href={service.linkUrl}
                     target="_blank"
                     rel="nofollow sponsored noopener noreferrer"
-                    className="ml-auto inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer font-mono"
+                    data-affiliate-slot="qt-newsletter-services"
+                    data-a8-program={service.programId || ''}
+                    className="ml-auto inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer font-mono text-right"
                   >
-                    <span>公式サイトを見る</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>{service.officialAnchorText || '公式サイトを見る'}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 </div>
                 {service.trackingPixelUrl && (

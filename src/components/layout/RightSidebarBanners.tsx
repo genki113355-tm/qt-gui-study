@@ -9,7 +9,7 @@ import {
   Sparkles,
   Award,
   Briefcase,
-  Building2,
+  Monitor,
   CalendarCheck2,
   ExternalLink,
   ChevronRight,
@@ -23,7 +23,6 @@ interface RightSidebarBannersProps {
   onSelectChapter?: (slug: string) => void;
 }
 
-// 章ごとのシロクマ先生ワンポイントアドバイス
 const getChapterMascotTip = (slug: string): string => {
   switch (slug) {
     case 'top':
@@ -57,19 +56,71 @@ const getChapterMascotTip = (slug: string): string => {
   }
 };
 
+const SidebarPromoCard: React.FC<{
+  item: A8BannerItem;
+  icon: React.ReactNode;
+  accentPill: string;
+  ctaBg: string;
+  slot: string;
+}> = ({ item, icon, accentPill, ctaBg, slot }) => {
+  const href = item.textLinkUrl || item.linkUrl;
+  const pixel = item.textTrackingPixelUrl || item.trackingPixelUrl;
+  const anchor = item.textLinkAnchor || item.name;
+
+  return (
+    <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3.5 shadow-sm space-y-2.5 transition-all hover:border-cyan-300 dark:hover:border-cyan-500/40">
+      <div className="flex items-center justify-between gap-1.5">
+        <span className={`text-xs font-bold border px-2.5 py-0.5 rounded-full flex items-center gap-1 truncate ${accentPill}`}>
+          {icon}
+          <span className="truncate">{item.badge || item.name}</span>
+        </span>
+        <span className="text-xs text-slate-600 dark:text-slate-400 font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 shrink-0">
+          PR
+        </span>
+      </div>
+
+      <div>
+        <div className="text-xs font-black text-slate-900 dark:text-slate-100">{item.name}</div>
+        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-snug line-clamp-2">
+          {item.description}
+        </p>
+      </div>
+
+      <a
+        href={href}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        data-affiliate-slot={slot}
+        data-a8-program={item.programId || ''}
+        className={`w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold text-white transition-colors text-center shadow-2xs ${ctaBg}`}
+      >
+        <span className="leading-snug">{anchor}</span>
+        <ExternalLink className="w-3 h-3 shrink-0" />
+      </a>
+      {pixel && (
+        <img
+          src={pixel}
+          width={1}
+          height={1}
+          alt=""
+          style={{ border: 0, position: 'absolute', opacity: 0, pointerEvents: 'none' }}
+        />
+      )}
+    </div>
+  );
+};
+
 export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
   currentChapterSlug,
   onSelectChapter,
 }) => {
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
 
-  // 代表的なおすすめバナーを選定
-  const schoolBanner: A8BannerItem = SCHOOL_BANNERS.banners[0]; // デイトラ
-  const careerBanner: A8BannerItem = CAREER_BANNERS.banners[0]; // TECH GO
-  const onstudyBanner: A8BannerItem = SCHOOL_BANNERS.banners[1]; // オンスク.JP
-  const travelBanner: A8BannerItem = TRAVEL_BANNERS.banners[1]; // Yahoo!トラベル
+  const audibleCard: A8BannerItem = SCHOOL_BANNERS.banners[0];
+  const onstudyCard: A8BannerItem = SCHOOL_BANNERS.banners[1];
+  const careerCard: A8BannerItem = CAREER_BANNERS.banners[0];
+  const infraCard: A8BannerItem = TRAVEL_BANNERS.banners[0];
 
-  // 折りたたみ時：コンパクトな復帰バーを表示
   if (isCollapsed) {
     return (
       <div className="w-11 shrink-0 flex flex-col items-center">
@@ -95,11 +146,10 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
 
   return (
     <div className="w-[290px] xl:w-[300px] shrink-0 space-y-4 font-sans select-none">
-      {/* 0. ヘッダー ＆ 折りたたみボタン */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
           <GraduationCap className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-          <span>学習・キャリア応援</span>
+          <span>学習・実機・キャリア応援</span>
         </div>
         <button
           onClick={() => setIsCollapsed(true)}
@@ -131,7 +181,6 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
           </div>
         </div>
 
-        {/* 主要章へのショートカット */}
         {onSelectChapter && (
           <div className="pt-2.5 border-t border-cyan-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs">
             <button
@@ -160,224 +209,42 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
         )}
       </div>
 
-      {/* 2. ITスクール・プログラミング支援 PRバナー */}
-      {schoolBanner && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3.5 shadow-sm space-y-2.5 transition-all hover:border-cyan-300 dark:hover:border-cyan-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800/60 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-              <Award className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-              <span>{schoolBanner.badge || 'プログラミング学習'}</span>
-            </span>
-            <span className="text-xs text-slate-600 dark:text-slate-400 font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-              PR
-            </span>
-          </div>
-
-          <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
-            <a
-              href={schoolBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
-            >
-              <img
-                src={schoolBanner.bannerImgUrl}
-                alt={schoolBanner.name}
-                width={schoolBanner.width}
-                height={schoolBanner.height}
-                className="w-full h-auto object-cover rounded-xl"
-                loading="lazy"
-              />
-            </a>
-            <img
-              src={schoolBanner.trackingPixelUrl}
-              width="1"
-              height="1"
-              alt=""
-              className="hidden"
-            />
-          </div>
-
-          <div>
-            <a
-              href={schoolBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors flex items-center justify-between gap-1"
-            >
-              <span>{schoolBanner.name}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />
-            </a>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed line-clamp-2">
-              {schoolBanner.description}
-            </p>
-          </div>
-        </div>
+      {/* 2〜5. ノンバナー・テキストリンク型 PR カード */}
+      {audibleCard && (
+        <SidebarPromoCard
+          item={audibleCard}
+          icon={<Award className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />}
+          accentPill="text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800/60"
+          ctaBg="bg-amber-600 hover:bg-amber-500"
+          slot="qt-right-sidebar"
+        />
       )}
-
-      {/* 3. エンジニア転職・キャリア支援 PRバナー */}
-      {careerBanner && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3.5 shadow-sm space-y-2.5 transition-all hover:border-purple-300 dark:hover:border-purple-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-purple-800 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/60 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-              <Briefcase className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-              <span>{careerBanner.badge || 'IT転職・キャリア支援'}</span>
-            </span>
-            <span className="text-xs text-slate-600 dark:text-slate-400 font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-              PR
-            </span>
-          </div>
-
-          <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
-            <a
-              href={careerBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
-            >
-              <img
-                src={careerBanner.bannerImgUrl}
-                alt={careerBanner.name}
-                width={careerBanner.width}
-                height={careerBanner.height}
-                className="w-full h-auto object-cover rounded-xl"
-                loading="lazy"
-              />
-            </a>
-            <img
-              src={careerBanner.trackingPixelUrl}
-              width="1"
-              height="1"
-              alt=""
-              className="hidden"
-            />
-          </div>
-
-          <div>
-            <a
-              href={careerBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center justify-between gap-1"
-            >
-              <span>{careerBanner.name}</span>
-              <ExternalLink className="w-3 h-3 text-slate-600 dark:text-slate-400 shrink-0" />
-            </a>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
-              {careerBanner.description}
-            </p>
-          </div>
-        </div>
+      {careerCard && (
+        <SidebarPromoCard
+          item={careerCard}
+          icon={<Briefcase className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />}
+          accentPill="text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800/60"
+          ctaBg="bg-emerald-600 hover:bg-emerald-500"
+          slot="qt-right-sidebar"
+        />
       )}
-
-      {/* 4. スキマ時間月額定額学習 PRバナー */}
-      {onstudyBanner && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3 shadow-sm space-y-2 transition-all hover:border-emerald-300 dark:hover:border-emerald-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-              <CalendarCheck2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-              <span>{onstudyBanner.badge || '定額スキルアップ'}</span>
-            </span>
-            <span className="text-xs text-slate-600 dark:text-slate-400 font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-              PR
-            </span>
-          </div>
-
-          <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
-            <a
-              href={onstudyBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
-            >
-              <img
-                src={onstudyBanner.bannerImgUrl}
-                alt={onstudyBanner.name}
-                width={onstudyBanner.width}
-                height={onstudyBanner.height}
-                className="w-full h-auto object-cover rounded-xl"
-                loading="lazy"
-              />
-            </a>
-            <img
-              src={onstudyBanner.trackingPixelUrl}
-              width="1"
-              height="1"
-              alt=""
-              className="hidden"
-            />
-          </div>
-
-          <div>
-            <a
-              href={onstudyBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center justify-between gap-1"
-            >
-              <span>{onstudyBanner.name}</span>
-              <ExternalLink className="w-3 h-3 text-slate-600 dark:text-slate-400 shrink-0" />
-            </a>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
-              {onstudyBanner.description}
-            </p>
-          </div>
-        </div>
+      {infraCard && (
+        <SidebarPromoCard
+          item={infraCard}
+          icon={<Monitor className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />}
+          accentPill="text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 border-cyan-200 dark:border-cyan-800/60"
+          ctaBg="bg-cyan-600 hover:bg-cyan-500"
+          slot="qt-right-sidebar"
+        />
       )}
-
-      {/* 5. 宿泊・開発合宿・リフレッシュ旅 PRバナー */}
-      {travelBanner && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3 shadow-sm space-y-2 transition-all hover:border-amber-300 dark:hover:border-amber-500/40">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-              <Building2 className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-              <span>{travelBanner.badge || '宿泊・開発合宿'}</span>
-            </span>
-            <span className="text-xs text-slate-600 dark:text-slate-400 font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-              PR
-            </span>
-          </div>
-
-          <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
-            <a
-              href={travelBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
-            >
-              <img
-                src={travelBanner.bannerImgUrl}
-                alt={travelBanner.name}
-                width={travelBanner.width}
-                height={travelBanner.height}
-                className="w-full h-auto object-cover rounded-xl"
-                loading="lazy"
-              />
-            </a>
-            <img
-              src={travelBanner.trackingPixelUrl}
-              width="1"
-              height="1"
-              alt=""
-              className="hidden"
-            />
-          </div>
-
-          <div>
-            <a
-              href={travelBanner.linkUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center justify-between gap-1"
-            >
-              <span>{travelBanner.name}</span>
-              <ExternalLink className="w-3 h-3 text-slate-600 dark:text-slate-400 shrink-0" />
-            </a>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
-              {travelBanner.description}
-            </p>
-          </div>
-        </div>
+      {onstudyCard && (
+        <SidebarPromoCard
+          item={onstudyCard}
+          icon={<CalendarCheck2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />}
+          accentPill="text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800/60"
+          ctaBg="bg-sky-600 hover:bg-sky-500"
+          slot="qt-right-sidebar"
+        />
       )}
 
       {/* 6. シロクマ キャンパスラボ 姉妹サイト */}

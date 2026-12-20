@@ -9,7 +9,7 @@ import {
   Sparkles,
   Award,
   Briefcase,
-  Building2,
+  Monitor,
   CalendarCheck2,
   ExternalLink,
   ChevronDown,
@@ -21,7 +21,6 @@ interface SidebarBannersProps {
   currentChapterSlug: string;
 }
 
-// 章ごとのシロクマ先生ワンポイントアドバイス
 const getChapterMascotTip = (slug: string): string => {
   switch (slug) {
     case 'top':
@@ -62,14 +61,35 @@ export const SidebarBanners: React.FC<SidebarBannersProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(true);
 
-  const schoolBanner: A8BannerItem = SCHOOL_BANNERS.banners[0]; // デイトラ
-  const careerBanner: A8BannerItem = CAREER_BANNERS.banners[0]; // TECH GO
-  const onstudyBanner: A8BannerItem = SCHOOL_BANNERS.banners[1]; // オンスク.JP
-  const travelBanner: A8BannerItem = TRAVEL_BANNERS.banners[1]; // Yahoo!トラベル
+  const items: { item: A8BannerItem; icon: React.ReactNode; pillClass: string; btnClass: string }[] = [
+    {
+      item: SCHOOL_BANNERS.banners[0],
+      icon: <Award className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />,
+      pillClass: 'text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800/60',
+      btnClass: 'bg-amber-600 hover:bg-amber-500',
+    },
+    {
+      item: CAREER_BANNERS.banners[0],
+      icon: <Briefcase className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />,
+      pillClass: 'text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800/60',
+      btnClass: 'bg-emerald-600 hover:bg-emerald-500',
+    },
+    {
+      item: TRAVEL_BANNERS.banners[0],
+      icon: <Monitor className="w-3 h-3 text-cyan-600 dark:text-cyan-400 shrink-0" />,
+      pillClass: 'text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 border-cyan-200 dark:border-cyan-800/60',
+      btnClass: 'bg-cyan-600 hover:bg-cyan-500',
+    },
+    {
+      item: SCHOOL_BANNERS.banners[1],
+      icon: <CalendarCheck2 className="w-3 h-3 text-sky-600 dark:text-sky-400 shrink-0" />,
+      pillClass: 'text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800/60',
+      btnClass: 'bg-sky-600 hover:bg-sky-500',
+    },
+  ].filter((x) => Boolean(x.item));
 
   return (
     <div className="w-full space-y-3 font-sans select-none">
-      {/* 折りたたみトグルヘッダー */}
       <button
         type="button"
         onClick={() => setIsExpanded((prev) => !prev)}
@@ -78,7 +98,7 @@ export const SidebarBanners: React.FC<SidebarBannersProps> = ({
       >
         <div className="flex items-center gap-2 text-xs font-bold text-sky-900 dark:text-cyan-300">
           <GraduationCap className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
-          <span>学習・キャリア応援 (PR)</span>
+          <span>学習・実機・キャリア応援 (PR)</span>
         </div>
         {isExpanded ? (
           <ChevronUp className="w-4 h-4 text-slate-400" />
@@ -89,7 +109,6 @@ export const SidebarBanners: React.FC<SidebarBannersProps> = ({
 
       {isExpanded && (
         <div className="space-y-3 animate-fadeIn">
-          {/* シロクマ先生の章別アドバイス */}
           <div className="rounded-2xl border border-cyan-200 dark:border-cyan-500/30 bg-gradient-to-br from-cyan-50/80 via-white to-sky-50/40 dark:from-slate-900/90 dark:via-[#0c121e] dark:to-slate-950 p-3 shadow-xs space-y-2">
             <div className="flex items-start gap-2.5">
               <img
@@ -109,209 +128,53 @@ export const SidebarBanners: React.FC<SidebarBannersProps> = ({
             </div>
           </div>
 
-          {/* 1. ITスクール PRバナー */}
-          {schoolBanner && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3 shadow-xs space-y-2 transition-all hover:border-cyan-300 dark:hover:border-cyan-500/40">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <Award className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
-                  <span>{schoolBanner.badge || 'プログラミング学習'}</span>
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800">
-                  PR
-                </span>
-              </div>
-
-              <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
+          {items.map(({ item, icon, pillClass, btnClass }) => {
+            const href = item.textLinkUrl || item.linkUrl;
+            const pixel = item.textTrackingPixelUrl || item.trackingPixelUrl;
+            const anchor = item.textLinkAnchor || item.name;
+            return (
+              <div
+                key={item.id}
+                className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3 shadow-xs space-y-2 transition-all hover:border-cyan-300 dark:hover:border-cyan-500/40"
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className={`text-xs font-bold border px-2 py-0.5 rounded-full flex items-center gap-1 truncate ${pillClass}`}>
+                    {icon}
+                    <span className="truncate">{item.badge || item.name}</span>
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 shrink-0">
+                    PR
+                  </span>
+                </div>
+                <div>
+                  <div className="text-xs font-black text-slate-900 dark:text-slate-100 truncate">{item.name}</div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
+                    {item.description}
+                  </p>
+                </div>
                 <a
-                  href={schoolBanner.linkUrl}
+                  href={href}
                   target="_blank"
                   rel="nofollow sponsored noopener noreferrer"
-                  className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
+                  data-affiliate-slot="qt-left-sidebar"
+                  data-a8-program={item.programId || ''}
+                  className={`w-full inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-xl text-xs font-bold text-white transition-colors text-center ${btnClass}`}
                 >
-                  <img
-                    src={schoolBanner.bannerImgUrl}
-                    alt={schoolBanner.name}
-                    width={schoolBanner.width}
-                    height={schoolBanner.height}
-                    className="w-full h-auto object-cover rounded-xl"
-                    loading="lazy"
-                  />
+                  <span className="leading-snug">{anchor}</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
-                {schoolBanner.trackingPixelUrl && (
-                  <img src={schoolBanner.trackingPixelUrl} width="1" height="1" alt="" className="hidden" />
+                {pixel && (
+                  <img
+                    src={pixel}
+                    width={1}
+                    height={1}
+                    alt=""
+                    style={{ border: 0, position: 'absolute', opacity: 0, pointerEvents: 'none' }}
+                  />
                 )}
               </div>
-
-              <div>
-                <a
-                  href={schoolBanner.linkUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors flex items-center justify-between gap-1"
-                >
-                  <span className="truncate">{schoolBanner.name}</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
-                </a>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
-                  {schoolBanner.description}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* 2. IT転職・キャリア支援 PRバナー */}
-          {careerBanner && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3 shadow-xs space-y-2 transition-all hover:border-purple-300 dark:hover:border-purple-500/40">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-purple-800 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <Briefcase className="w-3 h-3 text-purple-600 dark:text-purple-400" />
-                  <span>{careerBanner.badge || 'IT転職・キャリア'}</span>
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800">
-                  PR
-                </span>
-              </div>
-
-              <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
-                <a
-                  href={careerBanner.linkUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
-                >
-                  <img
-                    src={careerBanner.bannerImgUrl}
-                    alt={careerBanner.name}
-                    width={careerBanner.width}
-                    height={careerBanner.height}
-                    className="w-full h-auto object-cover rounded-xl"
-                    loading="lazy"
-                  />
-                </a>
-                {careerBanner.trackingPixelUrl && (
-                  <img src={careerBanner.trackingPixelUrl} width="1" height="1" alt="" className="hidden" />
-                )}
-              </div>
-
-              <div>
-                <a
-                  href={careerBanner.linkUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center justify-between gap-1"
-                >
-                  <span className="truncate">{careerBanner.name}</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
-                </a>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
-                  {careerBanner.description}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* 3. 定額資格・スキルアップ PRバナー */}
-          {onstudyBanner && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3 shadow-xs space-y-2 transition-all hover:border-emerald-300 dark:hover:border-emerald-500/40">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <CalendarCheck2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                  <span>{onstudyBanner.badge || '定額スキルアップ'}</span>
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800">
-                  PR
-                </span>
-              </div>
-
-              <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
-                <a
-                  href={onstudyBanner.linkUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
-                >
-                  <img
-                    src={onstudyBanner.bannerImgUrl}
-                    alt={onstudyBanner.name}
-                    width={onstudyBanner.width}
-                    height={onstudyBanner.height}
-                    className="w-full h-auto object-cover rounded-xl"
-                    loading="lazy"
-                  />
-                </a>
-                {onstudyBanner.trackingPixelUrl && (
-                  <img src={onstudyBanner.trackingPixelUrl} width="1" height="1" alt="" className="hidden" />
-                )}
-              </div>
-
-              <div>
-                <a
-                  href={onstudyBanner.linkUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center justify-between gap-1"
-                >
-                  <span className="truncate">{onstudyBanner.name}</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
-                </a>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
-                  {onstudyBanner.description}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* 4. 宿泊・開発合宿 PRバナー */}
-          {travelBanner && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c121e]/90 p-3 shadow-xs space-y-2 transition-all hover:border-amber-300 dark:hover:border-amber-500/40">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <Building2 className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                  <span>{travelBanner.badge || '宿泊・開発合宿'}</span>
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800">
-                  PR
-                </span>
-              </div>
-
-              <div className="relative group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-col items-center justify-center">
-                <a
-                  href={travelBanner.linkUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  className="block w-full transition-transform duration-200 group-hover:scale-[1.02]"
-                >
-                  <img
-                    src={travelBanner.bannerImgUrl}
-                    alt={travelBanner.name}
-                    width={travelBanner.width}
-                    height={travelBanner.height}
-                    className="w-full h-auto object-cover rounded-xl"
-                    loading="lazy"
-                  />
-                </a>
-                {travelBanner.trackingPixelUrl && (
-                  <img src={travelBanner.trackingPixelUrl} width="1" height="1" alt="" className="hidden" />
-                )}
-              </div>
-
-              <div>
-                <a
-                  href={travelBanner.linkUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  className="text-xs font-bold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center justify-between gap-1"
-                >
-                  <span className="truncate">{travelBanner.name}</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
-                </a>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
-                  {travelBanner.description}
-                </p>
-              </div>
-            </div>
-          )}
+            );
+          })}
         </div>
       )}
     </div>

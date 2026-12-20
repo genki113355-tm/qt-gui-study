@@ -50,6 +50,31 @@ export const Footer: React.FC = () => {
 
             {/* 8つの専門ラボカード */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {/* リンク0: 実務コラム */}
+              <a
+                href="https://shirokuma-tech.jp/column/#cat=devtools"
+                className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 border border-emerald-300/70 dark:border-emerald-600/40 transition-all duration-300 shadow-sm text-left"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#0a0f18] border border-emerald-200 dark:border-emerald-700/50 flex items-center justify-center text-lg flex-shrink-0">
+                    📝
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1 mb-0.5">
+                      <span className="text-xs tracking-wider font-mono px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50">
+                        COLUMN
+                      </span>
+                    </div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition text-xs font-sans truncate block">
+                      技術コラム (CMake・BOM・Git)
+                    </span>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                      ビルド・文字コード実務解決
+                    </p>
+                  </div>
+                </div>
+              </a>
+
               {/* リンク1: シロクマC++ラボ */}
               <a
                 href="/cpp/"

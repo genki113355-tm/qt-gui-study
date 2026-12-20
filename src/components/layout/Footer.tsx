@@ -25,8 +25,8 @@ export const Footer: React.FC = () => {
             >
               <div className="flex items-center gap-3.5">
                 <div className="flex items-center -space-x-2 bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-cyan-300 dark:border-cyan-500/40 shadow-inner flex-shrink-0">
-                  <img src="/images/characters/shirokuma_sensei.png" alt="シロクマ先生" className="w-8 h-8 rounded-full object-cover border border-cyan-400 shadow-sm" />
-                  <img src="/images/characters/penguin_student.jpg" alt="ペンギン生徒" className="w-8 h-8 rounded-full object-cover border border-amber-400 shadow-sm" />
+                  <img src="/images/characters/shirokuma_sensei.webp" alt="シロクマ先生" width={32} height={32} className="w-8 h-8 rounded-full object-cover border border-cyan-400 shadow-sm" />
+                  <img src="/images/characters/penguin_student.webp" alt="ペンギン生徒" width={32} height={32} className="w-8 h-8 rounded-full object-cover border border-amber-400 shadow-sm" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">

@@ -135,8 +135,10 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             おすすめ情報
           </span>
           <img
-            src="/images/characters/shirokuma_sensei.png"
+            src="/images/characters/shirokuma_sensei.webp"
             alt="シロクマ先生"
+            width={24}
+            height={24}
             className="w-6 h-6 rounded-full object-cover border border-cyan-400/50 shadow-xs"
           />
         </button>
@@ -166,8 +168,10 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
       <div className="rounded-2xl border border-cyan-200 dark:border-cyan-500/30 bg-gradient-to-br from-cyan-50/80 via-white to-sky-50/40 dark:from-slate-900/90 dark:via-[#0c121e] dark:to-slate-950 p-4 shadow-sm space-y-3">
         <div className="flex items-start gap-3">
           <img
-            src="/images/characters/shirokuma_sensei.png"
+            src="/images/characters/shirokuma_sensei.webp"
             alt="シロクマ先生"
+            width={44}
+            height={44}
             className="w-11 h-11 rounded-full object-cover border-2 border-cyan-400 shadow-xs shrink-0 mt-0.5"
           />
           <div className="flex-1 min-w-0">

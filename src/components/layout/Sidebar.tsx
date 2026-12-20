@@ -37,8 +37,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="h-16 flex items-center justify-between px-5 border-b border-slate-200 dark:border-slate-800/60 bg-gradient-to-r from-sky-50/80 to-white dark:from-[#0d121c] dark:to-[#0a0f18] lg:hidden shrink-0">
           <span className="font-sans font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2.5">
             <img
-              src="/images/characters/shirokuma_sensei.png"
+              src="/images/characters/shirokuma_sensei.webp"
               alt="シロクマ先生"
+              width={32}
+              height={32}
               className="w-8 h-8 rounded-full object-cover border border-sky-400/50 shadow-xs inline-block"
             />
             <span className="text-base font-bold">シロクマQt×C++ラボ</span>
@@ -378,8 +380,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="border-t border-slate-200 dark:border-cyan-500/20 p-3.5 pb-5 bg-sky-50/60 dark:bg-[#080d1a]/80 space-y-2.5 shrink-0 mt-1">
             <div className="flex items-center gap-2.5">
               <img
-                src="/images/characters/shirokuma_sensei.png"
+                src="/images/characters/shirokuma_sensei.webp"
                 alt="シロクマ先生"
+                width={40}
+                height={40}
                 className="w-10 h-10 rounded-full border border-sky-400 dark:border-cyan-500 object-cover shadow-xs"
               />
               <div>
@@ -393,8 +397,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="flex items-center gap-2.5">
               <img
-                src="/images/characters/penguin_student.jpg"
+                src="/images/characters/penguin_student.webp"
                 alt="ペンギン生徒"
+                width={40}
+                height={40}
                 className="w-10 h-10 rounded-full border border-slate-300 dark:border-slate-600 object-cover shadow-xs"
               />
               <div>

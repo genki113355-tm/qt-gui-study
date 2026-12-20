@@ -1,6 +1,6 @@
 import React from 'react';
 import { QT_CHAPTERS } from '../../data/chapters';
-import { Rocket, Award, ArrowRight } from 'lucide-react';
+import { Rocket, Award, ArrowRight, Terminal } from 'lucide-react';
 import { AffiliatePromoBanner } from '../affiliate/AffiliatePromoBanner';
 import { NewsletterSection } from '../common/NewsletterSection';
 
@@ -14,86 +14,96 @@ interface TopPageViewProps {
 export const TopPageView: React.FC<TopPageViewProps> = ({
   onSelectChapter,
   completedChapters,
+  onOpenPlaygroundModal,
   onOpenMilestoneModal,
 }) => {
   return (
-    <div className="w-full max-w-[90rem] mx-auto py-5 sm:py-8 px-3 sm:px-6 lg:px-8 space-y-10 min-w-0">
+    <div className="w-full max-w-[90rem] mx-auto py-3 sm:py-6 px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 min-w-0">
       
       {/* ヒーローセクション */}
-      <section className="relative rounded-3xl border border-cyan-300/80 dark:border-cyan-500/30 bg-gradient-to-b from-white/95 via-sky-50/70 to-slate-50/90 dark:from-slate-900/90 dark:via-[#070b14] dark:to-[#040810] p-6 sm:p-8 lg:p-10 shadow-xl dark:shadow-2xl overflow-hidden flex flex-col 2xl:flex-row gap-8 lg:gap-10 items-stretch 2xl:items-center transition-colors">
+      <section className="relative rounded-2xl sm:rounded-3xl border border-cyan-300/80 dark:border-cyan-500/30 bg-gradient-to-b from-white/95 via-sky-50/70 to-slate-50/90 dark:from-slate-900/90 dark:via-[#070b14] dark:to-[#040810] p-4 sm:p-7 lg:p-9 shadow-xl dark:shadow-2xl overflow-hidden flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch lg:items-center transition-colors">
         <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-[40rem] h-[40rem] bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        {/* 左側: タイトルと説明 */}
-        <div className="relative z-10 flex-1 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-950/80 border border-cyan-300 dark:border-cyan-500/40 text-cyan-800 dark:text-cyan-300 font-mono text-xs sm:text-sm font-bold">
+        {/* 左側: タイトルと説明＋CTA */}
+        <div className="relative z-10 flex-1 lg:w-[54%] space-y-4 sm:space-y-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-950/80 border border-cyan-300 dark:border-cyan-500/40 text-cyan-800 dark:text-cyan-300 font-mono text-xs sm:text-sm font-bold">
             <span>Linux × C++ GUI開発カリキュラム</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-5xl 2xl:text-6xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.15] break-keep">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.15] break-keep">
             <span className="inline-block whitespace-nowrap">シロクマ</span>{' '}
             <span className="inline-block whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-600 dark:from-cyan-300 dark:via-sky-200 dark:to-blue-300">
               Qt×C++ラボ
             </span>
           </h1>
 
-          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-cyan-600 to-emerald-600 dark:from-amber-300 dark:via-cyan-300 dark:to-emerald-300 leading-snug">
+          <p className="text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-cyan-600 to-emerald-600 dark:from-amber-300 dark:via-cyan-300 dark:to-emerald-300 leading-snug">
             <span className="inline-block whitespace-nowrap">C++で実用的な</span>{' '}
             <span className="inline-block whitespace-nowrap">GUI/HMIを設計する。</span>
           </p>
 
-          <p className="text-lg sm:text-xl text-slate-700 dark:text-slate-300 leading-relaxed font-sans max-w-2xl">
-            「Qtの使い方を覚える」のではなく、「リアルタイム計器を作ってみよう」という目的から出発します。<br />
-            Linux環境で動くHMI（ダッシュボード）を題材に、C++のマルチスレッド設計やQMLによる滑らかな描画を実践的に学びましょう。
+          <p className="text-sm sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-sans max-w-2xl">
+            「Qtの使い方」からではなく「リアルタイム計器を作る」目的から出発。C++マルチスレッド設計とQMLの60fps描画を実践で身につけます。
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-1 text-sm sm:text-base font-mono text-slate-700 dark:text-slate-300">
-            <span className="px-4 py-1.5 rounded-xl bg-white/90 dark:bg-slate-950/80 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-300 shadow-sm font-semibold">全12章構成</span>
-            <span className="px-4 py-1.5 rounded-xl bg-cyan-50 dark:bg-slate-950/80 border border-cyan-300 dark:border-cyan-500/30 text-cyan-800 dark:text-cyan-300 shadow-sm font-semibold">専用 Qt / QML</span>
-            <span className="px-4 py-1.5 rounded-xl bg-emerald-50 dark:bg-slate-950/80 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 shadow-sm font-semibold">対象 Linux (Ubuntu)</span>
+          <div className="flex flex-wrap gap-2 sm:gap-2.5 pt-0.5 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-300">
+            <span className="px-3 py-1 rounded-xl bg-white/90 dark:bg-slate-950/80 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-300 shadow-sm font-semibold">全12章構成</span>
+            <span className="px-3 py-1 rounded-xl bg-cyan-50 dark:bg-slate-950/80 border border-cyan-300 dark:border-cyan-500/30 text-cyan-800 dark:text-cyan-300 shadow-sm font-semibold">Qt 6 / QML</span>
+            <span className="px-3 py-1 rounded-xl bg-emerald-50 dark:bg-slate-950/80 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 shadow-sm font-semibold">Ubuntu / WSLg・ブラウザ体験対応</span>
           </div>
 
-          {/* メインアクションボタングループ（絶対に横潰れしないレスポンシブwrap設計） */}
-          <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-3">
+          {/* メインアクションボタングループ */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
             <button
               onClick={() => onSelectChapter('chapter-0')}
-              className="px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-black text-sm sm:text-base shadow-[0_0_30px_rgba(34,211,238,0.3)] hover:shadow-[0_0_45px_rgba(34,211,238,0.5)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 sm:gap-3 cursor-pointer shrink-0 whitespace-nowrap"
+              className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-black text-sm sm:text-base shadow-[0_0_24px_rgba(34,211,238,0.3)] hover:shadow-[0_0_36px_rgba(34,211,238,0.5)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <Rocket className="w-5 h-5 text-slate-950 group-hover:animate-bounce shrink-0" />
+              <Rocket className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0" />
               <span className="whitespace-nowrap">最初から学ぶ（🔰 準備編へ）</span>
-              <ArrowRight className="w-5 h-5 text-slate-950 group-hover:translate-x-1 transition-transform shrink-0" />
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0" />
             </button>
+
+            {onOpenPlaygroundModal && (
+              <button
+                onClick={onOpenPlaygroundModal}
+                className="px-5 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-slate-900/95 hover:bg-emerald-50 dark:hover:bg-slate-800 text-emerald-800 dark:text-emerald-300 border-2 border-emerald-400/70 dark:border-emerald-500/50 font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                <Terminal className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span className="whitespace-nowrap">Playgroundでコード体験</span>
+              </button>
+            )}
 
             {onOpenMilestoneModal && (
               <button
                 onClick={onOpenMilestoneModal}
-                className="px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 text-slate-800 dark:text-slate-200 hover:text-black dark:hover:text-white border border-slate-300 dark:border-slate-700/80 hover:border-amber-400/50 font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2.5 shadow-md cursor-pointer shrink-0 whitespace-nowrap"
+                className="hidden sm:flex px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700/80 font-bold text-sm transition-all duration-200 items-center justify-center gap-2 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Award className="w-5 h-5 text-amber-500 dark:text-amber-400 shrink-0" />
-                <span className="whitespace-nowrap">公式修了証・進捗確認</span>
+                <Award className="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0" />
+                <span className="whitespace-nowrap">修了証・進捗</span>
                 {completedChapters.length > 0 && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-500/40 text-xs sm:text-sm font-mono font-bold shrink-0">
-                    {completedChapters.length}/13章
+                  <span className="px-2 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-500/40 text-xs font-mono font-bold shrink-0">
+                    {completedChapters.length}/13
                   </span>
                 )}
               </button>
             )}
           </div>
 
-          {/* 初学者・学習者への安心ガイダンス会話バブル */}
-          <div className="pt-2 max-w-2xl space-y-3">
-            <div className="flex items-start gap-3.5 bg-white/95 dark:bg-slate-950/80 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-              <img src="/images/characters/penguin_student.jpg" alt="ペンギン生徒" className="w-11 h-11 rounded-full object-cover border-2 border-amber-400/80 flex-shrink-0 mt-0.5 shadow" />
-              <div className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-sans">
-                <span className="font-bold text-amber-700 dark:text-amber-400 block text-xs sm:text-sm mb-1">ペンギン生徒（初学者）</span>
-                「LinuxでのGUI開発って環境構築やマルチスレッドで挫折しそうで不安です…！」
+          {/* 初学者・学習者への安心ガイダンス会話バブル（モバイルでは視覚カード優先のためコンパクト化） */}
+          <div className="pt-1 max-w-2xl hidden lg:grid lg:grid-cols-2 gap-2.5">
+            <div className="flex items-start gap-2.5 bg-white/95 dark:bg-slate-950/80 p-3 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <img src="/images/characters/penguin_student.webp" alt="ペンギン生徒" width={36} height={36} loading="eager" className="w-9 h-9 rounded-full object-cover border border-amber-400/80 flex-shrink-0 mt-0.5 shadow" />
+              <div className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-sans">
+                <span className="font-bold text-amber-700 dark:text-amber-400 block mb-0.5">ペンギン生徒</span>
+                「LinuxのGUI環境構築で挫折しそうで不安です…」
               </div>
             </div>
-            <div className="flex items-start gap-3.5 bg-cyan-50/95 dark:bg-cyan-950/50 p-4 rounded-2xl border border-cyan-300 dark:border-cyan-500/40 shadow-sm">
-              <img src="/images/characters/shirokuma_sensei.png" alt="シロクマ先生" className="w-11 h-11 rounded-full object-cover border-2 border-cyan-400/80 flex-shrink-0 mt-0.5 shadow" />
-              <div className="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed font-sans">
-                <span className="font-bold text-cyan-800 dark:text-cyan-300 block text-xs sm:text-sm mb-1">シロクマ先生（シニアアーキテクト）</span>
-                「案ずるな！WSLgを使えばWindows上で一瞬でネイティブGUIが立ち上がるぞ。まずは第0章から、針が動き波形が流れる計器画面を一緒に作っていこう！」
+            <div className="flex items-start gap-2.5 bg-cyan-50/95 dark:bg-cyan-950/50 p-3 rounded-xl border border-cyan-300 dark:border-cyan-500/40 shadow-sm">
+              <img src="/images/characters/shirokuma_sensei.webp" alt="シロクマ先生" width={36} height={36} loading="eager" className="w-9 h-9 rounded-full object-cover border border-cyan-400/80 flex-shrink-0 mt-0.5 shadow" />
+              <div className="text-xs text-slate-800 dark:text-slate-100 leading-relaxed font-sans">
+                <span className="font-bold text-cyan-800 dark:text-cyan-300 block mb-0.5">シロクマ先生</span>
+                「WSLgでWindowsでもネイティブ起動！Playground体験もすぐ可能だぞ」
               </div>
             </div>
           </div>
@@ -125,7 +135,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         </div>
         
         {/* 右側: HMIダッシュボードのモックアップとMISSION */}
-        <div className="relative z-10 w-full 2xl:w-1/2 max-w-3xl 2xl:max-w-none flex flex-col gap-6">
+        <div className="relative z-10 w-full lg:w-[46%] max-w-3xl lg:max-w-none flex flex-col gap-4 sm:gap-5">
           <div className="text-sm sm:text-base font-bold text-cyan-600 dark:text-cyan-400 font-mono flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
             TARGET: REALTIME DASHBOARD

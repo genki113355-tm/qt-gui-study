@@ -39,8 +39,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <div className="hidden md:flex items-center gap-2.5 pl-2.5 border-l border-slate-200 dark:border-slate-800">
           <img
-            src="/images/characters/shirokuma_sensei.png"
+            src="/images/characters/shirokuma_sensei.webp"
             alt="シロクマ先生"
+            width={28}
+            height={28}
             className="w-7 h-7 rounded-full object-cover border border-sky-400/50 shadow-xs"
           />
           <span className="font-bold font-sans text-base text-slate-800 dark:text-slate-200 tracking-tight">
@@ -67,10 +69,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* C++ Playgroundモーダル */}
         <button
           onClick={onOpenPlaygroundModal}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-mono font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-300 dark:border-slate-700 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors border border-emerald-300 dark:border-emerald-500/40 cursor-pointer whitespace-nowrap"
           title="オンラインC++コード実行ラボ"
         >
-          <Terminal className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
+          <Terminal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>Playground</span>
         </button>
 

@@ -7,10 +7,9 @@ import { ArcticBackground } from './components/layout/ArcticBackground';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { useSEO } from './hooks/useSEO';
 
-// コード分割（Code Splitting）による初期読み込みの超軽量化
-const TopPageView = React.lazy(() => 
-  import('./components/curriculum/TopPageView').then((m) => ({ default: m.TopPageView }))
-);
+import { TopPageView } from './components/curriculum/TopPageView';
+
+// コード分割（Code Splitting）による初期読み込みの軽量化（トップ初期描画のLOADING遅延をゼロ化）
 const ChapterView = React.lazy(() => 
   import('./components/curriculum/ChapterView').then((m) => ({ default: m.ChapterView }))
 );

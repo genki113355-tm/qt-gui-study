@@ -55,7 +55,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ files, targetHighlight }
       desc.includes('アンチパターン') ||
       desc.includes('破綻') ||
       desc.includes('悪い例') ||
-      code.includes('// ❌') ||
+      code.includes('//') ||
       code.includes('// 【アンチパターン】') ||
       code.includes('// ※悪い例')
     );

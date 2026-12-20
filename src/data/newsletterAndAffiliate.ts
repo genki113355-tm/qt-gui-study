@@ -54,8 +54,8 @@ export const QT_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: 'Jasmin Blanchette / Mark Summerfield 著',
     publisher: 'オーム社',
     category: 'Qt公式解説書',
-    tag: '👑 Qtフレームワーク設計思想の基礎バイブル',
-    icon: '📘',
+    tag: 'Qtフレームワーク設計思想の基礎バイブル',
+    icon: '',
     isbnOrKeyword: '入門 Qt プログラミング',
     priceHint: '定価 ¥4,180 前後',
     description:
@@ -68,8 +68,8 @@ export const QT_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: 'Chris Simmonds 著',
     publisher: 'オライリー・ジャパン',
     category: '組込みLinux開発',
-    tag: '🛠 Yocto・Wayland/Weston・クロス開発',
-    icon: '📕',
+    tag: 'Yocto・Wayland/Weston・クロス開発',
+    icon: '',
     isbnOrKeyword: 'マスタリング 組込みLinux システム構築',
     priceHint: '定価 ¥4,620',
     description:
@@ -83,7 +83,7 @@ export const QT_RECOMMENDED_PRODUCTS: BookItem[] = [
     publisher: '技術評論社',
     category: 'GUIアーキテクチャ',
     tag: '現代的なリッチUI＆C++バックエンド連携',
-    icon: '📙',
+    icon: '',
     isbnOrKeyword: 'Qt Quick QML プログラミング',
     priceHint: '定価 ¥3,500 前後',
     description:
@@ -144,7 +144,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
     officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
-    icon: '🎧',
+    icon: '',
     recommendPoint: 'コード実装の息抜きに、耳からソフト設計やチーム開発の知見を増やすのがおすすめじゃ！'
   },
   {
@@ -158,7 +158,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
     officialAnchorText: '長期保証付きで常時400種4000台の中古PCを販売【PC WRAP】',
     trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
-    icon: '💻',
+    icon: '',
     recommendPoint: 'サブ機にLinuxをクリーンインストールしておけば、AppImage配布確認も一瞬じゃぞ！'
   },
   {
@@ -172,7 +172,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BACLI+DB9YR6+5B0Y+TRVYQ',
     officialAnchorText: 'メーカー・製造業に特化！経験豊富なコンサルが導く転職支援【メーカーズジョブ】',
     trackingPixelUrl: 'https://www10.a8.net/0.gif?a8mat=4BACLI+DB9YR6+5B0Y+TRVYQ',
-    icon: '💼',
+    icon: '',
     recommendPoint: 'Qtの実務評価が高い業界をピンポイントで探せるので効率的じゃ！'
   },
   {
@@ -186,7 +186,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: A8_RAKUTEN_TOP_URL,
     officialAnchorText: '楽天市場で開発ボード・書籍を探す ↗',
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
-    icon: '🛒',
+    icon: '',
     recommendPoint: 'ラズパイやタッチ液晶パネルなど、実機でQt GUIを動かすハードウェアを楽天ポイントでお得に調達じゃ！'
   }
 ];

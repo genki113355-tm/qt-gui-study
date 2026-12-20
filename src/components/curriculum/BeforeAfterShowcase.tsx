@@ -4,7 +4,7 @@ import { GitCompare } from 'lucide-react';
 export const BeforeAfterShowcase: React.FC = () => {
   const [viewMode, setViewMode] = useState<'sideBySide' | 'stage1' | 'stage10'>('sideBySide');
 
-  const stage1Code = `// ❌ 【Stage 1】 最初のコード: 全部入り神クラス GameManager
+  const stage1Code = `// 【Stage 1】 最初のコード: 全部入り神クラス GameManager
 #include <iostream>
 #include <vector>
 
@@ -55,7 +55,7 @@ public:
     }
 };`;
 
-  const stage10Code = `// ✨ 【Stage 10】 最終コード: クリーンECS ＆ ゼロコストモダン設計
+  const stage10Code = `// 【Stage 10】 最終コード: クリーンECS ＆ ゼロコストモダン設計
 #include <memory>
 #include <vector>
 #include <variant>

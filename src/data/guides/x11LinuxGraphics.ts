@@ -44,7 +44,7 @@ ssh -X user@sonar-sensor-node
 
 すると、**プログラムの計算処理は遠隔のサーバー上で行われつつ、ウィンドウの枠とボタンだけが手元のPCの画面に転送されて立ち上がります**。これこそがX11が40年にわたり産業インフラで生き残り続けている「ネットワーク透過性」の強みです。
 
-> **💡 Windows 11 の「WSLg」も同じ仕組み**  
+> ** Windows 11 の「WSLg」も同じ仕組み** 
 > Windows 11のWSL2でLinux GUIアプリがそのままウィンドウとして立ち上がるのは、マイクロソフトがWSL2の裏で軽量なWayland/XWaylandサーバー（RAIL技術）を動かし、RDP（リモートデスクトップ）プロトコルでWindowsホスト側に描画を中継しているためです。`,
       takeaways: [
         {
@@ -121,7 +121,7 @@ connect(pingButton, &QPushButton::clicked, engine, &SonarEngine::triggerPing);
 
 これらにより、防衛・産業界のエンジニアは「Motifの泥臭いC言語配管工事」から解放され、GUI開発の主役は一気にQtへと移行しました。
 
-> **🏛️ 現場の実態：今でも動く「Linux上のMotif」**  
+> ** 現場の実態：今でも動く「Linux上のMotif」** 
 > 完全にQtへ移行したかというと、そうではありません。防衛や原子力、鉄道などの認証済みシステムでは、GUIをQtで全面的に書き直すと「安全認証の再取得」に数億円〜数十億円のコストがかかります。  
 > そのため、ハードウェアをUNIX機から汎用Linux（RHEL/AlmaLinux等）に更新しつつ、**GUIコードは当時のMotif（OpenMotif）のままLinux上で再コンパイルして延命させている現役システム**が現在でも多数稼働しています。`,
       takeaways: [

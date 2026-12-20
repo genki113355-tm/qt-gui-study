@@ -42,7 +42,7 @@ export const chapter8: Chapter = {
       badge: 'Modern 1',
       url: '/cpp/modern/chapter-1',
       description: 'std::unique_ptr / std::shared_ptr の内部構造、カスタムデリータ、循環参照の防止策を深く学びます。',
-      icon: '🧠',
+      icon: 'RAII',
     },
   ],
   description: 'Qt独自のQObject親子ツリー所有権と、C++標準のスマートポインタ（std::shared_ptr / std::unique_ptr / QPointer）の境界線を明確化し、二重解放（Double-Free）やメモリリークのない堅牢なシステムを設計します。',

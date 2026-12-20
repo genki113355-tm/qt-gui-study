@@ -139,19 +139,19 @@ async function generateSEO() {
     const initialContent = `
       <div style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: sans-serif; line-height: 1.6; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/qt/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>${article.badge}</span>
+          <a href="/qt/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>${article.badge}</span>
         </nav>
         <h1 style="font-size: 28px; margin-bottom: 12px; color: #ffffff;">${article.title}</h1>
         <p style="font-size: 18px; color: #38bdf8; margin-bottom: 20px;"><strong>${article.subtitle}</strong></p>
         <p style="font-size: 16px; color: #94a3b8; margin-bottom: 30px;">${article.description}</p>
         <hr style="border: 0; border-top: 1px solid #1e293b; margin: 30px 0;" />
         <div style="background: #040810; padding: 20px; border-radius: 12px; border: 1px solid #0ea5e9;">
-          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">🐻‍❄️ シロクマQt×C++ラボ（Qt 6 / QML / CMake 実践学習）</h2>
+          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">シロクマQt×C++ラボ（Qt 6 / QML / CMake 実践学習）</h2>
           <p style="color: #cbd5e1;">Qt 6・QML・C++17 による 60fps リアルタイム波形描画・QThread 非同期設計・UDP 通信・AppImage 配布までを、全 13 章のテキストと配布コード（qt-examples.zip）＆ YouTube 解説動画で学べます。</p>
           <p>
             <a href="/qt/${article.slug}/" style="display: inline-block; padding: 10px 20px; background: #0284c7; color: white; border-radius: 8px; text-decoration: none; font-weight: bold; margin-right: 10px;">この章を読む →</a>
-            <a href="https://youtu.be/LvvktGpUJok" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 16px; background: #0f172a; color: #34d399; border: 1px solid #10b981; border-radius: 8px; text-decoration: none; font-weight: bold; margin-right: 8px;">🎬 動画 Part 1 ↗</a>
-            <a href="https://youtu.be/SPaCk9WuRZ4" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 16px; background: #0f172a; color: #38bdf8; border: 1px solid #0ea5e9; border-radius: 8px; text-decoration: none; font-weight: bold;">🎬 動画 Part 2 ↗</a>
+            <a href="https://youtu.be/LvvktGpUJok" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 16px; background: #0f172a; color: #34d399; border: 1px solid #10b981; border-radius: 8px; text-decoration: none; font-weight: bold; margin-right: 8px;">動画 Part 1 ↗</a>
+            <a href="https://youtu.be/SPaCk9WuRZ4" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 16px; background: #0f172a; color: #38bdf8; border: 1px solid #0ea5e9; border-radius: 8px; text-decoration: none; font-weight: bold;">動画 Part 2 ↗</a>
           </p>
         </div>
       </div>
@@ -234,7 +234,7 @@ async function generateSEO() {
         <h1 style="font-size: 28px; color: #ffffff; margin: 0 0 12px;">${escapeHtml(siteTitle)}</h1>
         <p style="font-size: 15px; color: #cbd5e1; margin: 0 0 20px;">${escapeHtml(siteDesc)} CMake環境構築からシグナル＆スロット、QThread非同期設計、60fpsリアルタイム波形描画、QUdpSocket通信、Linux AppImage配布まで全章テキストと配布ソースコード（qt-examples.zip）＆ YouTube 解説動画で学べます。</p>
         <section style="margin-bottom: 24px;">
-          <h2 style="font-size: 20px; color: #38bdf8; margin: 0 0 12px;">📚 全カリキュラム・技術ガイド一覧</h2>
+          <h2 style="font-size: 20px; color: #38bdf8; margin: 0 0 12px;">全カリキュラム・技術ガイド一覧</h2>
           <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
             ${chapterLinksHtml}
           </ul>

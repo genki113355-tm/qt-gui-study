@@ -258,7 +258,7 @@ Window {
                 anchors.margins: 12
 
                 Text {
-                    text: root.hasAlarm ? "🚨 " + root.alarmMessage : "⚡ HMI SYSTEM MONITOR: ONLINE"
+                    text: root.hasAlarm ? "" + root.alarmMessage : "HMI SYSTEM MONITOR: ONLINE"
                     color: root.hasAlarm ? "#fef2f2" : "#38bdf8"
                     font.bold: true
                     font.pixelSize: 14

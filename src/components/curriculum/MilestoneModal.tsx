@@ -38,9 +38,9 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
   const milestones: Milestone[] = [
     {
       id: 'qt-master',
-      title: '👑 Qt GUIダッシュボード開発 完全制覇',
+      title: 'Qt GUIダッシュボード開発 完全制覇',
       shortTitle: '全カリキュラム修了証',
-      icon: '👑',
+      icon: 'MASTER',
       trackName: `全${QT_CHAPTERS.length}章完全制覇`,
       total: QT_CHAPTERS.length,
       completedCount: totalCount > QT_CHAPTERS.length ? QT_CHAPTERS.length : totalCount,
@@ -50,7 +50,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
         'リアルタイム描画とマルチスレッド非同期処理',
         'CMakeとLinux環境でのネイティブアプリケーション構築',
       ],
-      shareMessage: `🏆 【シロクマQt×C++ラボ】公式修了証を獲得しました！\nLinuxでのリアルタイム計器ダッシュボード開発カリキュラムを全章制覇しました！\n\n#cpp #Qt #シロクマQtラボ #プログラミング学習`
+      shareMessage: `【シロクマQt×C++ラボ】公式修了証を獲得しました！\nLinuxでのリアルタイム計器ダッシュボード開発カリキュラムを全章制覇しました！\n\n#cpp #Qt #シロクマQtラボ #プログラミング学習`
     }
   ];
 
@@ -140,8 +140,8 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                     )}
                     
                     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                      <div className={`text-5xl sm:text-6xl p-4 rounded-2xl flex-shrink-0 ${
-                        m.isUnlocked ? 'bg-slate-950 shadow-inner border border-slate-200 dark:border-slate-800' : 'bg-slate-900'
+                      <div className={`text-sm font-mono font-extrabold tracking-widest px-4 py-3 rounded-2xl flex-shrink-0 ${
+                        m.isUnlocked ? 'bg-slate-950 text-cyan-300 shadow-inner border border-slate-200 dark:border-slate-800' : 'bg-slate-900 text-slate-400'
                       }`}>
                         {m.icon}
                       </div>
@@ -189,7 +189,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 blur-[100px] rounded-full"></div>
                 
                 <div className="relative z-10 flex flex-col items-center text-center space-y-6">
-                  <div className="text-6xl sm:text-8xl mb-2 drop-shadow-2xl">{selectedMilestone.icon}</div>
+                  <div className="text-sm font-mono font-black tracking-widest px-4 py-1.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 mb-2">{selectedMilestone.icon}</div>
                   
                   <div className="space-y-2">
                     <div className="text-cyan-400 font-black tracking-widest text-sm sm:text-base uppercase">Official Certificate</div>

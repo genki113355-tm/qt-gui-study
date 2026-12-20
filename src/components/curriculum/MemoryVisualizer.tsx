@@ -304,8 +304,8 @@ export const MemoryVisualizer: React.FC<MemoryVisualizerProps> = ({ memoryMap })
                   </div>
 
                   <div className="mt-3 p-2.5 rounded bg-emerald-950/30 border border-emerald-500/20 text-xs text-emerald-300 font-sans flex items-center justify-between">
-                    <span>💥 敵撃破時に <code className="font-mono text-white">emplace_back()</code> で動的誕生</span>
-                    <span>💨 寿命ゼロで <code className="font-mono text-white">erase()</code> で安全解放</span>
+                    <span>敵撃破時に <code className="font-mono text-white">emplace_back()</code> で動的誕生</span>
+                    <span>寿命ゼロで <code className="font-mono text-white">erase()</code> で安全解放</span>
                   </div>
                 </div>
               </div>

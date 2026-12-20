@@ -42,7 +42,7 @@ export const chapter10: Chapter = {
       badge: 'Chap 9',
       url: '/auto/chapter/9',
       description: 'AddressSanitizer (ASan) や UndefinedBehaviorSanitizer、Valgrindによるメモリ破壊・リーク自動検出を学びます。',
-      icon: '🛡️',
+      icon: 'ASAN',
     },
     {
       title: 'GitHub ActionsによるCI/CD自動化実践',
@@ -50,7 +50,7 @@ export const chapter10: Chapter = {
       badge: 'Chap 10',
       url: '/auto/chapter/10',
       description: 'CIパイプラインで自動テストと静的・動的解析を走らせる自動化ワークフローを構築します。',
-      icon: '🚀',
+      icon: 'CI/CD',
     },
   ],
   description: 'アプリが重い・メモリを食う時の原因特定。ボトルネックの解析とフレームレート安定化の手法。',

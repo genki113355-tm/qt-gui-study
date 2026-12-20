@@ -42,7 +42,7 @@ export const chapter6: Chapter = {
       badge: 'Classic 11',
       url: '/cpp/classic/chapter-11',
       description: 'ヒープ確保とスタックのコスト、固定サイズバッファがなぜ高速なのかをメモリ構造から理解します。',
-      icon: '📈',
+      icon: 'PLOT',
     },
   ],
   description: 'オシロスコープやレーダー波形など、毎秒数千点の高頻度ストリームをGUIフリーズを起こさずに滑らかな60fpsでリアルタイム描画するアーキテクチャを習得します。',

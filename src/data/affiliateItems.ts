@@ -23,7 +23,7 @@ export const AFFILIATE_DATA: {
       id: 'qt-audible-item',
       category: 'busy',
       badge: '30日間無料体験',
-      emoji: '🎧',
+      emoji: '',
       title: 'Amazon Audible（移動中の耳学習）',
       subtitle: '設計・思考法や技術教養をスキマ時間に音声インプット',
       description:
@@ -43,7 +43,7 @@ export const AFFILIATE_DATA: {
       id: 'qt-onsuku-item',
       category: 'busy',
       badge: '定額スキル学習',
-      emoji: '📘',
+      emoji: '',
       title: 'オンスク.JP（資格学習ウケホーダイ）',
       subtitle: 'スキマ時間でIT基礎・資格知識を手軽に動画復習',
       description:
@@ -65,7 +65,7 @@ export const AFFILIATE_DATA: {
       id: 'qt-pcwrap-item',
       category: 'reward',
       badge: '実機Ubuntu検証用PC',
-      emoji: '💻',
+      emoji: '',
       title: 'PC WRAP（長期保証付き中古PC）',
       subtitle: 'Qt 6 + OpenGLを実機Linuxで走らせる検証サブ機を手頃に導入',
       description:
@@ -85,7 +85,7 @@ export const AFFILIATE_DATA: {
       id: 'qt-makers-item',
       category: 'reward',
       badge: 'HMI・メーカー転職',
-      emoji: '🏭',
+      emoji: '',
       title: 'メーカーズジョブ（製造業・制御開発特化）',
       subtitle: 'Qt×Linux・組込みHMIスキルが最も評価される開発現場へ',
       description:

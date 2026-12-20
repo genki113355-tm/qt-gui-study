@@ -163,7 +163,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-700 transition shadow-xs cursor-pointer"
                 title="トップページへ戻る"
               >
-                <span>🏠</span>
                 <span>TOP</span>
               </button>
               <span className="text-slate-400 dark:text-slate-600">/</span>
@@ -224,7 +223,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         <div className="rounded-2xl bg-gradient-to-r from-sky-50/90 via-cyan-50/60 to-white dark:from-slate-900/95 dark:via-[#0c1424] dark:to-slate-900/95 p-4 sm:p-5 border border-cyan-300 dark:border-cyan-500/40 shadow-md dark:shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="text-lg">📦</span>
               <span className="font-bold font-mono text-base sm:text-lg text-slate-900 dark:text-white">
                 この章の開始コード（GitHubスナップショット）
               </span>
@@ -275,7 +273,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         <div className="rounded-2xl bg-white/90 dark:bg-slate-900/60 p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-md space-y-3 transition-colors">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2">
-              <span className="text-base">📋</span>
               <span className="font-bold font-mono text-sm sm:text-base text-cyan-800 dark:text-cyan-300">
                 この章を始める前の前提知識チェック
               </span>
@@ -354,7 +351,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
               }`}
             >
-              <span>📖 すべて表示</span>
+              <span>すべて表示</span>
             </button>
 
             <button
@@ -366,7 +363,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
               }`}
             >
-              <span>📝 解説・設計</span>
+              <span>解説・設計</span>
               <span className="text-xs opacity-75">({chapter.sections.length}節)</span>
             </button>
 
@@ -380,7 +377,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
                 }`}
               >
-                <span>💻 コード</span>
+                <span>コード</span>
                 <span className="text-xs opacity-75">({allCodeFiles.length}ファイル)</span>
               </button>
             )}
@@ -394,7 +391,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
               }`}
             >
-              <span>🧪 演習・クイズ</span>
+              <span>演習・クイズ</span>
               {chapter.quiz && chapter.quiz.length > 0 && (
                 <span className="text-xs opacity-75">(クイズ{chapter.quiz.length}問)</span>
               )}
@@ -692,7 +689,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                       )}
                       <div className="space-y-1">
                         <div className="font-bold mb-1 flex items-center gap-2 text-base sm:text-lg">
-                          {isCorrect ? '🎉 正解！シロクマ先生とハイタッチ！' : '❌ おしい！'}
+                          {isCorrect ? '正解！シロクマ先生とハイタッチ！' : 'おしい！'}
                         </div>
                         <div className="text-slate-800 dark:text-slate-200 leading-relaxed">{q.explanation}</div>
                         {isCorrect && (
@@ -753,7 +750,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         <details className="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden group">
           <summary className="list-none cursor-pointer p-4 sm:p-5 flex items-center justify-between gap-3 hover:bg-cyan-50/40 dark:hover:bg-slate-900/60 transition-colors">
             <h3 className="text-base sm:text-lg font-bold font-mono text-slate-900 dark:text-white flex items-center gap-2">
-              <span>🔗</span>
               <span>関連ラボでさらに深める（シロクマ技術エコシステム）</span>
             </h3>
             <span className="text-xs font-mono text-cyan-800 dark:text-cyan-400 bg-cyan-100 dark:bg-cyan-950/60 px-2.5 py-1 rounded-full border border-cyan-300 dark:border-cyan-500/30 font-bold shrink-0">
@@ -803,7 +799,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       {/* 関連おすすめ情報・PRプロモーションバナー（章末折りたたみ） */}
       <details className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 shadow-sm overflow-hidden">
         <summary className="list-none cursor-pointer px-4 py-3 flex items-center justify-between text-xs font-mono font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
-          <span>📚 おすすめ学習リソース・スクール [PR]</span>
+          <span>おすすめ学習リソース・スクール [PR]</span>
           <span>表示 ▼</span>
         </summary>
         <div className="p-4 pt-2 border-t border-slate-200 dark:border-slate-800">
@@ -846,7 +842,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
           <div className="flex items-center gap-3 ml-auto flex-wrap">
             <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950 dark:border-emerald-500/40 dark:text-emerald-400 text-xs sm:text-sm font-mono font-bold">
               <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span>🎉 カリキュラム読破お疲れ様でした！実践に活かしましょう！</span>
+              <span>カリキュラム読破お疲れ様でした！実践に活かしましょう！</span>
             </span>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

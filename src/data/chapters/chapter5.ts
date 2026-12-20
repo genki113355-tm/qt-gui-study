@@ -42,7 +42,7 @@ export const chapter5: Chapter = {
       badge: 'Classic 17',
       url: '/cpp/classic/chapter-17',
       description: '標準C++のstd::threadやstd::mutex、レースコンディションの回避方法を体系的に学びます。',
-      icon: '🧵',
+      icon: 'THREAD',
     },
   ],
   description: 'GUIをフリーズさせない！ワーカースレッドの構築と、スレッド間でのシグナル・スロットを通じた安全なデータ受け渡しを学びます。',

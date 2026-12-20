@@ -70,7 +70,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                 }`}
               >
-                <span>🏠</span>
                 <span>サイトTOP</span>
               </button>
               <ThemeToggle showLabel={false} />
@@ -89,7 +88,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50'
                 }`}
               >
-                <span>🏠</span>
                 <span>サイトTOPへ戻る</span>
               </button>
             </div>
@@ -115,7 +113,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     >
                       {ch.id === 0 ? (
                         <span className="font-mono text-xs text-amber-600 dark:text-amber-400 font-bold flex items-center gap-1">
-                          <span>🔰</span>
                           <span>CHAPTER 0（環境構築・準備編）</span>
                         </span>
                       ) : (
@@ -172,7 +169,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <details className="group">
             <summary className="list-none cursor-pointer flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-900/60 hover:bg-sky-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
               <span className="flex items-center gap-1.5">
-                <span>🔗</span>
                 <span>技術エコシステム ＆ PR</span>
               </span>
               <span className="text-slate-500 group-open:hidden">▼</span>
@@ -185,7 +181,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🏛️</span>
                   <div className="text-sm font-bold text-sky-800 dark:text-cyan-300 group-hover:text-sky-950 dark:group-hover:text-white font-sans truncate">
                     総合ポータル
                   </div>
@@ -240,7 +235,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🎬</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 font-sans truncate">
                     シロクマTech 動画講座
                   </div>
@@ -277,7 +271,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm">🐬</span>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 font-sans truncate">
                     水中音響 ADVANCED
                   </div>

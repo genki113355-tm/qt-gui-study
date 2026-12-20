@@ -51,7 +51,6 @@ cmake --build build -j`;
         <div className="p-4 rounded-2xl bg-gradient-to-r from-cyan-50 via-sky-50 to-blue-50 dark:from-cyan-950/70 dark:via-slate-900 dark:to-blue-950/70 border border-cyan-300 dark:border-cyan-500/40 mb-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-              <span className="text-base">📦</span>
               <span>全 13 章の Qt 6 × C++ 実機サンプル一式</span>
               <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-500/30">
                 ZIP形式 (CMake + QML + C++)

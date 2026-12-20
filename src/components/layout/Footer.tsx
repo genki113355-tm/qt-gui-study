@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#0a0f18] border border-emerald-200 dark:border-emerald-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    📝
+                   
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -157,7 +157,7 @@ export const Footer: React.FC = () => {
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    🐬
+                   
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -281,7 +281,7 @@ export const Footer: React.FC = () => {
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-700/50 flex items-center justify-center text-lg flex-shrink-0">
-                    🎛️
+                   
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 mb-0.5">

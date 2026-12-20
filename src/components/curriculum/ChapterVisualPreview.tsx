@@ -145,7 +145,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
               {/* 1990s */}
               <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
                 <div className="flex justify-between items-center text-slate-300 font-bold">
-                  <span>🏛️ 1990s: UNIX ＋ OSF/Motif</span>
+                  <span>1990s: UNIX ＋ OSF/Motif</span>
                   <span className="text-xs text-slate-500">Solaris / IRIX</span>
                 </div>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -167,7 +167,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
               {/* 2020s */}
               <div className="p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/40">
                 <div className="flex justify-between items-center text-emerald-300 font-bold">
-                  <span>🚀 2020s: Modern Linux ＋ Qt 6 QML</span>
+                  <span>2020s: Modern Linux ＋ Qt 6 QML</span>
                   <span className="text-xs text-emerald-400 font-bold">現役標準</span>
                 </div>
                 <p className="text-xs text-slate-300 mt-0.5">
@@ -203,7 +203,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
             <div className="w-3 h-3 rounded-full bg-amber-500/90 shadow-xs"></div>
             <div className="w-3 h-3 rounded-full bg-emerald-500/90 shadow-xs"></div>
             <span className="text-xs text-cyan-200 font-bold ml-1.5 truncate">
-              📊 GUI Framework Positioning &amp; Performance Matrix
+              GUI Framework Positioning &amp; Performance Matrix
             </span>
           </div>
           <span className="text-xs px-2 py-0.5 rounded-md bg-cyan-950 border border-cyan-500/40 text-cyan-300 font-bold shrink-0">
@@ -314,13 +314,13 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
             </div>
             <div className="space-y-1 text-slate-300 text-xs">
               <div className="flex items-center gap-1 text-emerald-400 font-semibold">
-                <span>📁</span> <span>CMakeLists.txt (Qt 6.6)</span>
+                <span className="text-[10px] font-mono text-emerald-500">DIR</span> <span>CMakeLists.txt (Qt 6.6)</span>
               </div>
               <div className="flex items-center gap-1 pl-2 text-slate-400">
-                <span>📄</span> <span>main.cpp (C++17 Core)</span>
+                <span className="text-[10px] font-mono text-slate-500">C++</span> <span>main.cpp (C++17 Core)</span>
               </div>
               <div className="flex items-center gap-1 pl-2 text-cyan-300 font-medium">
-                <span>🎨</span> <span>MainDashboard.qml</span>
+                <span className="text-[10px] font-mono text-cyan-400">QML</span> <span>MainDashboard.qml</span>
               </div>
             </div>
             <div className="pt-1.5 border-t border-slate-800 text-xs text-emerald-400 flex items-center gap-1">
@@ -379,7 +379,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
             <div className="w-3 h-3 rounded-full bg-amber-500/90 shadow-xs"></div>
             <div className="w-3 h-3 rounded-full bg-emerald-500/90 shadow-xs"></div>
             <span className="text-xs text-cyan-200 font-bold ml-1.5 truncate">
-              🎯 【本コース完成形】産業用リアルタイムHMIダッシュボード
+              【本コース完成形】産業用リアルタイムHMIダッシュボード
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -517,7 +517,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
     return (
       <div className="w-full max-w-2xl mx-auto rounded-2xl bg-[#040810] border-2 border-cyan-500/40 p-3 sm:p-4 flex flex-col justify-between font-mono shadow-2xl relative overflow-hidden select-none">
         <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-          <span className="text-xs text-cyan-300 font-bold">🎨 Q_PROPERTY Data Binding (Reactive GUI)</span>
+          <span className="text-xs text-cyan-300 font-bold">Q_PROPERTY Data Binding (Reactive GUI)</span>
           <span className="text-xs text-emerald-400 font-bold">Value: {sliderVal}</span>
         </div>
 
@@ -564,7 +564,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
     return (
       <div className="w-full max-w-2xl mx-auto rounded-2xl bg-[#040810] border-2 border-cyan-500/40 p-3 sm:p-4 flex flex-col justify-between font-mono shadow-2xl relative overflow-hidden select-none">
         <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-          <span className="text-xs text-cyan-300 font-bold">🏎️ Custom QQuickPaintedItem Tachometer</span>
+          <span className="text-xs text-cyan-300 font-bold">Custom QQuickPaintedItem Tachometer</span>
           <span className="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-bold">
             Hardware 60 FPS
           </span>
@@ -605,7 +605,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
               onClick={() => setSliderVal(prev => (prev + 20) % 100)} 
               className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition active:scale-95 cursor-pointer"
             >
-              🚀 Accelerate (加速テスト)
+              Accelerate (加速テスト)
             </button>
           </div>
         </div>
@@ -625,7 +625,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
     return (
       <div className="w-full max-w-2xl mx-auto rounded-2xl bg-[#040810] border-2 border-cyan-500/40 p-3 sm:p-4 flex flex-col justify-between font-mono shadow-2xl relative overflow-hidden select-none">
         <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-          <span className="text-xs text-cyan-300 font-bold">📡 QUdpSocket &amp; Qt Graphs Stream</span>
+          <span className="text-xs text-cyan-300 font-bold">QUdpSocket &amp; Qt Graphs Stream</span>
           <span className="text-xs px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40 font-bold">
             1000Hz Non-blocking
           </span>
@@ -655,7 +655,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
     return (
       <div className="w-full max-w-2xl mx-auto rounded-2xl bg-[#040810] border-2 border-cyan-500/40 p-3 sm:p-4 flex flex-col justify-between font-mono shadow-2xl relative overflow-hidden select-none">
         <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-          <span className="text-xs text-cyan-300 font-bold">⚙️ Multithreading Architecture (QThread)</span>
+          <span className="text-xs text-cyan-300 font-bold">Multithreading Architecture (QThread)</span>
           <span className="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-bold">
             UI Thread: No Freeze
           </span>
@@ -699,7 +699,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
       <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-          <span className="text-xs text-cyan-200 font-bold">🚀 FINAL INTEGRATED PRODUCTION HMI</span>
+          <span className="text-xs text-cyan-200 font-bold">FINAL INTEGRATED PRODUCTION HMI</span>
         </div>
         <div className="flex items-center gap-2 text-xs">
           <span className="text-emerald-400 font-bold">60 FPS</span>

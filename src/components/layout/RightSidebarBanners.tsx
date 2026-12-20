@@ -195,7 +195,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
                   : 'bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-cyan-50 dark:hover:bg-slate-700'
               }`}
             >
-              <span className="font-bold text-xs truncate">🔰 Chapter 0</span>
+              <span className="font-bold text-xs truncate">Chapter 0</span>
               <span className="text-xs opacity-75 font-mono truncate">環境セットアップ</span>
             </button>
             <button

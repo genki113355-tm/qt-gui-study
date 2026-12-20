@@ -60,7 +60,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-black text-sm sm:text-base shadow-[0_0_24px_rgba(34,211,238,0.3)] hover:shadow-[0_0_36px_rgba(34,211,238,0.5)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
             >
               <Rocket className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0" />
-              <span className="whitespace-nowrap">最初から学ぶ（🔰 準備編へ）</span>
+              <span className="whitespace-nowrap">最初から学ぶ（ 準備編へ）</span>
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0" />
             </button>
 
@@ -110,13 +110,13 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
           {/* ペルソナ別おすすめ開始章 */}
           <div className="pt-2">
-            <span className="text-sm sm:text-base font-mono font-bold text-slate-700 dark:text-slate-300 block mb-2.5">🎯 あなたのレベルに合わせて選ぶ：</span>
+            <span className="text-sm sm:text-base font-mono font-bold text-slate-700 dark:text-slate-300 block mb-2.5">あなたのレベルに合わせて選ぶ：</span>
             <div className="flex flex-wrap gap-2.5 text-xs sm:text-sm font-sans">
               <button
                 onClick={() => onSelectChapter('chapter-0')}
                 className="px-4 py-2 rounded-xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 text-slate-700 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300 border border-slate-300 dark:border-slate-700/60 hover:border-cyan-400 dark:hover:border-cyan-500/40 transition flex items-center gap-1.5 cursor-pointer shadow-sm font-medium"
               >
-                <span className="text-cyan-700 dark:text-cyan-400 font-bold">【未経験】</span>🔰 準備編 環境セットアップ ➔
+                <span className="text-cyan-700 dark:text-cyan-400 font-bold">【未経験】</span>準備編 環境セットアップ ➔
               </button>
               <button
                 onClick={() => onSelectChapter('chapter-3')}
@@ -201,7 +201,6 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold mb-2">
-              <span>🎬</span>
               <span>YOUTUBE 解説動画連動 • 全 12 話チャプター付き</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white leading-snug">
@@ -352,7 +351,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <li>ネイティブGUIの王道アーキテクチャを学びたい方</li>
               </ul>
               <p className="p-3 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 rounded-xl text-emerald-800 dark:text-emerald-400/90 text-xs sm:text-sm leading-relaxed">
-                ※QtやCMake未経験でも、🔰 準備編の環境セットアップから順を追って学べます。
+                ※QtやCMake未経験でも、 準備編の環境セットアップから順を追って学べます。
               </p>
             </div>
           </div>
@@ -390,7 +389,6 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             <h2 className="text-3xl sm:text-4xl font-black font-sans text-slate-900 dark:text-white">カリキュラム一覧</h2>
           </div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-50 dark:bg-cyan-950/50 border border-sky-200 dark:border-cyan-500/30 text-xs sm:text-sm font-sans text-sky-800 dark:text-cyan-300 shadow-xs">
-            <span className="text-base">💡</span>
             <span>※ 自動化ラボ等と異なり、環境構築を丁寧に行うため<strong>【第0章】</strong>からスタートします</span>
           </div>
         </div>
@@ -406,7 +404,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/40'
                     : 'text-cyan-700 dark:text-cyan-400 bg-cyan-100 dark:bg-cyan-950/50 border-cyan-200 dark:border-cyan-800/30'
                 }`}>
-                  {chapter.id === 0 ? '🔰 CHAPTER 0 (準備編)' : `CHAPTER ${chapter.id}`}
+                  {chapter.id === 0 ? 'CHAPTER 0 (準備編)' : `CHAPTER ${chapter.id}`}
                 </span>
               </div>
               <h3 className="text-slate-900 dark:text-slate-100 font-bold font-sans text-base sm:text-lg leading-snug group-hover:text-cyan-600 dark:group-hover:text-white transition-colors flex-grow">
@@ -426,7 +424,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
       {/* おすすめ学習リソース ＆ スクール（折りたたみ） */}
       <details className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 shadow-sm overflow-hidden group">
         <summary className="list-none cursor-pointer px-4 py-3.5 flex items-center justify-between text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 select-none">
-          <span>📚 おすすめ学習リソース・ITスクール [PR]</span>
+          <span>おすすめ学習リソース・ITスクール [PR]</span>
           <span className="text-xs text-cyan-700 dark:text-cyan-400">表示 ▼</span>
         </summary>
         <div className="p-4 pt-2 border-t border-slate-200 dark:border-slate-800">

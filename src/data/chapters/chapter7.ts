@@ -224,7 +224,7 @@ Rectangle {
         spacing: 12
 
         Text {
-            text: isCritical ? "🚨 CRITICAL ALARM:" : "⚠️ WARNING:"
+            text: isCritical ? "CRITICAL ALARM:" : "WARNING:"
             color: "white"
             font.bold: true
             font.pixelSize: 14

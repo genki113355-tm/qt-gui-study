@@ -8,8 +8,8 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 const baseUrl = 'https://shirokuma-tech.jp/qt';
-const siteTitle = 'シロクマQt×C++ラボ 〜Linuxで動くリアルタイム計器・産業用GUI開発〜';
-const siteDesc = 'Qt/QMLとモダンC++を駆使し、Linux環境で動くリアルタイム波形描画・計器HMIダッシュボードを構築する実践型エンジニアリング学習メディア。';
+const siteTitle = 'Qt 6 × C++ GUI開発実践｜CMake・QML・マルチスレッド計器開発 | シロクマQtラボ';
+const siteDesc = 'Qt 6とQML・モダンC++17でLinux/Windows両対応のリアルタイム計器・産業用GUIアプリを作る実践ガイド。CMake環境構築からシグナル＆スロット、マルチスレッド波形描画まで体系解説。';
 const ogImage = `${baseUrl}/images/characters_mission.jpg`;
 
 async function generateSEO() {
@@ -47,7 +47,7 @@ async function generateSEO() {
       fs.mkdirSync(articleDir, { recursive: true });
     }
 
-    const pageTitle = `${article.title} | シロクマQt×C++ラボ`;
+    const pageTitle = `${article.seoTitle || article.title} | シロクマQt×C++ラボ`;
     const pageDesc = article.seoDescription || `${article.subtitle}。${article.description.slice(0, 130)}...`;
     const pageUrl = `${baseUrl}/${article.slug}/`;
 

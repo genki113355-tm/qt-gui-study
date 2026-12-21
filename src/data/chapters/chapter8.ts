@@ -6,9 +6,10 @@ export const chapter8: Chapter = {
   courseTrack: 'modern',
   courseChapterCode: 'Ch.8',
   title: '第8章：大容量データのメモリ管理：Qtアプリでのスマートポインタの正しい使い方',
+  seoTitle: 'Qt スマートポインタとQObject親子所有権の使い分け｜二重解放(Double Free)防止',
   subtitle: 'QObject親子ツリーとC++スマートポインタの協調設計',
   badge: '第2部：マルチスレッド',
-  seoDescription: 'QtにおけるQObject親子ツリー所有権とC++標準スマートポインタ（std::shared_ptr/unique_ptr/QPointer）の正しい使い分け、二重解放（Double-Free）防止を解説。',
+  seoDescription: 'QtでなぜQObjectにstd::unique_ptrを使うと二重解放(Double Free)が起きるのか？QObject親子ツリー、QPointer、std::shared_ptrでのマルチスレッドゼロコピー転送の正しい使い分けを図解。',
   githubSnapshot: {
     tagOrBranch: 'ch08-memory',
     folderPath: 'examples/ch08-memory-management',

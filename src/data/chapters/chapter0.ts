@@ -6,10 +6,11 @@ export const chapter0: Chapter = {
   courseTrack: 'classic',
   courseChapterCode: '準備編',
   title: '準備編：開発環境セットアップとモダンQtワークフロー',
+  seoTitle: 'Qt 6 開発環境構築（Linux/WSL2・CMake・Ninja・VSCode/Qt Creator手順）',
   subtitle: 'Qt 6、モダンCMake、Ninja、Qt Creator / VS Code の完全導入',
   badge: '準備編',
   description: 'Qtを使った本格的なC++ GUI開発を始める前に、Linux/WSL2環境でモダンなビルドシステム (CMake + Ninja) とコーディング環境 (VSCode/Qt Creator) を構築する手順を解説します。',
-  seoDescription: 'Qt 6、モダンCMake、Ninja、Qt Creator/VS Codeの開発環境セットアップ手順。Linux/WSL2環境でのビルド設定とQt 5からの移行ポイントを徹底解説。',
+  seoDescription: 'Ubuntu/WSL2にQt 6開発環境を構築する全手順。apt/オンラインインストーラ導入、CMake＋Ninja高速ビルド設定、VS Code／Qt Creator連携、Qt 5との違いまで実務向けに徹底解説。',
   githubSnapshot: {
     tagOrBranch: 'ch00-setup',
     folderPath: 'examples/ch00-env-setup',

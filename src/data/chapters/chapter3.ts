@@ -6,10 +6,11 @@ export const chapter3: Chapter = {
   courseTrack: 'classic',
   courseChapterCode: 'Ch.3',
   title: '第3章：Qtの根幹「シグナル＆スロット」とオブジェクト指向設計',
+  seoTitle: 'Qt シグナル＆スロット入門｜新旧connect構文とMOCの仕組みをC++図解',
   subtitle: 'コールバック地獄を解消する疎結合アーキテクチャ',
   badge: '第1部：Qtアーキテクチャ',
   description: 'コールバック地獄を解消するQt最大の発明。コンポーネント間の疎結合なイベント駆動アーキテクチャを学びます。',
-  seoDescription: 'Qtの核となるシグナル＆スロット機構。新旧connect構文の型安全性比較とMOCの仕組み、疎結合なイベント駆動アーキテクチャを解説。',
+  seoDescription: 'Qtの核「シグナル＆スロット」をC++図解。SIGNAL/SLOTマクロ旧構文と関数ポインタ新connect構文の型安全性比較、MOC(Meta-Object Compiler)の動作、QML連携まで解説。',
   githubSnapshot: {
     tagOrBranch: 'ch02-signals',
     folderPath: 'examples/ch02-signals-slots',

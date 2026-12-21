@@ -212,6 +212,7 @@ export interface Chapter {
   courseTrack?: CourseTrack;
   courseChapterCode?: string; // e.g. 'C1', 'C2', 'M1', 'M2', 'R1', 'G1'
   title: string;
+  seoTitle?: string;
   subtitle: string;
   badge: string;
   description: string;

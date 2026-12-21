@@ -135,17 +135,113 @@ async function generateSEO() {
       '@graph': jsonLdGraph
     });
 
+    let navLinksHtml = '';
+    if (article.prevChapterSlug || article.nextChapterSlug) {
+      navLinksHtml = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 24px 0; padding: 14px 16px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b; font-size: 14px;">
+          <div>
+            ${article.prevChapterSlug ? `<a href="/qt/${article.prevChapterSlug}/" style="color: #38bdf8; text-decoration: none; font-weight: bold;">← 前の章へ進む</a>` : '<span style="color: #64748b;">（最初の章）</span>'}
+          </div>
+          <div>
+            ${article.nextChapterSlug ? `<a href="/qt/${article.nextChapterSlug}/" style="color: #38bdf8; text-decoration: none; font-weight: bold;">次の章へ進む →</a>` : '<span style="color: #64748b;">（最終章）</span>'}
+          </div>
+        </div>
+      `;
+    }
+
+    let sectionsHtml = '';
+    if (Array.isArray(article.sections) && article.sections.length > 0) {
+      sectionsHtml = article.sections.map((sec) => {
+        const dialogueHtml = Array.isArray(sec.dialogueBefore) && sec.dialogueBefore.length > 0
+          ? `<div style="margin: 16px 0; display: flex; flex-direction: column; gap: 10px;">
+              ${sec.dialogueBefore.map((d) => {
+                const isShirokuma = d.speaker === 'shirokuma';
+                const speakerName = isShirokuma ? 'シロクマ先生' : 'ペンギン先輩';
+                return `<div style="padding: 12px 16px; border-left: 4px solid ${isShirokuma ? '#0284c7' : '#059669'}; background: ${isShirokuma ? '#0c1b33' : '#06281e'}; border-radius: 8px; font-size: 14px;">
+                  <div style="font-weight: bold; color: ${isShirokuma ? '#38bdf8' : '#34d399'}; margin-bottom: 4px;">${speakerName}</div>
+                  <div style="color: #e2e8f0; line-height: 1.65;">${escapeHtml(d.text || '')}</div>
+                </div>`;
+              }).join('')}
+            </div>`
+          : '';
+
+        const stepsHtml = Array.isArray(sec.processSteps) && sec.processSteps.length > 0
+          ? `<ol style="margin: 16px 0; padding-left: 20px; color: #cbd5e1; font-size: 14px;">
+              ${sec.processSteps.map((st) => `<li style="margin-bottom: 8px;"><strong>${escapeHtml(st.title || '')}</strong>: ${escapeHtml(st.description || '')}</li>`).join('')}
+            </ol>`
+          : '';
+
+        const codeFilesHtml = Array.isArray(sec.codeFiles) && sec.codeFiles.length > 0
+          ? sec.codeFiles.map((cf) => `
+              <div style="margin: 16px 0; border-radius: 10px; overflow: hidden; border: 1px solid #334155; background: #030712;">
+                <div style="padding: 8px 14px; background: #0f172a; border-bottom: 1px solid #1e293b; color: #94a3b8; font-family: monospace; font-size: 12px; font-weight: bold;">${escapeHtml(cf.filename || '')}</div>
+                <pre style="margin: 0; padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; color: #f8fafc;"><code>${escapeHtml(cf.code || '')}</code></pre>
+              </div>
+            `).join('')
+          : '';
+
+        const takeawaysHtml = Array.isArray(sec.takeaways) && sec.takeaways.length > 0
+          ? `<div style="margin: 16px 0; padding: 14px 16px; background: #1e1b4b; border: 1px solid #4338ca; border-radius: 10px;">
+              <div style="font-weight: bold; color: #a5b4fc; font-size: 14px; margin-bottom: 6px;">このセクションの重要ポイント</div>
+              <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #e0e7ff; line-height: 1.6;">
+                ${sec.takeaways.map((t) => `<li><strong>${escapeHtml(t.title || '')}</strong>: ${escapeHtml(t.description || '')}</li>`).join('')}
+              </ul>
+            </div>`
+          : '';
+
+        return `
+          <section style="margin: 30px 0; padding-bottom: 24px; border-bottom: 1px solid #1e293b;">
+            <h2 style="font-size: 21px; color: #38bdf8; margin-bottom: 10px;">${escapeHtml(sec.title || '')}</h2>
+            ${sec.leadText ? `<p style="font-size: 15px; color: #94a3b8; margin-bottom: 14px; line-height: 1.6;">${escapeHtml(sec.leadText)}</p>` : ''}
+            ${dialogueHtml}
+            ${sec.explanationText ? `<div style="font-size: 15px; color: #cbd5e1; line-height: 1.75; margin: 16px 0;">${escapeHtml(sec.explanationText).replace(/\n/g, '<br/>')}</div>` : ''}
+            ${stepsHtml}
+            ${codeFilesHtml}
+            ${takeawaysHtml}
+          </section>
+        `;
+      }).join('');
+    }
+
+    let quizHtml = '';
+    if (Array.isArray(article.quiz) && article.quiz.length > 0) {
+      quizHtml = `
+        <section style="margin: 32px 0; padding: 20px; background: #0f172a; border: 1px solid #1e293b; border-radius: 14px;">
+          <h2 style="font-size: 19px; color: #fbbf24; margin-top: 0; margin-bottom: 14px;">理解度チェッククイズ</h2>
+          ${article.quiz.map((q, qIdx) => `
+            <div style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px dashed #334155;">
+              <div style="font-weight: bold; color: #f8fafc; font-size: 14.5px; margin-bottom: 8px;">Q${qIdx + 1}. ${escapeHtml(q.question || '')}</div>
+              <ul style="list-style: none; padding: 0; margin: 0 0 8px 0; font-size: 13.5px; color: #94a3b8;">
+                ${(q.options || []).map((opt, oIdx) => `<li style="padding: 3px 0;">${oIdx + 1}. ${escapeHtml(opt)}</li>`).join('')}
+              </ul>
+              <details style="background: #020617; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: #38bdf8; border: 1px solid #1e293b;">
+                <summary style="cursor: pointer; font-weight: bold;">正解と解説を見る</summary>
+                <div style="margin-top: 6px; color: #cbd5e1; line-height: 1.55;">
+                  <strong style="color: #34d399;">正解：${escapeHtml((q.options && q.options[q.correctIndex]) || '')}</strong><br />
+                  ${escapeHtml(q.explanation || '')}
+                </div>
+              </details>
+            </div>
+          `).join('')}
+        </section>
+      `;
+    }
+
     // 初期セマンティックHTML（JSオフのクローラー・ボット用）
     const initialContent = `
       <div style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: sans-serif; line-height: 1.6; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/qt/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>${article.badge}</span>
+          <a href="/qt/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>${escapeHtml(article.badge || '')}</span>
         </nav>
-        <h1 style="font-size: 28px; margin-bottom: 12px; color: #ffffff;">${article.title}</h1>
-        <p style="font-size: 18px; color: #38bdf8; margin-bottom: 20px;"><strong>${article.subtitle}</strong></p>
-        <p style="font-size: 16px; color: #94a3b8; margin-bottom: 30px;">${article.description}</p>
-        <hr style="border: 0; border-top: 1px solid #1e293b; margin: 30px 0;" />
-        <div style="background: #040810; padding: 20px; border-radius: 12px; border: 1px solid #0ea5e9;">
+        <h1 style="font-size: 28px; margin-bottom: 12px; color: #ffffff;">${escapeHtml(article.title || '')}</h1>
+        <p style="font-size: 18px; color: #38bdf8; margin-bottom: 20px;"><strong>${escapeHtml(article.subtitle || '')}</strong></p>
+        <p style="font-size: 16px; color: #94a3b8; margin-bottom: 24px;">${escapeHtml(article.description || article.seoDescription || '')}</p>
+        ${navLinksHtml}
+        <hr style="border: 0; border-top: 1px solid #1e293b; margin: 24px 0;" />
+        ${sectionsHtml}
+        ${quizHtml}
+        ${navLinksHtml}
+        <div style="background: #040810; padding: 20px; border-radius: 12px; border: 1px solid #0ea5e9; margin-top: 28px;">
           <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">シロクマQt×C++ラボ（Qt 6 / QML / CMake 実践学習）</h2>
           <p style="color: #cbd5e1;">Qt 6・QML・C++17 による 60fps リアルタイム波形描画・QThread 非同期設計・UDP 通信・AppImage 配布までを、全 13 章のテキストと配布コード（qt-examples.zip）＆ YouTube 解説動画で学べます。</p>
           <p>

@@ -66,9 +66,9 @@ const AppContent: React.FC = () => {
     const prefix = isSub ? '/qt' : '';
     const hash = window.location.hash.replace('#', '');
     if (hash && getChapterBySlug(hash)) {
-      window.history.replaceState(null, '', `${prefix}/${hash}`);
+      window.history.replaceState(null, '', `${prefix}/${hash}/`);
     } else if (currentSlug === 'top' && window.location.hash) {
-      window.history.replaceState(null, '', prefix || '/');
+      window.history.replaceState(null, '', prefix ? `${prefix}/` : '/');
     }
   }, []);
 
@@ -102,7 +102,7 @@ const AppContent: React.FC = () => {
 
     const isSub = typeof window !== 'undefined' && window.location.pathname.startsWith('/qt');
     const prefix = isSub ? '/qt' : '';
-    const rawPagePath = currentSlug === 'top' ? (prefix ? `${prefix}/` : '/') : `${prefix}/${currentSlug}`;
+    const rawPagePath = currentSlug === 'top' ? (prefix ? `${prefix}/` : '/') : `${prefix}/${currentSlug}/`;
     const normalizedPath = rawPagePath.replace(/\/+$/, '') || '/';
 
     if (lastTrackedPathRef.current === normalizedPath) {
@@ -150,12 +150,12 @@ const AppContent: React.FC = () => {
   const activeChapter = currentChapter || ALL_CHAPTERS[0];
   const currentChapterId = currentSlug === 'top' ? 0 : activeChapter.id;
 
-  // 章選択時のクリーンURL遷移（HTML5 pushState、/qt/ サブディレクトリを自動考慮）
+  // 章選択時のクリーンURL遷移（HTML5 pushState、/qt/ サブディレクトリ＆正規末尾スラッシュ統一）
   const handleSelectChapter = (slug: string) => {
     setCurrentSlug(slug);
     const isSub = window.location.pathname.startsWith('/qt');
     const prefix = isSub ? '/qt' : '';
-    const targetPath = slug === 'top' ? (prefix || '/') : `${prefix}/${slug}`;
+    const targetPath = slug === 'top' ? (prefix ? `${prefix}/` : '/') : `${prefix}/${slug}/`;
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }

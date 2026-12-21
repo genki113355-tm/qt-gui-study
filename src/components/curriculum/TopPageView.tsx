@@ -1,7 +1,6 @@
 import React from 'react';
 import { QT_CHAPTERS } from '../../data/chapters';
 import { Rocket, Award, ArrowRight, Terminal } from 'lucide-react';
-import { AffiliatePromoBanner } from '../affiliate/AffiliatePromoBanner';
 import { NewsletterSection } from '../common/NewsletterSection';
 
 interface TopPageViewProps {
@@ -390,19 +389,8 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         </div>
       </section>
 
-      {/* メルマガ＆推奨教材セクション */}
+      {/* 推奨教材・学習リソース（折りたたみ） */}
       <NewsletterSection />
-
-      {/* おすすめ学習リソース ＆ スクール（折りたたみ） */}
-      <details className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 shadow-sm overflow-hidden group">
-        <summary className="list-none cursor-pointer px-4 py-3.5 flex items-center justify-between text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 select-none">
-          <span>おすすめ学習リソース・ITスクール [PR]</span>
-          <span className="text-xs text-cyan-700 dark:text-cyan-400">表示 ▼</span>
-        </summary>
-        <div className="p-4 pt-2 border-t border-slate-200 dark:border-slate-800">
-          <AffiliatePromoBanner defaultCategory="school" limit={3} showTabs={true} className="!my-2" />
-        </div>
-      </details>
 
     </div>
   );

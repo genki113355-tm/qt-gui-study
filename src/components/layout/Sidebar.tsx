@@ -29,7 +29,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
       <aside
-        className={`fixed lg:sticky top-0 lg:top-14 left-0 h-full lg:h-[calc(100vh-3.5rem)] lg:self-start w-72 lg:w-80 max-w-[85vw] bg-white/95 dark:bg-[#0a0f18] text-slate-800 dark:text-slate-100 border-r border-slate-200 dark:border-slate-800/60 z-40 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:sticky top-0 lg:top-14 left-0 h-full lg:h-[calc(100vh-3.5rem)] lg:self-start w-72 max-w-[85vw] bg-white/95 dark:bg-[#0a0f18] text-slate-800 dark:text-slate-100 border-r border-slate-200 dark:border-slate-800/60 z-40 transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         } flex flex-col shadow-xl lg:shadow-none shrink-0`}
       >

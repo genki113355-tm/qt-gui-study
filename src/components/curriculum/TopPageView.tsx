@@ -3,6 +3,85 @@ import { QT_CHAPTERS } from '../../data/chapters';
 import { Rocket, Award, ArrowRight, Terminal } from 'lucide-react';
 import { NewsletterSection } from '../common/NewsletterSection';
 
+function renderChapterMiniGraphic(id: number): React.ReactNode {
+  switch (id) {
+    case 0:
+      return (
+        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
+          <rect x="10" y="14" width="76" height="36" rx="6" fill="#0f172a" stroke="#334155" />
+          <text x="19" y="36" fill="#cbd5e1" fontSize="10" fontFamily="monospace">CMakeLists</text>
+          <line x1="88" y1="32" x2="118" y2="32" stroke="#38bdf8" strokeWidth="2" />
+          <rect x="120" y="14" width="76" height="36" rx="6" fill="#0f172a" stroke="#0284c7" />
+          <text x="131" y="36" fill="#7dd3fc" fontSize="10" fontFamily="monospace">Qt 6 / C++17</text>
+          <line x1="198" y1="32" x2="226" y2="32" stroke="#34d399" strokeWidth="2" />
+          <rect x="228" y="14" width="82" height="36" rx="6" fill="#0f172a" stroke="#34d399" />
+          <text x="241" y="36" fill="#6ee7b7" fontSize="10" fontFamily="monospace">WSLg Build ✔</text>
+        </svg>
+      );
+    case 1:
+    case 2:
+      return (
+        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
+          <rect x="10" y="10" width="300" height="44" rx="8" fill="#0f172a" stroke="#1e293b" />
+          <circle cx="26" cy="24" r="3" fill="#fb7185" /><circle cx="37" cy="24" r="3" fill="#fbbf24" /><circle cx="48" cy="24" r="3" fill="#34d399" />
+          <text x="64" y="27" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">ApplicationWindow (QML Cockpit)</text>
+          <rect x="22" y="36" width="78" height="10" rx="3" fill="#0284c7" />
+          <rect x="108" y="36" width="106" height="10" rx="3" fill="#1e293b" stroke="#38bdf8" />
+          <rect x="222" y="36" width="74" height="10" rx="3" fill="#0f766e" />
+        </svg>
+      );
+    case 3:
+    case 4:
+      return (
+        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
+          <rect x="10" y="14" width="96" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" />
+          <text x="20" y="36" fill="#7dd3fc" fontSize="10" fontFamily="monospace" fontWeight="bold">C++ Model</text>
+          <path d="M110 26 L204 26" stroke="#34d399" strokeWidth="2" />
+          <polygon points="200,22 208,26 200,30" fill="#34d399" />
+          <text x="122" y="20" fill="#34d399" fontSize="8.5" fontFamily="monospace">SIGNAL ──▶ SLOT</text>
+          <path d="M208 40 L114 40" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 2" />
+          <rect x="210" y="14" width="100" height="36" rx="6" fill="#0f172a" stroke="#34d399" />
+          <text x="224" y="36" fill="#6ee7b7" fontSize="10" fontFamily="monospace" fontWeight="bold">QML View</text>
+        </svg>
+      );
+    case 5:
+    case 6:
+      return (
+        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
+          <text x="12" y="19" fill="#7dd3fc" fontSize="9" fontFamily="monospace" fontWeight="bold">QThread Worker → 60fps Wave</text>
+          <path d="M12 44 Q32 22 52 44 T92 44 T132 32 T172 48 T212 24 T252 44 T292 26" fill="none" stroke="#38bdf8" strokeWidth="2.2" />
+          <text x="222" y="54" fill="#34d399" fontSize="9" fontFamily="monospace">0ms Frame Drop</text>
+        </svg>
+      );
+    case 7:
+    case 8:
+      return (
+        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
+          <rect x="10" y="14" width="90" height="36" rx="6" fill="#0f172a" stroke="#334155" />
+          <text x="18" y="36" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">QUdpSocket</text>
+          <line x1="102" y1="32" x2="146" y2="32" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
+          <circle cx="124" cy="32" r="3.5" fill="#38bdf8" />
+          <rect x="148" y="14" width="162" height="36" rx="6" fill="#0f172a" stroke="#0284c7" />
+          <text x="158" y="31" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">QSharedPointer / Tree</text>
+          <text x="158" y="44" fill="#34d399" fontSize="8.5" fontFamily="monospace">非同期受信＋メモリ安全</text>
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
+          <rect x="10" y="14" width="88" height="36" rx="6" fill="#0f172a" stroke="#334155" />
+          <text x="22" y="36" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">Qt Test ✔</text>
+          <line x1="100" y1="32" x2="124" y2="32" stroke="#38bdf8" strokeWidth="2" />
+          <rect x="126" y="14" width="84" height="36" rx="6" fill="#0f172a" stroke="#0284c7" />
+          <text x="135" y="36" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">perf / flame</text>
+          <line x1="212" y1="32" x2="234" y2="32" stroke="#34d399" strokeWidth="2" />
+          <rect x="236" y="14" width="74" height="36" rx="6" fill="#0f172a" stroke="#34d399" />
+          <text x="245" y="36" fill="#6ee7b7" fontSize="9.5" fontFamily="monospace">AppImage</text>
+        </svg>
+      );
+  }
+}
+
 interface TopPageViewProps {
   onSelectChapter: (slug: string) => void;
   completedChapters: number[];
@@ -20,13 +99,12 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
     <div className="w-full max-w-[90rem] mx-auto py-3 sm:py-6 px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 min-w-0">
       
       {/* ヒーローセクション */}
-      <section className="relative rounded-2xl sm:rounded-3xl border border-cyan-300/80 dark:border-cyan-500/30 bg-gradient-to-b from-white/95 via-sky-50/70 to-slate-50/90 dark:from-slate-900/90 dark:via-[#070b14] dark:to-[#040810] p-4 sm:p-6 lg:p-7 shadow-xl dark:shadow-2xl overflow-hidden flex flex-col lg:flex-row gap-5 lg:gap-7 items-stretch lg:items-center transition-colors">
-        <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-[40rem] h-[40rem] bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <section className="relative rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-5 sm:p-7 lg:p-8 shadow-sm overflow-hidden flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch lg:items-center transition-colors">
+        <div className="absolute top-0 right-0 w-[32rem] h-[32rem] bg-sky-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* 左側: 価値提案ファーストのH1＋CTA＋レベル別ショートカット */}
         <div className="relative z-10 flex-1 lg:w-[54%] space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-950/80 border border-cyan-300 dark:border-cyan-500/40 text-cyan-900 dark:text-cyan-300 font-mono text-xs font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-500/40 text-sky-800 dark:text-sky-300 font-mono text-xs font-bold">
             <span>シロクマ Qt×C++ラボ • Linux / WSLg 実践</span>
           </div>
 
@@ -34,36 +112,36 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.2]"
             style={{ wordBreak: 'auto-phrase' }}
           >
-            Qt 6 × C++17 で<span className="text-cyan-700 dark:text-cyan-300"> 60fps 産業用 GUI / HMI</span> を作る
+            Qt 6 × C++17 で<span className="text-sky-700 dark:text-sky-300"> 60fps 産業用 GUI / HMI</span> を作る
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-sans max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-sans max-w-2xl">
             「QtのAPI暗記」ではなく「リアルタイム計器を作る」設計から学ぶ。CMake環境構築からシグナル＆スロット、QThread非同期波形描画、AppImage配布まで全{QT_CHAPTERS.length}章（準備編＋本編12章）で体系習得します。
           </p>
 
-          <div className="flex flex-wrap gap-2 text-xs font-mono text-slate-800 dark:text-slate-200">
-            <span className="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xs font-bold">全{QT_CHAPTERS.length}章（準備編+12章）</span>
-            <span className="px-2.5 py-1 rounded-lg bg-cyan-100/80 dark:bg-cyan-950/70 border border-cyan-300 dark:border-cyan-500/40 text-cyan-950 dark:text-cyan-200 font-bold">Qt 6 / QML / CMake</span>
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-500/40 text-emerald-950 dark:text-emerald-200 font-bold">Ubuntu / WSLg・配布コード付</span>
+          <div className="flex flex-wrap gap-2 text-xs font-mono text-slate-700 dark:text-slate-200">
+            <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">全{QT_CHAPTERS.length}章（準備編+12章）</span>
+            <span className="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-500/40 text-sky-800 dark:text-sky-200 font-bold">Qt 6 / QML / CMake</span>
+            <span className="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-500/40 text-sky-800 dark:text-sky-200 font-bold">Ubuntu / WSLg・配布コード付</span>
           </div>
 
           {/* メインアクションボタングループ */}
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-0.5">
             <button
               onClick={() => onSelectChapter('chapter-0')}
-              className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-[0_0_20px_rgba(34,211,238,0.25)] transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
+              className="px-5 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm sm:text-base shadow-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <Rocket className="w-4 h-4 text-slate-950 shrink-0" />
+              <Rocket className="w-4 h-4 shrink-0" />
               <span className="whitespace-nowrap">準備編（環境構築）から学ぶ</span>
-              <ArrowRight className="w-4 h-4 text-slate-950 shrink-0" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
 
             {onOpenPlaygroundModal && (
               <button
                 onClick={onOpenPlaygroundModal}
-                className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900/95 hover:bg-emerald-50 dark:hover:bg-slate-800 text-emerald-900 dark:text-emerald-300 border-2 border-emerald-400/80 dark:border-emerald-500/50 font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900/95 hover:bg-sky-50 dark:hover:bg-slate-800 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-500/50 font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Terminal className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <Terminal className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
                 <span className="whitespace-nowrap">Playground で試す</span>
               </button>
             )}
@@ -71,35 +149,35 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             {onOpenMilestoneModal && completedChapters.length > 0 && (
               <button
                 onClick={onOpenMilestoneModal}
-                className="hidden sm:flex px-3.5 py-3 rounded-xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-xs sm:text-sm transition items-center justify-center gap-1.5 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+                className="hidden sm:flex px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm transition items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Award className="w-4 h-4 text-amber-500 shrink-0" />
+                <Award className="w-4 h-4 text-sky-700 shrink-0" />
                 <span>進捗 {completedChapters.length}/{QT_CHAPTERS.length}</span>
               </button>
             )}
           </div>
 
-          {/* 経験・目的別ショートカット（重複なし・ファーストビュー完結） */}
+          {/* 経験・目的別ショートカット */}
           <div className="pt-1">
-            <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 block mb-1.5">知りたいテーマから直接開く：</span>
+            <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300 block mb-1.5">知りたいテーマから直接開く：</span>
             <div className="flex flex-wrap gap-2 text-xs font-sans">
               <button
                 onClick={() => onSelectChapter('chapter-3')}
-                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900/90 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-sky-400 transition flex items-center gap-1 cursor-pointer shadow-2xs font-semibold"
+                className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition flex items-center gap-1 cursor-pointer font-semibold"
               >
                 <span className="text-sky-700 dark:text-sky-400 font-bold">Ch.3</span> シグナル＆スロット ➔
               </button>
               <button
                 onClick={() => onSelectChapter('chapter-5')}
-                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900/90 hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-emerald-400 transition flex items-center gap-1 cursor-pointer shadow-2xs font-semibold"
+                className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition flex items-center gap-1 cursor-pointer font-semibold"
               >
-                <span className="text-emerald-700 dark:text-emerald-400 font-bold">Ch.5</span> QThreadマルチスレッド ➔
+                <span className="text-sky-700 dark:text-sky-400 font-bold">Ch.5</span> QThreadマルチスレッド ➔
               </button>
               <button
                 onClick={() => onSelectChapter('chapter-8')}
-                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900/90 hover:bg-cyan-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-cyan-400 transition flex items-center gap-1 cursor-pointer shadow-2xs font-semibold"
+                className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition flex items-center gap-1 cursor-pointer font-semibold"
               >
-                <span className="text-cyan-700 dark:text-cyan-400 font-bold">Ch.8</span> スマートポインタ所有権 ➔
+                <span className="text-sky-700 dark:text-sky-400 font-bold">Ch.8</span> スマートポインタ所有権 ➔
               </button>
             </div>
           </div>
@@ -157,8 +235,8 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           </div>
 
           {/* 実践的なMISSIONの提示（コンパクト） */}
-          <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/60 px-4 py-3.5 rounded-2xl shadow-md relative backdrop-blur-sm">
-            <div className="inline-block bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-sm tracking-widest mb-1">MISSION</div>
+          <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/60 px-4 py-3.5 rounded-2xl shadow-sm relative backdrop-blur-sm">
+            <div className="inline-block bg-sky-700 text-white text-[10px] font-black px-2 py-0.5 rounded-sm tracking-widest mb-1">MISSION</div>
             <p className="text-xs sm:text-sm text-slate-900 dark:text-slate-100 font-bold mb-0.5">Q. 60fps描画を止めずにセンサー通信し、異常警報(ALARM)を出すには？</p>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               GUIスレッドをブロックしない QThread 分離と QML バインディングの鉄則を全章で作って理解します。
@@ -168,17 +246,17 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
       </section>
 
       {/* 🎬 YouTube ずんだもん解説動画セクション（全 2 本・12 話完全連動） */}
-      <section aria-label="YouTube 解説動画" className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#071521] to-slate-900 border border-cyan-500/40 p-6 sm:p-8 shadow-xl text-white space-y-5">
+      <section aria-label="YouTube 解説動画" className="rounded-3xl bg-slate-950 border border-slate-800 p-6 sm:p-8 shadow-lg text-white space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold mb-2">
               <span>YOUTUBE 解説動画連動 • 全 12 話チャプター付き</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white leading-snug">
               ずんだもん解説動画で 16 分で全体像をつかむ
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-              本サイトの全 12 章＆配布コード（<code className="text-cyan-300">qt-examples.zip</code>）に対応した解説動画 2 本を YouTube で無料公開中！
+              本サイトの全 12 章＆配布コード（<code className="text-sky-300">qt-examples.zip</code>）に対応した解説動画 2 本を YouTube で無料公開中！
             </p>
           </div>
           <div className="flex flex-wrap gap-2 text-xs font-mono">
@@ -186,13 +264,13 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               href="https://youtu.be/wCk7bgxBAis"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/40 font-bold transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition-colors"
             >
               関連：モダン C++ 動画（全8話）↗
             </a>
             <a
               href="https://shirokuma-tech.jp/sonarsim/"
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-600 font-bold transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold transition-colors"
             >
               SonarSim 動画講座へ →
             </a>
@@ -204,7 +282,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             href="https://youtu.be/LvvktGpUJok"
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-2xl bg-slate-950/80 border border-emerald-500/35 hover:border-emerald-400 overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 shadow-lg"
+            className="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400 overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 shadow-md"
           >
             <div className="w-full aspect-video relative shrink-0 bg-slate-900 overflow-hidden">
               <img
@@ -220,14 +298,14 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             </div>
             <div className="p-4 sm:p-5 flex flex-col justify-between gap-3 flex-1">
               <div>
-                <span className="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-1.5">
+                <span className="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 mb-1.5">
                   Part 1 / Q01〜Q06（基礎〜60fps 波形）
                 </span>
-                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-sky-300 transition-colors leading-snug">
                   Qt 6 × C++17 で 60fps リアルタイム GUI を作る！QML・MVVM・QThread 入門
                 </h3>
               </div>
-              <span className="text-xs sm:text-sm font-mono font-bold text-emerald-300 flex items-center gap-1 whitespace-nowrap">
+              <span className="text-xs sm:text-sm font-mono font-bold text-sky-300 flex items-center gap-1 whitespace-nowrap">
                 <span>▶ YouTube で視聴する</span>
                 <span>↗</span>
               </span>
@@ -238,7 +316,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             href="https://youtu.be/SPaCk9WuRZ4"
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-2xl bg-slate-950/80 border border-cyan-500/35 hover:border-cyan-400 overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 shadow-lg"
+            className="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400 overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 shadow-md"
           >
             <div className="w-full aspect-video relative shrink-0 bg-slate-900 overflow-hidden">
               <img
@@ -254,14 +332,14 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             </div>
             <div className="p-4 sm:p-5 flex flex-col justify-between gap-3 flex-1">
               <div>
-                <span className="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 mb-1.5">
+                <span className="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 mb-1.5">
                   Part 2 / Q07〜Q12（通信〜AppImage 完結）
                 </span>
-                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-sky-300 transition-colors leading-snug">
                   Qt 6 通信・テスト・AppImage 配布まで完結！QUdpSocket・perf・統合
                 </h3>
               </div>
-              <span className="text-xs sm:text-sm font-mono font-bold text-cyan-300 flex items-center gap-1 whitespace-nowrap">
+              <span className="text-xs sm:text-sm font-mono font-bold text-sky-300 flex items-center gap-1 whitespace-nowrap">
                 <span>▶ YouTube で視聴する</span>
                 <span>↗</span>
               </span>
@@ -352,38 +430,58 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         </div>
       </details>
 
-      {/* カリキュラム一覧 */}
+      {/* カリキュラム一覧（ゆとりある3カラム＋図解プレビュー＋自然な日本語改行） */}
       <section className="pt-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-3">
-            <svg className="w-8 h-8 text-cyan-600 dark:text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            <h2 className="text-3xl sm:text-4xl font-black font-sans text-slate-900 dark:text-white">カリキュラム一覧</h2>
+            <svg className="w-7 h-7 text-sky-700 dark:text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            <h2 className="text-2xl sm:text-3xl font-black font-sans text-slate-900 dark:text-white">カリキュラム一覧（図解プレビュー付き）</h2>
           </div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-50 dark:bg-cyan-950/50 border border-sky-200 dark:border-cyan-500/30 text-xs sm:text-sm font-sans text-sky-800 dark:text-cyan-300 shadow-xs">
-            <span>※ 自動化ラボ等と異なり、環境構築を丁寧に行うため<strong>【第0章】</strong>からスタートします</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-500/30 text-xs font-sans text-sky-800 dark:text-sky-300">
+            <span>環境構築から行うため<strong>【第0章】</strong>からスタート</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {QT_CHAPTERS.map((chapter) => (
-            <div key={chapter.id} className="group relative block p-6 sm:p-7 bg-white/90 dark:bg-[#0c121e] rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-500/50 hover:bg-cyan-50/30 dark:hover:bg-[#0f1725] transition-all duration-300 hover:shadow-xl dark:hover:shadow-[0_0_20px_rgba(34,211,238,0.15)] hover:-translate-y-1 overflow-hidden cursor-pointer flex flex-col h-full shadow-sm" onClick={() => onSelectChapter(chapter.slug)}>
-              <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-200 dark:bg-slate-800 group-hover:bg-cyan-500 transition-colors"></div>
-              <div className="flex flex-col gap-1.5 mb-4">
-                <span className="text-xs font-sans font-bold text-slate-500 dark:text-slate-400">{chapter.badge}</span>
-                <span className={`text-xs sm:text-sm font-mono font-bold px-2.5 py-1 rounded-lg w-fit border ${
-                  chapter.id === 0
-                    ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/40'
-                    : 'text-cyan-700 dark:text-cyan-400 bg-cyan-100 dark:bg-cyan-950/50 border-cyan-200 dark:border-cyan-800/30'
-                }`}>
-                  {chapter.id === 0 ? 'CHAPTER 0 (準備編)' : `CHAPTER ${chapter.id}`}
-                </span>
+            <div
+              key={chapter.id}
+              onClick={() => onSelectChapter(chapter.slug)}
+              className="group p-5 bg-white dark:bg-[#0c121e] rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/60 hover:bg-sky-50/30 dark:hover:bg-[#0f1725] transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-3.5"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-700/50 whitespace-nowrap">
+                    {chapter.id === 0 ? 'CHAPTER 0 • 準備編' : `CHAPTER ${chapter.id}`}
+                  </span>
+                  <span className="text-[11px] font-sans font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    {chapter.badge}
+                  </span>
+                </div>
+
+                {/* 図解ミニプレビュー */}
+                <div className="h-[72px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden mb-3 px-2.5 flex items-center justify-center">
+                  {renderChapterMiniGraphic(chapter.id)}
+                </div>
+
+                <h3
+                  className="text-slate-900 dark:text-slate-100 font-extrabold font-sans text-base leading-snug group-hover:text-sky-700 dark:group-hover:text-white transition-colors"
+                  style={{ wordBreak: 'auto-phrase', overflowWrap: 'anywhere' }}
+                >
+                  {chapter.title}
+                </h3>
+                <p
+                  className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2"
+                  style={{ wordBreak: 'auto-phrase' }}
+                >
+                  {chapter.description}
+                </p>
               </div>
-              <h3 className="text-slate-900 dark:text-slate-100 font-bold font-sans text-base sm:text-lg leading-snug group-hover:text-cyan-600 dark:group-hover:text-white transition-colors flex-grow">
-                {chapter.title}
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-3 line-clamp-2 leading-relaxed">
-                {chapter.description}
-              </p>
+
+              <div className="pt-1 flex items-center justify-between text-xs font-bold text-sky-700 dark:text-sky-400 border-t border-slate-100 dark:border-slate-800/80">
+                <span>この章を開く</span>
+                <span className="group-hover:translate-x-1 transition-transform">➔</span>
+              </div>
             </div>
           ))}
         </div>

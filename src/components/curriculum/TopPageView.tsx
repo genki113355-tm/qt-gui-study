@@ -5,14 +5,14 @@ import { NewsletterSection } from '../common/NewsletterSection';
 
 function renderChapterMiniGraphic(id: number): React.ReactNode {
   const wrapGrid = (accent: string, inner: React.ReactNode) => (
-    <svg viewBox="0 0 360 156" className="w-full h-full" aria-hidden="true">
+    <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid meet" className="w-full h-full" aria-hidden="true">
       <defs>
         <pattern id={`grid-${id}`} width="18" height="18" patternUnits="userSpaceOnUse">
           <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(148,163,184,0.08)" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="360" height="156" fill="#060c18" />
-      <rect width="360" height="156" fill={`url(#grid-${id})`} />
+      <rect width="360" height="168" fill="#060c18" />
+      <rect width="360" height="168" fill={`url(#grid-${id})`} />
       <line x1="0" y1="2" x2="360" y2="2" stroke={accent} strokeWidth="3" strokeOpacity="0.85" />
       {inner}
     </svg>
@@ -24,20 +24,20 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
         '#34d399',
         <>
           <text x="16" y="28" fill="#94a3b8" fontSize="11.5" fontFamily="monospace" fontWeight="bold">ENV SETUP // CMAKE + NINJA + WSLG</text>
-          <rect x="16" y="44" width="96" height="68" rx="8" fill="#0f172a" stroke="#475569" strokeWidth="1.5" />
-          <text x="64" y="72" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontFamily="monospace" fontWeight="bold">CMakeLists</text>
-          <text x="64" y="94" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">Ninja / g++</text>
-          <path d="M116 78 L138 78" stroke="#38bdf8" strokeWidth="2.5" />
-          <polygon points="134,73 142,78 134,83" fill="#38bdf8" />
-          <rect x="144" y="44" width="96" height="68" rx="8" fill="#0f172a" stroke="#0284c7" strokeWidth="1.8" />
-          <text x="192" y="72" textAnchor="middle" fill="#7dd3fc" fontSize="13" fontFamily="monospace" fontWeight="bold">Qt 6.4+</text>
-          <text x="192" y="94" textAnchor="middle" fill="#38bdf8" fontSize="11" fontFamily="monospace">C++17 / QML</text>
-          <path d="M244 78 L264 78" stroke="#34d399" strokeWidth="2.5" />
-          <polygon points="260,73 268,78 260,83" fill="#34d399" />
-          <rect x="270" y="44" width="76" height="68" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
-          <text x="308" y="72" textAnchor="middle" fill="#ecfdf5" fontSize="13" fontFamily="monospace" fontWeight="bold">WSLg</text>
-          <text x="308" y="94" textAnchor="middle" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">Build ✔</text>
-          <text x="16" y="138" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace">$ cmake -G Ninja -B build &amp;&amp; cmake --build build</text>
+          <rect x="14" y="44" width="98" height="72" rx="8" fill="#0f172a" stroke="#475569" strokeWidth="1.5" />
+          <text x="63" y="74" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontFamily="monospace" fontWeight="bold">CMake</text>
+          <text x="63" y="96" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontFamily="monospace">Ninja / g++</text>
+          <path d="M116 80 L134 80" stroke="#38bdf8" strokeWidth="2.5" />
+          <polygon points="130,75 138,80 130,85" fill="#38bdf8" />
+          <rect x="140" y="44" width="102" height="72" rx="8" fill="#0f172a" stroke="#0284c7" strokeWidth="1.8" />
+          <text x="191" y="74" textAnchor="middle" fill="#7dd3fc" fontSize="13" fontFamily="monospace" fontWeight="bold">Qt 6.4+</text>
+          <text x="191" y="96" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontFamily="monospace">C++17 / QML</text>
+          <path d="M246 80 L264 80" stroke="#34d399" strokeWidth="2.5" />
+          <polygon points="260,75 268,80 260,85" fill="#34d399" />
+          <rect x="270" y="44" width="76" height="72" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
+          <text x="308" y="74" textAnchor="middle" fill="#ecfdf5" fontSize="13" fontFamily="monospace" fontWeight="bold">WSLg</text>
+          <text x="308" y="96" textAnchor="middle" fill="#6ee7b7" fontSize="11" fontFamily="monospace" fontWeight="bold">Build ✔</text>
+          <text x="16" y="146" fill="#6ee7b7" fontSize="11" fontFamily="monospace">$ cmake -G Ninja -B build &amp;&amp; cmake --build build</text>
         </>,
       );
     case 1:
@@ -45,37 +45,37 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
         '#38bdf8',
         <>
           <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">INDUSTRIAL HMI // REALTIME NATIVE 60FPS</text>
-          <rect x="16" y="40" width="144" height="96" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
-          <path d="M48 112 A42 42 0 1 1 128 112" fill="none" stroke="#1e293b" strokeWidth="8" strokeLinecap="round" />
-          <path d="M48 112 A42 42 0 0 1 116 56" fill="none" stroke="#22d3ee" strokeWidth="8" strokeLinecap="round" />
-          <line x1="88" y1="88" x2="112" y2="62" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-          <text x="88" y="122" textAnchor="middle" fill="#e0f2fe" fontSize="13" fontFamily="monospace" fontWeight="bold">60 FPS</text>
-          <rect x="174" y="40" width="170" height="44" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
-          <text x="188" y="60" fill="#fbbf24" fontSize="12" fontFamily="monospace" fontWeight="bold">車載メータ・FA・医療計器</text>
-          <text x="188" y="76" fill="#cbd5e1" fontSize="11" fontFamily="monospace">フリーズ厳禁のネイティブUI</text>
-          <rect x="174" y="92" width="170" height="44" rx="8" fill="#082f49" stroke="#0284c7" strokeWidth="1.5" />
-          <text x="188" y="112" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">C++ GPU 直描画 + QML</text>
-          <text x="188" y="128" fill="#a5f3fc" fontSize="11" fontFamily="monospace">組込みLinuxからPCまで共通</text>
+          <rect x="14" y="42" width="134" height="104" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
+          <path d="M42 118 A40 40 0 1 1 120 118" fill="none" stroke="#1e293b" strokeWidth="8" strokeLinecap="round" />
+          <path d="M42 118 A40 40 0 0 1 108 62" fill="none" stroke="#22d3ee" strokeWidth="8" strokeLinecap="round" />
+          <line x1="81" y1="94" x2="104" y2="68" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
+          <text x="81" y="132" textAnchor="middle" fill="#e0f2fe" fontSize="13" fontFamily="monospace" fontWeight="bold">60 FPS</text>
+          <rect x="160" y="42" width="186" height="48" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+          <text x="172" y="63" fill="#fbbf24" fontSize="11.5" fontFamily="sans-serif" fontWeight="bold">車載メータ・FA・医療計器</text>
+          <text x="172" y="81" fill="#cbd5e1" fontSize="10.5" fontFamily="sans-serif">フリーズ厳禁のネイティブUI</text>
+          <rect x="160" y="98" width="186" height="48" rx="8" fill="#082f49" stroke="#0284c7" strokeWidth="1.5" />
+          <text x="172" y="119" fill="#7dd3fc" fontSize="11.5" fontFamily="sans-serif" fontWeight="bold">C++ GPU 直描画 + QML</text>
+          <text x="172" y="137" fill="#a5f3fc" fontSize="10.5" fontFamily="sans-serif">組込みLinuxからPCまで共通</text>
         </>,
       );
     case 2:
       return wrapGrid(
         '#22d3ee',
         <>
-          <rect x="16" y="18" width="328" height="122" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
-          <rect x="16" y="18" width="328" height="28" rx="10" fill="#1e293b" />
-          <circle cx="34" cy="32" r="4.5" fill="#fb7185" /><circle cx="49" cy="32" r="4.5" fill="#fbbf24" /><circle cx="64" cy="32" r="4.5" fill="#34d399" />
-          <text x="82" y="36" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">ApplicationWindow (QML)</text>
-          <rect x="26" y="54" width="76" height="76" rx="6" fill="#082f49" stroke="#0284c7" />
-          <text x="64" y="78" textAnchor="middle" fill="#bae6fd" fontSize="11.5" fontFamily="monospace" fontWeight="bold">NavRail</text>
-          <rect x="34" y="88" width="60" height="10" rx="3" fill="#0284c7" />
-          <rect x="34" y="104" width="60" height="10" rx="3" fill="#1e293b" />
-          <rect x="112" y="54" width="106" height="76" rx="6" fill="#020617" stroke="#38bdf8" strokeWidth="1.5" />
-          <text x="165" y="82" textAnchor="middle" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">GridLayout</text>
-          <text x="165" y="102" textAnchor="middle" fill="#34d399" fontSize="11.5" fontFamily="monospace">Sensor Card</text>
-          <rect x="228" y="54" width="106" height="76" rx="6" fill="#020617" stroke="#34d399" strokeWidth="1.5" />
-          <text x="281" y="82" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontFamily="monospace" fontWeight="bold">StackView</text>
-          <text x="281" y="102" textAnchor="middle" fill="#94a3b8" fontSize="11.5" fontFamily="monospace">Page Switch</text>
+          <rect x="16" y="18" width="328" height="132" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
+          <rect x="16" y="18" width="328" height="30" rx="10" fill="#1e293b" />
+          <circle cx="34" cy="33" r="4.5" fill="#fb7185" /><circle cx="49" cy="33" r="4.5" fill="#fbbf24" /><circle cx="64" cy="33" r="4.5" fill="#34d399" />
+          <text x="82" y="37" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">ApplicationWindow (QML)</text>
+          <rect x="26" y="58" width="76" height="82" rx="6" fill="#082f49" stroke="#0284c7" />
+          <text x="64" y="84" textAnchor="middle" fill="#bae6fd" fontSize="11.5" fontFamily="monospace" fontWeight="bold">NavRail</text>
+          <rect x="34" y="96" width="60" height="10" rx="3" fill="#0284c7" />
+          <rect x="34" y="114" width="60" height="10" rx="3" fill="#1e293b" />
+          <rect x="112" y="58" width="106" height="82" rx="6" fill="#020617" stroke="#38bdf8" strokeWidth="1.5" />
+          <text x="165" y="90" textAnchor="middle" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">GridLayout</text>
+          <text x="165" y="112" textAnchor="middle" fill="#34d399" fontSize="11.5" fontFamily="monospace">Sensor Card</text>
+          <rect x="228" y="58" width="106" height="82" rx="6" fill="#020617" stroke="#34d399" strokeWidth="1.5" />
+          <text x="281" y="90" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontFamily="monospace" fontWeight="bold">StackView</text>
+          <text x="281" y="112" textAnchor="middle" fill="#94a3b8" fontSize="11.5" fontFamily="monospace">Page Switch</text>
         </>,
       );
     case 3:
@@ -83,18 +83,18 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
         '#34d399',
         <>
           <text x="16" y="28" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">TYPE-SAFE EVENT DISPATCH // SIGNAL &amp; SLOT</text>
-          <rect x="16" y="44" width="114" height="74" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
-          <text x="73" y="75" textAnchor="middle" fill="#7dd3fc" fontSize="13.5" fontFamily="monospace" fontWeight="bold">Sender</text>
-          <text x="73" y="98" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">emit changed()</text>
-          <path d="M134 68 L220 68" stroke="#34d399" strokeWidth="3" />
-          <polygon points="216,62 228,68 216,74" fill="#34d399" />
-          <text x="181" y="56" textAnchor="middle" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">SIGNAL ──▶</text>
-          <path d="M226 94 L140 94" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
-          <text x="181" y="112" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontFamily="monospace">疎結合 (コールバック卒業)</text>
-          <rect x="230" y="44" width="114" height="74" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
-          <text x="287" y="75" textAnchor="middle" fill="#6ee7b7" fontSize="13.5" fontFamily="monospace" fontWeight="bold">Receiver</text>
-          <text x="287" y="98" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">onUpdate()</text>
-          <text x="16" y="138" fill="#cbd5e1" fontSize="11.5" fontFamily="monospace">QObject::connect(src, &amp;A::sig, dst, &amp;B::slot)</text>
+          <rect x="16" y="44" width="112" height="76" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
+          <text x="72" y="76" textAnchor="middle" fill="#7dd3fc" fontSize="13.5" fontFamily="monospace" fontWeight="bold">Sender</text>
+          <text x="72" y="100" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontFamily="monospace">emit changed()</text>
+          <path d="M134 72 L218 72" stroke="#34d399" strokeWidth="3" />
+          <polygon points="214,66 226,72 214,78" fill="#34d399" />
+          <text x="180" y="60" textAnchor="middle" fill="#6ee7b7" fontSize="11" fontFamily="monospace" fontWeight="bold">SIGNAL ──▶</text>
+          <path d="M224 96 L138 96" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
+          <text x="180" y="114" textAnchor="middle" fill="#7dd3fc" fontSize="10.5" fontFamily="sans-serif">疎結合接続</text>
+          <rect x="232" y="44" width="112" height="76" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
+          <text x="288" y="76" textAnchor="middle" fill="#6ee7b7" fontSize="13.5" fontFamily="monospace" fontWeight="bold">Receiver</text>
+          <text x="288" y="100" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontFamily="monospace">onUpdate()</text>
+          <text x="16" y="148" fill="#cbd5e1" fontSize="11" fontFamily="monospace">QObject::connect(src, &amp;A::sig, dst, &amp;B::slot)</text>
         </>,
       );
     case 4:
@@ -171,15 +171,15 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
         '#fbbf24',
         <>
           <text x="16" y="28" fill="#fde68a" fontSize="11.5" fontFamily="monospace" fontWeight="bold">MEMORY SAFETY // QObject TREE + SMART PTR</text>
-          <rect x="116" y="38" width="128" height="32" rx="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.8" />
-          <text x="180" y="59" textAnchor="middle" fill="#fde68a" fontSize="12.5" fontFamily="monospace" fontWeight="bold">Parent QObject</text>
-          <line x1="180" y1="70" x2="100" y2="92" stroke="#38bdf8" strokeWidth="2" />
-          <line x1="180" y1="70" x2="260" y2="92" stroke="#34d399" strokeWidth="2" />
-          <rect x="24" y="92" width="144" height="38" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
-          <text x="96" y="116" textAnchor="middle" fill="#7dd3fc" fontSize="12" fontFamily="monospace">親削除で子も自動解放</text>
-          <rect x="192" y="92" width="144" height="38" rx="6" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
-          <text x="264" y="116" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontFamily="monospace">QSharedPointer / unique</text>
-          <text x="180" y="146" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontFamily="monospace">✓ 大容量データもリーク・二重解放ゼロ</text>
+          <rect x="112" y="38" width="136" height="34" rx="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.8" />
+          <text x="180" y="60" textAnchor="middle" fill="#fde68a" fontSize="12.5" fontFamily="monospace" fontWeight="bold">Parent QObject</text>
+          <line x1="180" y1="72" x2="96" y2="94" stroke="#38bdf8" strokeWidth="2" />
+          <line x1="180" y1="72" x2="264" y2="94" stroke="#34d399" strokeWidth="2" />
+          <rect x="16" y="94" width="156" height="40" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
+          <text x="94" y="119" textAnchor="middle" fill="#7dd3fc" fontSize="11.5" fontFamily="sans-serif" fontWeight="bold">親削除で子も自動解放</text>
+          <rect x="188" y="94" width="156" height="40" rx="6" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
+          <text x="266" y="119" textAnchor="middle" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">QSharedPointer 等</text>
+          <text x="180" y="152" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontFamily="sans-serif">✓ 大容量データもリーク・二重解放ゼロ</text>
         </>,
       );
     case 9:
@@ -187,16 +187,16 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
         '#34d399',
         <>
           <text x="16" y="28" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">AUTOMATED QA // Qt Test + QSignalSpy</text>
-          <rect x="16" y="42" width="156" height="80" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
-          <text x="94" y="68" textAnchor="middle" fill="#6ee7b7" fontSize="13" fontFamily="monospace" fontWeight="bold">QTest + Spy</text>
-          <text x="94" y="90" textAnchor="middle" fill="#e2e8f0" fontSize="11.5" fontFamily="monospace">QCOMPARE / click()</text>
-          <text x="94" y="110" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">UIクリック自動検証</text>
-          <path d="M176 82 L202 82" stroke="#34d399" strokeWidth="2.5" />
-          <polygon points="198,77 206,82 198,87" fill="#34d399" />
-          <rect x="208" y="42" width="136" height="80" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
-          <text x="276" y="72" textAnchor="middle" fill="#ecfdf5" fontSize="14" fontFamily="monospace" fontWeight="bold">PASS 100%</text>
-          <text x="276" y="96" textAnchor="middle" fill="#a7f3d0" fontSize="11.5" fontFamily="monospace">ctest --output-on-failure</text>
-          <text x="16" y="142" fill="#cbd5e1" fontSize="11.5" fontFamily="monospace">回帰バグをロジック単体＋GUI操作で自動防止</text>
+          <rect x="16" y="42" width="158" height="86" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
+          <text x="95" y="68" textAnchor="middle" fill="#6ee7b7" fontSize="13" fontFamily="monospace" fontWeight="bold">QTest + Spy</text>
+          <text x="95" y="90" textAnchor="middle" fill="#e2e8f0" fontSize="11.5" fontFamily="monospace">QCOMPARE / click()</text>
+          <text x="95" y="114" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="sans-serif">UIクリック自動検証</text>
+          <path d="M178 85 L202 85" stroke="#34d399" strokeWidth="2.5" />
+          <polygon points="198,80 206,85 198,90" fill="#34d399" />
+          <rect x="208" y="42" width="136" height="86" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
+          <text x="276" y="76" textAnchor="middle" fill="#ecfdf5" fontSize="14" fontFamily="monospace" fontWeight="bold">PASS 100%</text>
+          <text x="276" y="102" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontFamily="monospace">ctest --output</text>
+          <text x="16" y="150" fill="#cbd5e1" fontSize="11" fontFamily="sans-serif">回帰バグをロジック単体＋GUI操作で自動防止</text>
         </>,
       );
     case 10:
@@ -623,8 +623,8 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                   </span>
                 </div>
 
-                {/* 図解ビジュアルプレビュー（大きく視認しやすい 16:7 比率） */}
-                <div className="h-[156px] sm:h-[168px] rounded-xl bg-[#060c18] border border-slate-800 overflow-hidden mb-3.5 shadow-inner flex items-center justify-center">
+                {/* 図解ビジュアルプレビュー（大きく視認しやすい 16:8 比率） */}
+                <div className="h-[172px] sm:h-[184px] w-full rounded-xl bg-[#060c18] border border-slate-800 overflow-hidden mb-3.5 shadow-inner flex items-center justify-center">
                   {renderChapterMiniGraphic(chapter.id)}
                 </div>
 

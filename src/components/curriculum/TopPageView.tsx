@@ -4,80 +4,244 @@ import { Rocket, Award, ArrowRight, Terminal } from 'lucide-react';
 import { NewsletterSection } from '../common/NewsletterSection';
 
 function renderChapterMiniGraphic(id: number): React.ReactNode {
+  const wrapGrid = (accent: string, inner: React.ReactNode) => (
+    <svg viewBox="0 0 360 156" className="w-full h-full" aria-hidden="true">
+      <defs>
+        <pattern id={`grid-${id}`} width="18" height="18" patternUnits="userSpaceOnUse">
+          <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(148,163,184,0.08)" strokeWidth="1" />
+        </pattern>
+      </defs>
+      <rect width="360" height="156" fill="#060c18" />
+      <rect width="360" height="156" fill={`url(#grid-${id})`} />
+      <line x1="0" y1="2" x2="360" y2="2" stroke={accent} strokeWidth="3" strokeOpacity="0.85" />
+      {inner}
+    </svg>
+  );
+
   switch (id) {
     case 0:
-      return (
-        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
-          <rect x="10" y="14" width="76" height="36" rx="6" fill="#0f172a" stroke="#334155" />
-          <text x="19" y="36" fill="#cbd5e1" fontSize="10" fontFamily="monospace">CMakeLists</text>
-          <line x1="88" y1="32" x2="118" y2="32" stroke="#38bdf8" strokeWidth="2" />
-          <rect x="120" y="14" width="76" height="36" rx="6" fill="#0f172a" stroke="#0284c7" />
-          <text x="131" y="36" fill="#7dd3fc" fontSize="10" fontFamily="monospace">Qt 6 / C++17</text>
-          <line x1="198" y1="32" x2="226" y2="32" stroke="#34d399" strokeWidth="2" />
-          <rect x="228" y="14" width="82" height="36" rx="6" fill="#0f172a" stroke="#34d399" />
-          <text x="241" y="36" fill="#6ee7b7" fontSize="10" fontFamily="monospace">WSLg Build ✔</text>
-        </svg>
+      return wrapGrid(
+        '#34d399',
+        <>
+          <text x="16" y="28" fill="#94a3b8" fontSize="11.5" fontFamily="monospace" fontWeight="bold">ENV SETUP // CMAKE + NINJA + WSLG</text>
+          <rect x="16" y="44" width="96" height="68" rx="8" fill="#0f172a" stroke="#475569" strokeWidth="1.5" />
+          <text x="64" y="72" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontFamily="monospace" fontWeight="bold">CMakeLists</text>
+          <text x="64" y="94" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">Ninja / g++</text>
+          <path d="M116 78 L138 78" stroke="#38bdf8" strokeWidth="2.5" />
+          <polygon points="134,73 142,78 134,83" fill="#38bdf8" />
+          <rect x="144" y="44" width="96" height="68" rx="8" fill="#0f172a" stroke="#0284c7" strokeWidth="1.8" />
+          <text x="192" y="72" textAnchor="middle" fill="#7dd3fc" fontSize="13" fontFamily="monospace" fontWeight="bold">Qt 6.4+</text>
+          <text x="192" y="94" textAnchor="middle" fill="#38bdf8" fontSize="11" fontFamily="monospace">C++17 / QML</text>
+          <path d="M244 78 L264 78" stroke="#34d399" strokeWidth="2.5" />
+          <polygon points="260,73 268,78 260,83" fill="#34d399" />
+          <rect x="270" y="44" width="76" height="68" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
+          <text x="308" y="72" textAnchor="middle" fill="#ecfdf5" fontSize="13" fontFamily="monospace" fontWeight="bold">WSLg</text>
+          <text x="308" y="94" textAnchor="middle" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">Build ✔</text>
+          <text x="16" y="138" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace">$ cmake -G Ninja -B build &amp;&amp; cmake --build build</text>
+        </>,
       );
     case 1:
+      return wrapGrid(
+        '#38bdf8',
+        <>
+          <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">INDUSTRIAL HMI // REALTIME NATIVE 60FPS</text>
+          <rect x="16" y="40" width="144" height="96" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
+          <path d="M48 112 A42 42 0 1 1 128 112" fill="none" stroke="#1e293b" strokeWidth="8" strokeLinecap="round" />
+          <path d="M48 112 A42 42 0 0 1 116 56" fill="none" stroke="#22d3ee" strokeWidth="8" strokeLinecap="round" />
+          <line x1="88" y1="88" x2="112" y2="62" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
+          <text x="88" y="122" textAnchor="middle" fill="#e0f2fe" fontSize="13" fontFamily="monospace" fontWeight="bold">60 FPS</text>
+          <rect x="174" y="40" width="170" height="44" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+          <text x="188" y="60" fill="#fbbf24" fontSize="12" fontFamily="monospace" fontWeight="bold">車載メータ・FA・医療計器</text>
+          <text x="188" y="76" fill="#cbd5e1" fontSize="11" fontFamily="monospace">フリーズ厳禁のネイティブUI</text>
+          <rect x="174" y="92" width="170" height="44" rx="8" fill="#082f49" stroke="#0284c7" strokeWidth="1.5" />
+          <text x="188" y="112" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">C++ GPU 直描画 + QML</text>
+          <text x="188" y="128" fill="#a5f3fc" fontSize="11" fontFamily="monospace">組込みLinuxからPCまで共通</text>
+        </>,
+      );
     case 2:
-      return (
-        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
-          <rect x="10" y="10" width="300" height="44" rx="8" fill="#0f172a" stroke="#1e293b" />
-          <circle cx="26" cy="24" r="3" fill="#fb7185" /><circle cx="37" cy="24" r="3" fill="#fbbf24" /><circle cx="48" cy="24" r="3" fill="#34d399" />
-          <text x="64" y="27" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">ApplicationWindow (QML Cockpit)</text>
-          <rect x="22" y="36" width="78" height="10" rx="3" fill="#0284c7" />
-          <rect x="108" y="36" width="106" height="10" rx="3" fill="#1e293b" stroke="#38bdf8" />
-          <rect x="222" y="36" width="74" height="10" rx="3" fill="#0f766e" />
-        </svg>
+      return wrapGrid(
+        '#22d3ee',
+        <>
+          <rect x="16" y="18" width="328" height="122" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
+          <rect x="16" y="18" width="328" height="28" rx="10" fill="#1e293b" />
+          <circle cx="34" cy="32" r="4.5" fill="#fb7185" /><circle cx="49" cy="32" r="4.5" fill="#fbbf24" /><circle cx="64" cy="32" r="4.5" fill="#34d399" />
+          <text x="82" y="36" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">ApplicationWindow (QML)</text>
+          <rect x="26" y="54" width="76" height="76" rx="6" fill="#082f49" stroke="#0284c7" />
+          <text x="64" y="78" textAnchor="middle" fill="#bae6fd" fontSize="11.5" fontFamily="monospace" fontWeight="bold">NavRail</text>
+          <rect x="34" y="88" width="60" height="10" rx="3" fill="#0284c7" />
+          <rect x="34" y="104" width="60" height="10" rx="3" fill="#1e293b" />
+          <rect x="112" y="54" width="106" height="76" rx="6" fill="#020617" stroke="#38bdf8" strokeWidth="1.5" />
+          <text x="165" y="82" textAnchor="middle" fill="#7dd3fc" fontSize="12" fontFamily="monospace" fontWeight="bold">GridLayout</text>
+          <text x="165" y="102" textAnchor="middle" fill="#34d399" fontSize="11.5" fontFamily="monospace">Sensor Card</text>
+          <rect x="228" y="54" width="106" height="76" rx="6" fill="#020617" stroke="#34d399" strokeWidth="1.5" />
+          <text x="281" y="82" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontFamily="monospace" fontWeight="bold">StackView</text>
+          <text x="281" y="102" textAnchor="middle" fill="#94a3b8" fontSize="11.5" fontFamily="monospace">Page Switch</text>
+        </>,
       );
     case 3:
+      return wrapGrid(
+        '#34d399',
+        <>
+          <text x="16" y="28" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">TYPE-SAFE EVENT DISPATCH // SIGNAL &amp; SLOT</text>
+          <rect x="16" y="44" width="114" height="74" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
+          <text x="73" y="75" textAnchor="middle" fill="#7dd3fc" fontSize="13.5" fontFamily="monospace" fontWeight="bold">Sender</text>
+          <text x="73" y="98" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">emit changed()</text>
+          <path d="M134 68 L220 68" stroke="#34d399" strokeWidth="3" />
+          <polygon points="216,62 228,68 216,74" fill="#34d399" />
+          <text x="181" y="56" textAnchor="middle" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">SIGNAL ──▶</text>
+          <path d="M226 94 L140 94" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
+          <text x="181" y="112" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontFamily="monospace">疎結合 (コールバック卒業)</text>
+          <rect x="230" y="44" width="114" height="74" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
+          <text x="287" y="75" textAnchor="middle" fill="#6ee7b7" fontSize="13.5" fontFamily="monospace" fontWeight="bold">Receiver</text>
+          <text x="287" y="98" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">onUpdate()</text>
+          <text x="16" y="138" fill="#cbd5e1" fontSize="11.5" fontFamily="monospace">QObject::connect(src, &amp;A::sig, dst, &amp;B::slot)</text>
+        </>,
+      );
     case 4:
-      return (
-        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
-          <rect x="10" y="14" width="96" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" />
-          <text x="20" y="36" fill="#7dd3fc" fontSize="10" fontFamily="monospace" fontWeight="bold">C++ Model</text>
-          <path d="M110 26 L204 26" stroke="#34d399" strokeWidth="2" />
-          <polygon points="200,22 208,26 200,30" fill="#34d399" />
-          <text x="122" y="20" fill="#34d399" fontSize="8.5" fontFamily="monospace">SIGNAL ──▶ SLOT</text>
-          <path d="M208 40 L114 40" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 2" />
-          <rect x="210" y="14" width="100" height="36" rx="6" fill="#0f172a" stroke="#34d399" />
-          <text x="224" y="36" fill="#6ee7b7" fontSize="10" fontFamily="monospace" fontWeight="bold">QML View</text>
-        </svg>
+      return wrapGrid(
+        '#38bdf8',
+        <>
+          <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">ARCHITECTURE // MVC / MVVM SEPARATION</text>
+          <rect x="16" y="42" width="136" height="92" rx="9" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
+          <text x="84" y="68" textAnchor="middle" fill="#7dd3fc" fontSize="13.5" fontFamily="monospace" fontWeight="bold">C++ Backend</text>
+          <text x="84" y="92" textAnchor="middle" fill="#e2e8f0" fontSize="11.5" fontFamily="monospace">Q_PROPERTY</text>
+          <text x="84" y="114" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">Q_INVOKABLE</text>
+          <path d="M156 72 L202 72" stroke="#34d399" strokeWidth="2.5" />
+          <polygon points="198,67 206,72 198,77" fill="#34d399" />
+          <path d="M204 102 L158 102" stroke="#fbbf24" strokeWidth="2.5" />
+          <polygon points="162,97 154,102 162,107" fill="#fbbf24" />
+          <text x="180" y="62" textAnchor="middle" fill="#6ee7b7" fontSize="10.5" fontFamily="monospace">Bind</text>
+          <text x="180" y="122" textAnchor="middle" fill="#fde68a" fontSize="10.5" fontFamily="monospace">Cmd</text>
+          <rect x="208" y="42" width="136" height="92" rx="9" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
+          <text x="276" y="68" textAnchor="middle" fill="#6ee7b7" fontSize="13.5" fontFamily="monospace" fontWeight="bold">QML View</text>
+          <text x="276" y="92" textAnchor="middle" fill="#ecfdf5" fontSize="11.5" fontFamily="monospace">UI 描画専念</text>
+          <text x="276" y="114" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">ロジック混在ゼロ</text>
+        </>,
       );
     case 5:
+      return wrapGrid(
+        '#34d399',
+        <>
+          <text x="16" y="28" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">MULTITHREAD // WORKER THREAD TO GUI</text>
+          <rect x="16" y="42" width="128" height="84" rx="8" fill="#1e1b4b" stroke="#818cf8" strokeWidth="1.8" />
+          <text x="80" y="68" textAnchor="middle" fill="#c7d2fe" fontSize="13" fontFamily="monospace" fontWeight="bold">Worker QThread</text>
+          <text x="80" y="90" textAnchor="middle" fill="#e0e7ff" fontSize="11.5" fontFamily="monospace">重い数値計算/IO</text>
+          <text x="80" y="110" textAnchor="middle" fill="#a5b4fc" fontSize="11" fontFamily="monospace">moveToThread()</text>
+          <path d="M148 84 L208 84" stroke="#34d399" strokeWidth="2.8" />
+          <polygon points="204,78 214,84 204,90" fill="#34d399" />
+          <text x="181" y="72" textAnchor="middle" fill="#6ee7b7" fontSize="10.5" fontFamily="monospace">Queued</text>
+          <rect x="216" y="42" width="128" height="84" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
+          <text x="280" y="68" textAnchor="middle" fill="#6ee7b7" fontSize="13" fontFamily="monospace" fontWeight="bold">GUI Main Thread</text>
+          <text x="280" y="90" textAnchor="middle" fill="#ecfdf5" fontSize="11.5" fontFamily="monospace">60fps UI 更新</text>
+          <text x="280" y="110" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontFamily="monospace">フリーズ完全ゼロ</text>
+          <text x="16" y="143" fill="#fde68a" fontSize="11" fontFamily="monospace">✓ スレッド間の直接UI操作禁止 → Signal で安全転送</text>
+        </>,
+      );
     case 6:
-      return (
-        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
-          <text x="12" y="19" fill="#7dd3fc" fontSize="9" fontFamily="monospace" fontWeight="bold">QThread Worker → 60fps Wave</text>
-          <path d="M12 44 Q32 22 52 44 T92 44 T132 32 T172 48 T212 24 T252 44 T292 26" fill="none" stroke="#38bdf8" strokeWidth="2.2" />
-          <text x="222" y="54" fill="#34d399" fontSize="9" fontFamily="monospace">0ms Frame Drop</text>
-        </svg>
+      return wrapGrid(
+        '#22d3ee',
+        <>
+          <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">REALTIME WAVEFORM // Qt Graphs / QCustomPlot</text>
+          <rect x="16" y="38" width="328" height="86" rx="8" fill="#020617" stroke="#0284c7" strokeWidth="1.6" />
+          <line x1="24" y1="81" x2="336" y2="81" stroke="#1e293b" strokeWidth="1" strokeDasharray="3 3" />
+          <path d="M24 88 Q44 48 64 88 T104 88 T144 62 T184 98 T224 50 T264 88 T304 56 L336 74" fill="none" stroke="#22d3ee" strokeWidth="3" />
+          <path d="M24 94 Q48 76 72 94 T120 94 T168 78 T216 98 T264 82 T336 86" fill="none" stroke="#34d399" strokeWidth="2" strokeOpacity="0.85" />
+          <text x="26" y="142" fill="#34d399" fontSize="12" fontFamily="monospace" fontWeight="bold">● 60fps / 0ms Frame Drop</text>
+          <text x="228" y="142" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace">RingBuffer 描画</text>
+        </>,
       );
     case 7:
+      return wrapGrid(
+        '#38bdf8',
+        <>
+          <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">ASYNC SOCKET // QUdpSocket + EVENT LOOP</text>
+          <rect x="16" y="44" width="96" height="72" rx="8" fill="#0f172a" stroke="#475569" strokeWidth="1.6" />
+          <text x="64" y="74" textAnchor="middle" fill="#e2e8f0" fontSize="12.5" fontFamily="monospace" fontWeight="bold">外部センサー</text>
+          <text x="64" y="96" textAnchor="middle" fill="#fbbf24" fontSize="11" fontFamily="monospace">UDP Datagram</text>
+          <line x1="116" y1="80" x2="176" y2="80" stroke="#38bdf8" strokeWidth="2.5" strokeDasharray="5 3" />
+          <circle cx="146" cy="80" r="6" fill="#22d3ee" />
+          <rect x="180" y="44" width="164" height="72" rx="8" fill="#0f172a" stroke="#0284c7" strokeWidth="1.8" />
+          <text x="262" y="72" textAnchor="middle" fill="#7dd3fc" fontSize="13" fontFamily="monospace" fontWeight="bold">QUdpSocket</text>
+          <text x="262" y="94" textAnchor="middle" fill="#34d399" fontSize="11.5" fontFamily="monospace">readyRead() 非同期発火</text>
+          <text x="16" y="138" fill="#bae6fd" fontSize="11.5" fontFamily="monospace">sleep / ブロッキング待機なしで即バイナリ解析</text>
+        </>,
+      );
     case 8:
-      return (
-        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
-          <rect x="10" y="14" width="90" height="36" rx="6" fill="#0f172a" stroke="#334155" />
-          <text x="18" y="36" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">QUdpSocket</text>
-          <line x1="102" y1="32" x2="146" y2="32" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
-          <circle cx="124" cy="32" r="3.5" fill="#38bdf8" />
-          <rect x="148" y="14" width="162" height="36" rx="6" fill="#0f172a" stroke="#0284c7" />
-          <text x="158" y="31" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">QSharedPointer / Tree</text>
-          <text x="158" y="44" fill="#34d399" fontSize="8.5" fontFamily="monospace">非同期受信＋メモリ安全</text>
-        </svg>
+      return wrapGrid(
+        '#fbbf24',
+        <>
+          <text x="16" y="28" fill="#fde68a" fontSize="11.5" fontFamily="monospace" fontWeight="bold">MEMORY SAFETY // QObject TREE + SMART PTR</text>
+          <rect x="116" y="38" width="128" height="32" rx="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.8" />
+          <text x="180" y="59" textAnchor="middle" fill="#fde68a" fontSize="12.5" fontFamily="monospace" fontWeight="bold">Parent QObject</text>
+          <line x1="180" y1="70" x2="100" y2="92" stroke="#38bdf8" strokeWidth="2" />
+          <line x1="180" y1="70" x2="260" y2="92" stroke="#34d399" strokeWidth="2" />
+          <rect x="24" y="92" width="144" height="38" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
+          <text x="96" y="116" textAnchor="middle" fill="#7dd3fc" fontSize="12" fontFamily="monospace">親削除で子も自動解放</text>
+          <rect x="192" y="92" width="144" height="38" rx="6" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
+          <text x="264" y="116" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontFamily="monospace">QSharedPointer / unique</text>
+          <text x="180" y="146" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontFamily="monospace">✓ 大容量データもリーク・二重解放ゼロ</text>
+        </>,
+      );
+    case 9:
+      return wrapGrid(
+        '#34d399',
+        <>
+          <text x="16" y="28" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace" fontWeight="bold">AUTOMATED QA // Qt Test + QSignalSpy</text>
+          <rect x="16" y="42" width="156" height="80" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
+          <text x="94" y="68" textAnchor="middle" fill="#6ee7b7" fontSize="13" fontFamily="monospace" fontWeight="bold">QTest + Spy</text>
+          <text x="94" y="90" textAnchor="middle" fill="#e2e8f0" fontSize="11.5" fontFamily="monospace">QCOMPARE / click()</text>
+          <text x="94" y="110" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">UIクリック自動検証</text>
+          <path d="M176 82 L202 82" stroke="#34d399" strokeWidth="2.5" />
+          <polygon points="198,77 206,82 198,87" fill="#34d399" />
+          <rect x="208" y="42" width="136" height="80" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
+          <text x="276" y="72" textAnchor="middle" fill="#ecfdf5" fontSize="14" fontFamily="monospace" fontWeight="bold">PASS 100%</text>
+          <text x="276" y="96" textAnchor="middle" fill="#a7f3d0" fontSize="11.5" fontFamily="monospace">ctest --output-on-failure</text>
+          <text x="16" y="142" fill="#cbd5e1" fontSize="11.5" fontFamily="monospace">回帰バグをロジック単体＋GUI操作で自動防止</text>
+        </>,
+      );
+    case 10:
+      return wrapGrid(
+        '#fb7185',
+        <>
+          <text x="16" y="28" fill="#fda4af" fontSize="11.5" fontFamily="monospace" fontWeight="bold">LINUX PROFILING // perf + FLAMEGRAPH</text>
+          <rect x="16" y="42" width="328" height="80" rx="8" fill="#0f172a" stroke="#fb7185" strokeWidth="1.6" />
+          <rect x="28" y="94" width="304" height="18" rx="3" fill="#0284c7" />
+          <rect x="28" y="72" width="196" height="18" rx="3" fill="#f59e0b" />
+          <rect x="230" y="72" width="102" height="18" rx="3" fill="#334155" />
+          <rect x="44" y="50" width="138" height="18" rx="3" fill="#e11d48" />
+          <text x="113" y="63" textAnchor="middle" fill="#fff1f2" fontSize="10.5" fontFamily="monospace" fontWeight="bold">Hotspot: paint() 62%</text>
+          <text x="16" y="142" fill="#fda4af" fontSize="11.5" fontFamily="monospace">perf record → 描画ボトルネック＆メモリ消費を特定</text>
+        </>,
+      );
+    case 11:
+      return wrapGrid(
+        '#38bdf8',
+        <>
+          <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">PACKAGING // linuxdeployqt + AppImage</text>
+          <rect x="16" y="44" width="136" height="72" rx="8" fill="#0f172a" stroke="#475569" strokeWidth="1.6" />
+          <text x="84" y="72" textAnchor="middle" fill="#e2e8f0" fontSize="12.5" fontFamily="monospace" fontWeight="bold">bin + *.so</text>
+          <text x="84" y="94" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">libQt6Core / QML</text>
+          <path d="M156 80 L206 80" stroke="#34d399" strokeWidth="2.8" />
+          <polygon points="202,74 212,80 202,86" fill="#34d399" />
+          <rect x="214" y="44" width="130" height="72" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.8" />
+          <text x="279" y="72" textAnchor="middle" fill="#6ee7b7" fontSize="13.5" fontFamily="monospace" fontWeight="bold">.AppImage</text>
+          <text x="279" y="94" textAnchor="middle" fill="#ecfdf5" fontSize="11.5" fontFamily="monospace">別PCでも1クリック起動</text>
+          <text x="16" y="138" fill="#bae6fd" fontSize="11.5" fontFamily="monospace">環境依存ゼロのポータブル配布パッケージを生成</text>
+        </>,
       );
     default:
-      return (
-        <svg viewBox="0 0 320 64" className="w-full h-full" aria-hidden="true">
-          <rect x="10" y="14" width="88" height="36" rx="6" fill="#0f172a" stroke="#334155" />
-          <text x="22" y="36" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">Qt Test ✔</text>
-          <line x1="100" y1="32" x2="124" y2="32" stroke="#38bdf8" strokeWidth="2" />
-          <rect x="126" y="14" width="84" height="36" rx="6" fill="#0f172a" stroke="#0284c7" />
-          <text x="135" y="36" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">perf / flame</text>
-          <line x1="212" y1="32" x2="234" y2="32" stroke="#34d399" strokeWidth="2" />
-          <rect x="236" y="14" width="74" height="36" rx="6" fill="#0f172a" stroke="#34d399" />
-          <text x="245" y="36" fill="#6ee7b7" fontSize="9.5" fontFamily="monospace">AppImage</text>
-        </svg>
+      return wrapGrid(
+        '#22d3ee',
+        <>
+          <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">FINAL CAPSTONE // INTEGRATED COCKPIT</text>
+          <rect x="16" y="40" width="328" height="86" rx="10" fill="#020617" stroke="#22d3ee" strokeWidth="1.8" />
+          <path d="M26 88 Q50 56 74 88 T122 88 T170 64 T218 96 T266 60" fill="none" stroke="#22d3ee" strokeWidth="2.6" />
+          <rect x="274" y="50" width="60" height="28" rx="5" fill="#064e3b" stroke="#34d399" />
+          <text x="304" y="68" textAnchor="middle" fill="#6ee7b7" fontSize="11" fontFamily="monospace" fontWeight="bold">60 FPS</text>
+          <rect x="274" y="86" width="60" height="28" rx="5" fill="#450a0a" stroke="#fb7185" />
+          <text x="304" y="104" textAnchor="middle" fill="#fda4af" fontSize="11" fontFamily="monospace" fontWeight="bold">ALARM</text>
+          <text x="16" y="143" fill="#6ee7b7" fontSize="11.5" fontFamily="monospace">QQuickPaintedItem + QUdpSocket + 警報連動</text>
+        </>,
       );
   }
 }
@@ -459,8 +623,8 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                   </span>
                 </div>
 
-                {/* 図解ミニプレビュー */}
-                <div className="h-[72px] rounded-xl bg-slate-950 border border-slate-800 overflow-hidden mb-3 px-2.5 flex items-center justify-center">
+                {/* 図解ビジュアルプレビュー（大きく視認しやすい 16:7 比率） */}
+                <div className="h-[156px] sm:h-[168px] rounded-xl bg-[#060c18] border border-slate-800 overflow-hidden mb-3.5 shadow-inner flex items-center justify-center">
                   {renderChapterMiniGraphic(chapter.id)}
                 </div>
 

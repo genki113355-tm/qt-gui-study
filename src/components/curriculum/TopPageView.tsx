@@ -606,7 +606,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5">
           {QT_CHAPTERS.map((chapter) => (
             <div
               key={chapter.id}
@@ -623,8 +623,8 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                   </span>
                 </div>
 
-                {/* 図解ビジュアルプレビュー（大きく視認しやすい 16:8 比率） */}
-                <div className="h-[172px] sm:h-[184px] w-full rounded-xl bg-[#060c18] border border-slate-800 overflow-hidden mb-3.5 shadow-inner flex items-center justify-center">
+                {/* 図解ビジュアルプレビュー（余白なし15:7・カード幅いっぱいに大きく表示） */}
+                <div className="aspect-[15/7] w-full rounded-xl bg-[#060c18] border border-slate-800 overflow-hidden mb-3.5 shadow-inner flex items-center justify-center">
                   {renderChapterMiniGraphic(chapter.id)}
                 </div>
 

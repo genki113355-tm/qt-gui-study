@@ -304,10 +304,10 @@ async function generateSEO() {
       `<script type="application/ld+json">${jsonLdString}</script>`
     );
 
-    // root 内に初期セマンティックコンテンツを注入
+    // root は空＋min-height 確保（CLS防止）、静的SEO本文は noscript へ出力
     pageHtml = pageHtml.replace(
-      /<div id="root"><\/div>/s,
-      `<div id="root">${initialContent}</div>`
+      /<div id="root"[^>]*><\/div>/s,
+      `<div id="root" style="min-height: 100vh;"></div>\n<noscript>${initialContent}</noscript>`
     );
 
     fs.writeFileSync(path.join(articleDir, 'index.html'), pageHtml, 'utf8');
@@ -339,8 +339,8 @@ async function generateSEO() {
     `;
 
     const topHtml = baseHtml.replace(
-      /<div id="root"><\/div>/s,
-      `<div id="root">${topInitialContent}</div>`
+      /<div id="root"[^>]*><\/div>/s,
+      `<div id="root" style="min-height: 100vh;"></div>\n<noscript>${topInitialContent}</noscript>`
     );
     fs.writeFileSync(indexHtmlPath, topHtml, 'utf8');
     console.log('✅ Prerendered TOP summary content into dist/index.html');

@@ -401,8 +401,8 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
             </span>
             <div className="relative mt-2">
               <svg viewBox="0 0 100 70" className="w-36 drop-shadow-[0_0_12px_rgba(34,211,238,0.4)]">
-                <path d="M 15 60 A 40 40 0 0 1 85 60" fill="none" stroke="#1e293b" strokeWidth="8" strokeLinecap="round" />
-                <path d="M 15 60 A 40 40 0 0 1 76 22" fill="none" stroke="url(#dashGrad)" strokeWidth="8" strokeLinecap="round" />
+                <path d="M 14 56 A 36 36 0 0 1 86 56" fill="none" stroke="#1e293b" strokeWidth="8" strokeLinecap="round" />
+                <path d="M 14 56 A 36 36 0 0 1 75.5 30.5" fill="none" stroke="url(#dashGrad)" strokeWidth="8" strokeLinecap="round" />
                 <defs>
                   <linearGradient id="dashGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#22d3ee" />
@@ -410,10 +410,10 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
                     <stop offset="100%" stopColor="#10b981" />
                   </linearGradient>
                 </defs>
-                <circle cx="50" cy="60" r="4" fill="#22d3ee" />
-                <line x1="50" y1="60" x2="72" y2="28" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
-                <text x="50" y="52" fill="#ffffff" fontSize="13" fontWeight="bold" textAnchor="middle">142.5</text>
-                <text x="50" y="62" fill="#94a3b8" fontSize="7" textAnchor="middle">RPM / kPa</text>
+                <circle cx="50" cy="56" r="4" fill="#22d3ee" />
+                <line x1="50" y1="56" x2="70" y2="35" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
+                <text x="50" y="48" fill="#ffffff" fontSize="12.5" fontWeight="bold" textAnchor="middle">142.5</text>
+                <text x="50" y="64" fill="#94a3b8" fontSize="7" textAnchor="middle">RPM / kPa</text>
               </svg>
             </div>
             <div className="w-full flex justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/80">

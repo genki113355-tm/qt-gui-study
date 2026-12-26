@@ -46,10 +46,11 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
         <>
           <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">INDUSTRIAL HMI // REALTIME NATIVE 60FPS</text>
           <rect x="14" y="42" width="134" height="104" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
-          <path d="M42 118 A40 40 0 1 1 120 118" fill="none" stroke="#1e293b" strokeWidth="8" strokeLinecap="round" />
-          <path d="M42 118 A40 40 0 0 1 108 62" fill="none" stroke="#22d3ee" strokeWidth="8" strokeLinecap="round" />
-          <line x1="81" y1="94" x2="104" y2="68" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-          <text x="81" y="132" textAnchor="middle" fill="#e0f2fe" fontSize="13" fontFamily="monospace" fontWeight="bold">60 FPS</text>
+          <path d="M58.4 114.6 A32 32 0 1 1 103.6 114.6" fill="none" stroke="#1e293b" strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M58.4 114.6 A32 32 0 1 1 107.2 73.6" fill="none" stroke="#22d3ee" strokeWidth="7.5" strokeLinecap="round" />
+          <circle cx="81" cy="92" r="3.5" fill="#22d3ee" />
+          <line x1="81" y1="92" x2="103" y2="76.5" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
+          <text x="81" y="134" textAnchor="middle" fill="#e0f2fe" fontSize="13" fontFamily="monospace" fontWeight="bold">60 FPS</text>
           <rect x="160" y="42" width="186" height="48" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
           <text x="172" y="63" fill="#fbbf24" fontSize="11.5" fontFamily="sans-serif" fontWeight="bold">車載メータ・FA・医療計器</text>
           <text x="172" y="81" fill="#cbd5e1" fontSize="10.5" fontFamily="sans-serif">フリーズ厳禁のネイティブUI</text>
@@ -141,11 +142,18 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
       return wrapGrid(
         '#22d3ee',
         <>
+          <defs>
+            <clipPath id="wave-clip-6">
+              <rect x="20" y="42" width="320" height="78" rx="4" />
+            </clipPath>
+          </defs>
           <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">REALTIME WAVEFORM // Qt Graphs / QCustomPlot</text>
           <rect x="16" y="38" width="328" height="86" rx="8" fill="#020617" stroke="#0284c7" strokeWidth="1.6" />
           <line x1="24" y1="81" x2="336" y2="81" stroke="#1e293b" strokeWidth="1" strokeDasharray="3 3" />
-          <path d="M24 88 Q44 48 64 88 T104 88 T144 62 T184 98 T224 50 T264 88 T304 56 L336 74" fill="none" stroke="#22d3ee" strokeWidth="3" />
-          <path d="M24 94 Q48 76 72 94 T120 94 T168 78 T216 98 T264 82 T336 86" fill="none" stroke="#34d399" strokeWidth="2" strokeOpacity="0.85" />
+          <g clipPath="url(#wave-clip-6)">
+            <path d="M24 81 C40 50 56 50 72 81 C88 112 104 112 120 81 C136 52 152 52 168 81 C184 110 200 110 216 81 C232 54 248 54 264 81 C280 108 296 108 312 81 C320 66 328 66 336 78" fill="none" stroke="#22d3ee" strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M24 86 C46 66 68 66 90 86 C112 106 134 106 156 86 C178 68 200 68 222 86 C244 104 266 104 288 86 C304 74 320 74 336 84" fill="none" stroke="#34d399" strokeWidth="2" strokeOpacity="0.85" strokeLinecap="round" />
+          </g>
           <text x="26" y="142" fill="#34d399" fontSize="12" fontFamily="monospace" fontWeight="bold">● 60fps / 0ms Frame Drop</text>
           <text x="228" y="142" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace">RingBuffer 描画</text>
         </>,
@@ -235,7 +243,7 @@ function renderChapterMiniGraphic(id: number): React.ReactNode {
         <>
           <text x="16" y="28" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="bold">FINAL CAPSTONE // INTEGRATED COCKPIT</text>
           <rect x="16" y="40" width="328" height="86" rx="10" fill="#020617" stroke="#22d3ee" strokeWidth="1.8" />
-          <path d="M26 88 Q50 56 74 88 T122 88 T170 64 T218 96 T266 60" fill="none" stroke="#22d3ee" strokeWidth="2.6" />
+          <path d="M26 83 C42 54 58 54 74 83 C90 112 106 112 122 83 C138 56 154 56 170 83 C186 110 202 110 218 83 C234 58 250 58 266 80" fill="none" stroke="#22d3ee" strokeWidth="2.6" strokeLinecap="round" />
           <rect x="274" y="50" width="60" height="28" rx="5" fill="#064e3b" stroke="#34d399" />
           <text x="304" y="68" textAnchor="middle" fill="#6ee7b7" fontSize="11" fontFamily="monospace" fontWeight="bold">60 FPS</text>
           <rect x="274" y="86" width="60" height="28" rx="5" fill="#450a0a" stroke="#fb7185" />
@@ -370,17 +378,17 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <div className="w-full sm:w-1/3 bg-slate-900/75 rounded-xl border border-cyan-500/20 p-2 flex flex-col items-center justify-center relative">
                 <span className="font-mono text-cyan-300/90 text-[10px] font-bold">MAIN THRUST</span>
                 <svg viewBox="0 0 100 100" className="w-full max-w-[96px] mt-1 drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
-                  <path d="M20,80 A40,40 0 1,1 80,80" fill="none" stroke="rgba(34,211,238,0.15)" strokeWidth="8" strokeLinecap="round" />
-                  <path d="M20,80 A40,40 0 0,1 70,18" fill="none" stroke="url(#meterGrad)" strokeWidth="8" strokeLinecap="round" />
+                  <path d="M24.5,79.5 A36,36 0 1,1 75.5,79.5" fill="none" stroke="rgba(34,211,238,0.15)" strokeWidth="8" strokeLinecap="round" />
+                  <path d="M24.5,79.5 A36,36 0 1,1 78.7,32.4" fill="none" stroke="url(#meterGrad)" strokeWidth="8" strokeLinecap="round" />
                   <defs>
                     <linearGradient id="meterGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#22d3ee" />
                       <stop offset="100%" stopColor="#10b981" />
                     </linearGradient>
                   </defs>
-                  <circle cx="50" cy="50" r="4" fill="#22d3ee" />
-                  <line x1="50" y1="50" x2="68" y2="23" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-                  <text x="50" y="75" fill="#fff" fontSize="16" fontWeight="bold" fontFamily="monospace" textAnchor="middle">142</text>
+                  <circle cx="50" cy="54" r="4" fill="#22d3ee" />
+                  <line x1="50" y1="54" x2="72" y2="37.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+                  <text x="50" y="79" fill="#fff" fontSize="15" fontWeight="bold" fontFamily="monospace" textAnchor="middle">142</text>
                 </svg>
               </div>
 

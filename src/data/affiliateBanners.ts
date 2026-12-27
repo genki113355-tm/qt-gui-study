@@ -222,7 +222,7 @@ export const TRAVEL_BANNERS: BannerGroup = {
       badge: 'Linuxサーバー',
       linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3F8R02+CO4+25FF82',
       bannerImgUrl: '',
-      trackingPixelUrl: 'https://www11.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+      trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
       textLinkAnchor: 'VPSでいろいろ試すなら『XServer VPS』',
       width: 0,
       height: 0,

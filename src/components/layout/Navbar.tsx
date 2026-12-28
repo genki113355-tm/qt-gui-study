@@ -59,10 +59,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* ソースコード一括モーダル */}
         <button
           onClick={onOpenSourceModal}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-mono font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-300 dark:border-slate-700 cursor-pointer"
+          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-mono font-semibold text-slate-700 dark:text-slate-100 bg-slate-100/90 dark:bg-slate-800/90 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition-colors border border-slate-300 dark:border-slate-600 cursor-pointer whitespace-nowrap"
           title="全章のソースコード一覧を見る"
         >
-          <Code2 className="w-4 h-4 text-sky-500 dark:text-cyan-400" />
+          <Code2 className="w-4 h-4 text-sky-600 dark:text-cyan-400 shrink-0" />
           <span>ソース一覧</span>
         </button>
 

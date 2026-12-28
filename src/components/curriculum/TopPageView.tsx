@@ -311,9 +311,9 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             {onOpenPlaygroundModal && (
               <button
                 onClick={onOpenPlaygroundModal}
-                className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900/95 hover:bg-sky-50 dark:hover:bg-slate-800 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-500/50 font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-4 py-3 rounded-xl bg-sky-50 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 text-sky-900 dark:text-sky-200 border border-sky-300 dark:border-sky-400/60 font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Terminal className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
+                <Terminal className="w-4 h-4 text-sky-700 dark:text-sky-300 shrink-0" />
                 <span className="whitespace-nowrap">Playground で試す</span>
               </button>
             )}
@@ -583,11 +583,12 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               <div>
-                <h4 className="font-bold text-slate-900 dark:text-slate-200 mb-2 border-b border-slate-200 dark:border-slate-800 pb-1">・検証済み環境</h4>
+                <h4 className="font-bold text-slate-900 dark:text-slate-200 mb-2 border-b border-slate-200 dark:border-slate-800 pb-1">・検証済み環境 ＆ 60fps 描画の設計根拠</h4>
                 <ul className="space-y-1 text-slate-600 dark:text-slate-400 font-mono text-xs sm:text-sm">
                   <li>・OS: <span className="text-slate-900 dark:text-slate-200 font-semibold">Linux (Ubuntu 24.04 / 22.04 LTS 等)</span></li>
                   <li>・Language / Build: <span className="text-slate-900 dark:text-slate-200 font-semibold">C++17 / CMake</span></li>
-                  <li>・Library: <span className="text-slate-900 dark:text-slate-200 font-semibold">Qt 6.4+ (CMake / Qt Quick)</span></li>
+                  <li>・Library: <span className="text-slate-900 dark:text-slate-200 font-semibold">Qt 6.4+ (Qt Quick Scene Graph / QCustomPlot)</span></li>
+                  <li>・60fps根拠: <span className="text-slate-900 dark:text-slate-200 font-semibold">GUIスレッド非ブロック（QThread+RingBuffer）＆ 60Hz VSync 目標</span></li>
                 </ul>
               </div>
               <div>

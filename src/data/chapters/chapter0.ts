@@ -55,7 +55,7 @@ export const chapter0: Chapter = {
     {
       id: 'sec-0-2',
       title: '0.2 【重要】Windows上のLinux環境構築（WSL2 + WSLg）',
-      explanationText: '「LinuxのGUIアプリを作るなら、VirtualBoxなどの重い仮想マシンを入れるか、デュアルブートにしないといけないのでは？」……それは数年前の常識です。\n\n現在は **WSLg (Windows Subsystem for Linux GUI)** という強力な機能がWindows 10/11に標準搭載されています。これにより、WindowsのターミナルからUbuntuを立ち上げ、そこでQtアプリをビルドして実行するだけで、**Windowsのデスクトップ上にポンッと直接GUI画面が表示されます**。さらにGPUアクセラレーションも効くため、高速な波形描画もサクサク動きます。\n\n> ペンギン生徒: 昔LinuxでGUIを動かそうとしたらX11転送やVNCの設定で丸一日溶けました…！WSLgならコマンドを叩くだけでWindowsのネイティブウィンドウとして画面が出るんですね！\n\n> シロクマ先生: うむ！面倒なディスプレイサーバー設定はすべてWSLgが自動で面倒を見てくれるぞ。まずはUbuntuのターミナルを立ち上げて、GUI開発の第一歩を踏み出すのじゃ！\n\n> **コラム：X11とLinuxグラフィックスの深層をもっと知りたい方へ**\n> Linuxの画面描画の歴史（X11・Motifから現代Qtへ）や、WSLgが内部でどうやって画面を中継しているのか、全Linux開発者が一度は遭遇する「xcbプラグインエラー」の解決法については、特別付録**『[【特別付録】Linux GUIの心臓部：X11・MotifからモダンQtへ](/qt/x11-wayland-linux-graphics)』**にて徹底解説しています。',
+      explanationText: '「LinuxのGUIアプリを作るなら、VirtualBoxなどの重い仮想マシンを入れるか、デュアルブートにしないといけないのでは？」……それは数年前の常識です。\n\n現在は **WSLg (Windows Subsystem for Linux GUI)** という強力な機能がWindows 10/11に標準搭載されています。これにより、WindowsのターミナルからUbuntuを立ち上げ、そこでQtアプリをビルドして実行するだけで、**Windowsのデスクトップ上にポンッと直接GUI画面が表示されます**。さらにGPUアクセラレーションも効くため、高速な波形描画もサクサク動きます。\n\n> ペンギン生徒: 昔LinuxでGUIを動かそうとしたらX11転送やVNCの設定で丸一日溶けました…！WSLgならコマンドを叩くだけでWindowsのネイティブウィンドウとして画面が出るんですね！\n\n> シロクマ先生: うん！面倒なディスプレイサーバー設定はすべてWSLgが自動で面倒を見てくれるぞ。まずはUbuntuのターミナルを立ち上げて、GUI開発の第一歩を踏み出すんだよ！\n\n> **コラム：X11とLinuxグラフィックスの深層をもっと知りたい方へ**\n> Linuxの画面描画の歴史（X11・Motifから現代Qtへ）や、WSLgが内部でどうやって画面を中継しているのか、全Linux開発者が一度は遭遇する「xcbプラグインエラー」の解決法については、特別付録**『[【特別付録】Linux GUIの心臓部：X11・MotifからモダンQtへ](/qt/x11-wayland-linux-graphics)』**にて徹底解説しています。',
       takeaways: [
         {
           title: 'WSL2 + VSCode (Remote-WSL) が現代のデファクトスタンダード',
@@ -220,7 +220,7 @@ Qt Creatorで最も頻繁に使う操作が、**画面左下に配置された3�
 3. **\`3 アプリケーション出力\` (Alt+3)**
    - アプリケーションが実行中に \`qDebug()\` や \`std::cout\` で出力したログがリアルタイムに表示されます。
 
-> シロクマ先生の指南: 「VSCodeとQt Creator、どちらを使うべきか？」という質問をよく受けるが、**Qt Quick/QMLのビジュアルデザイン機能や、C++のメモリ・シグナル追跡デバッガの親和性はQt Creatorが圧倒的**じゃ。普段はQt CreatorでGUIを作り、Webバックエンド連携や日常のメモ編集はVSCode、と両方の良さを使い分けるのがプロの流儀じゃぞ！`,
+> シロクマ先生の指南: 「VSCodeとQt Creator、どちらを使うべきか？」という質問をよく受けるが、**Qt Quick/QMLのビジュアルデザイン機能や、C++のメモリ・シグナル追跡デバッガの親和性はQt Creatorが圧倒的**だよ。普段はQt CreatorでGUIを作り、Webバックエンド連携や日常のメモ編集はVSCode、と両方の良さを使い分けるのがプロの流儀だよ！`,
       takeaways: [
         {
           title: '開発の基本ループは「編集 → Ctrl+R（実行）」',

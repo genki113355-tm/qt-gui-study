@@ -26,33 +26,33 @@ interface RightSidebarBannersProps {
 const getChapterMascotTip = (slug: string): string => {
   switch (slug) {
     case 'top':
-      return 'Linux×C++で動くリアルタイムHMI！まずはChapter 0から環境を整えてスタートじゃ！';
+      return 'Linux×C++で動くリアルタイムHMI！まずはChapter 0から環境を整えてスタートだよ！';
     case 'chapter-0':
-      return 'まずはQt Creatorの画面構成とビルドボタンを把握するのじゃ！焦らず一歩ずつ進めば怖くないぞ！';
+      return 'まずはQt Creatorの画面構成とビルドボタンを把握しよう！焦らず一歩ずつ進めば怖くないよ！';
     case 'chapter-1':
-      return 'CMakeLists.txtのfind_packageとtarget_link_librariesがQt開発の要じゃ！';
+      return 'CMakeLists.txtのfind_packageとtarget_link_librariesがQt開発の要だよ！';
     case 'chapter-2':
-      return 'シグナルとスロット接続はQtの心臓部！引数の型とコネクトのタイミングを意識するのじゃ！';
+      return 'シグナルとスロット接続はQtの心臓部！引数の型とコネクトのタイミングを意識しよう！';
     case 'chapter-3':
-      return 'QHBoxLayoutとQVBoxLayoutを組み合わせれば、美しいレスポンシブGUIが作れるぞ！';
+      return 'QHBoxLayoutとQVBoxLayoutを組み合わせれば、美しいレスポンシブGUIが作れるよ！';
     case 'chapter-4':
-      return 'QPainterのカスタム描画で自作ゲージやメーターの表現力が一気に広がるのじゃ！';
+      return 'QPainterのカスタム描画で自作ゲージやメーターの表現力が一気に広がるんだよ！';
     case 'chapter-5':
-      return 'QAbstractTableModelで大量データを扱えば、メモリ効率も描画速度も段違いじゃ！';
+      return 'QAbstractTableModelで大量データを扱えば、メモリ効率も描画速度も段違いだよ！';
     case 'chapter-6':
-      return 'ワーカースレッドから直接UIを弄ってはならぬ！シグナル経由でメインスレッドに通知するのじゃ！';
+      return 'ワーカースレッドから直接UIを触ってはダメだよ！シグナル経由でメインスレッドに通知しよう！';
     case 'chapter-7':
-      return 'QMLの滑らかでモダンなUI記述は一度体験すると病みつきになるぞ！';
+      return 'QMLの滑らかでモダンなUI記述は一度体験するとその書きやすさに驚くよ！';
     case 'chapter-8':
-      return 'QMLとC++のプロパティバインディングこそ、高機能HMIの最高峰アーキテクチャじゃ！';
+      return 'QMLとC++のプロパティバインディングこそ、高機能HMIの最高峰アーキテクチャだよ！';
     case 'chapter-9':
-      return 'QNetworkAccessManagerでAPIと非同期通信！リアルタイムデータとGUIを繋ぐのじゃ！';
+      return 'QNetworkAccessManagerでAPIと非同期通信！リアルタイムデータとGUIを繋ぐんだよ！';
     case 'chapter-10':
-      return '総合実践プロジェクト！これまでの学びを総動員して自作メーターを動かすのじゃ！';
+      return '総合実践プロジェクト！これまでの学びを総動員して自作メーターを動かしてみよう！';
     case 'chapter-11':
-      return 'linuxdeployqtとC++最適化で、現場で配布できる実戦アプリケーションへ仕上げるのじゃ！';
+      return 'linuxdeployqtとC++最適化で、現場で配布できる実戦アプリケーションへ仕上げよう！';
     default:
-      return 'C++とQtの組み合わせはGUI開発の最強タッグ！着実に手を動かして習得するのじゃ！';
+      return 'C++とQtの組み合わせはGUI開発の最強タッグ！着実に手を動かして習得しよう！';
   }
 };
 

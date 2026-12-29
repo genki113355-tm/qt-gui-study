@@ -60,7 +60,7 @@ export const QT_RECOMMENDED_PRODUCTS: BookItem[] = [
     priceHint: '定価 ¥4,180 前後',
     description:
       'シグナル＆スロット、イベントループ、カスタムウィジェット描画、モデル/ビュー構造など、Qtの根幹概念を網羅した定評ある名著。',
-    recommendPoint: 'シロクマ先生激推し！Qtのシグナル機構とメモリ親子管理（QObjectツリー）の本質を掴むなら必読じゃ。'
+    recommendPoint: 'シロクマ先生激推し！Qtのシグナル機構とメモリ親子管理（QObjectツリー）の本質を掴むなら必読だよ。'
   },
   {
     id: 'book-embedded-linux',
@@ -145,7 +145,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
     icon: '',
-    recommendPoint: 'コード実装の息抜きに、耳からソフト設計やチーム開発の知見を増やすのがおすすめじゃ！'
+    recommendPoint: 'コード実装の息抜きに、耳からソフト設計やチーム開発の知見を増やすのがおすすめだよ！'
   },
   {
     id: 'a8-pcwrap-qt',
@@ -159,7 +159,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: '長期保証付きで常時400種4000台の中古PCを販売【PC WRAP】',
     trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3U4L4I+4U56+5YRHE',
     icon: '',
-    recommendPoint: 'サブ機にLinuxをクリーンインストールしておけば、AppImage配布確認も一瞬じゃぞ！'
+    recommendPoint: 'サブ機にLinuxをクリーンインストールしておけば、AppImage配布確認も一瞬だよ！'
   },
   {
     id: 'a8-makers-qt',
@@ -173,7 +173,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'メーカー・製造業に特化！経験豊富なコンサルが導く転職支援【メーカーズジョブ】',
     trackingPixelUrl: 'https://www10.a8.net/0.gif?a8mat=4BACLI+DB9YR6+5B0Y+TRVYQ',
     icon: '',
-    recommendPoint: 'Qtの実務評価が高い業界をピンポイントで探せるので効率的じゃ！'
+    recommendPoint: 'Qtの実務評価が高い業界をピンポイントで探せるので効率的だよ！'
   },
   {
     id: 'a8-rakuten-qt',
@@ -187,6 +187,6 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: '楽天市場で開発ボード・書籍を探す ↗',
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
     icon: '',
-    recommendPoint: 'ラズパイやタッチ液晶パネルなど、実機でQt GUIを動かすハードウェアを楽天ポイントでお得に調達じゃ！'
+    recommendPoint: 'ラズパイやタッチ液晶パネルなど、実機でQt GUIを動かすハードウェアを楽天ポイントでお得に調達だよ！'
   }
 ];

@@ -24,35 +24,35 @@ interface SidebarBannersProps {
 const getChapterMascotTip = (slug: string): string => {
   switch (slug) {
     case 'top':
-      return 'Linux×C++で動くリアルタイムHMI！まずは準備編（Chapter 0）から環境を整えてスタートじゃ！';
+      return 'Linux×C++で動くリアルタイムHMI！まずは準備編（Chapter 0）から環境を整えてスタートだよ！';
     case 'chapter-0':
-      return 'CMake と Ninja・Qt 6 ツールチェーンの整え方を押さえれば、実機ビルドが一気にスムーズになるぞ！';
+      return 'CMake と Ninja・Qt 6 ツールチェーンの整え方を押さえれば、実機ビルドが一気にスムーズになるよ！';
     case 'chapter-1':
-      return 'CMakeLists.txt の find_package(Qt6) と qt_add_qml_module がモダン Qt 6 開発の要じゃ！';
+      return 'CMakeLists.txt の find_package(Qt6) と qt_add_qml_module がモダン Qt 6 開発の要だよ！';
     case 'chapter-2':
-      return 'ダッシュボードの全体レイアウトを RowLayout / ColumnLayout で組めば画面リサイズにも強い UI が作れるぞ！';
+      return 'ダッシュボードの全体レイアウトを RowLayout / ColumnLayout で組めば画面リサイズにも強い UI が作れるよ！';
     case 'chapter-3':
-      return 'シグナル＆スロット接続は Qt の心臓部！ラムダや型安全 connect でイベント駆動を極めるのじゃ！';
+      return 'シグナル＆スロット接続は Qt の心臓部！ラムダや型安全 connect でイベント駆動をマスターしよう！';
     case 'chapter-4':
-      return 'Q_PROPERTY と QML バインディングで C++ ロジックと画面を疎結合に分けるのがプロ設計じゃ！';
+      return 'Q_PROPERTY と QML バインディングで C++ ロジックと画面を疎結合に分けるのがプロ設計だよ！';
     case 'chapter-5':
-      return 'ワーカースレッドから直接 UI を弄ってはならぬ！moveToThread とシグナル経由で安全に通知するのじゃ！';
+      return 'ワーカースレッドから直接 UI を操作してはダメだよ！moveToThread とシグナル経由で安全に通知しよう！';
     case 'chapter-6':
-      return 'RingBuffer と QQuickItem（Scene Graph）を組み合わせれば 60fps でも途切れない高速波形が描けるぞ！';
+      return 'RingBuffer と QQuickItem（Scene Graph）を組み合わせれば 60fps でも途切れない高速波形が描けるよ！';
     case 'chapter-7':
       return 'QUdpSocket の readyRead をイベントループに載せて非同期受信！std::memcpy で構造体へ安全展開しよう！';
     case 'chapter-8':
-      return 'std::unique_ptr と Qt の親子メモリ管理（QObject parent-child）の境界を明確にして解放漏れを防ぐのじゃ！';
+      return 'std::unique_ptr と Qt の親子メモリ管理（QObject parent-child）の境界を明確にして解放漏れを防ごう！';
     case 'chapter-9':
       return 'QTest と SignalSpy で通信・ビジネスロジックの自動テストを回し、品質を仕組みで担保しよう！';
     case 'chapter-10':
-      return 'perf / FlameGraph と QElapsedTimer で 16ms 予算内のどこにホットスポットがあるか特定するのじゃ！';
+      return 'perf / FlameGraph と QElapsedTimer で 16ms 予算内のどこにホットスポットがあるか特定しよう！';
     case 'chapter-11':
-      return 'linuxdeployqt と AppImage 化を押さえれば、顧客の Ubuntu 環境へ依存ゼロで即配布できるぞ！';
+      return 'linuxdeployqt と AppImage 化を押さえれば、Ubuntu 環境へ依存ゼロで即配布できるよ！';
     case 'chapter-12':
       return '全章総まとめの産業用テレメトリダッシュボード！UDP 実データ受信と 60fps 波形を統合完成させよう！';
     default:
-      return 'C++とQtの組み合わせはGUI開発の最強タッグ！着実に手を動かして習得するのじゃ！';
+      return 'C++とQtの組み合わせはGUI開発の最強タッグ！着実に手を動かして習得しよう！';
   }
 };
 

@@ -38,7 +38,7 @@ export const SCHOOL_BANNERS: BannerGroup = {
   subtitle: '通勤中の耳学習（無料体験）から資格定額・実践カリキュラムまで負担の小さい順に厳選しました。',
   mascotSpeaker: 'sensei',
   mascotComment:
-    'イベントループやマルチスレッド設計は反復が命じゃ！スキマ時間の耳インプットも活用すると理解がグッと定着するぞ。',
+    'イベントループやマルチスレッド設計は反復が命だよ！スキマ時間の耳インプットも活用すると理解がグッと定着するよ。',
   banners: [
     {
       id: 'school-audible',
@@ -193,7 +193,7 @@ export const TRAVEL_BANNERS: BannerGroup = {
   subtitle: 'Qt 6実機テストやAppImage配布、UDPデータ配信テストにそのまま使える環境を集めました。',
   mascotSpeaker: 'sensei',
   mascotComment:
-    'linuxdeployqtでの配布確認やQUdpSocketの実データ送受信は、Linux検証環境を1台持っておくと安心感が段違いじゃぞ！',
+    'linuxdeployqtでの配布確認やQUdpSocketの実データ送受信は、Linux検証環境を1台持っておくと安心感が段違いだよ！',
   banners: [
     {
       id: 'qt-pc-wrap',

@@ -41,6 +41,16 @@ export const A8_RAKUTEN_TOP_PIXEL =
 export const A8_RAKUTEN_SEARCH_PIXEL =
   'https://www18.a8.net/0.gif?a8mat=4BABTG+1RPEIA+2HOM+6GRMR';
 
+// 【DMMブックス】公式LinkBuilder検索ベースURL（遷移先は https://book.dmm.com/ 配下固定）
+export const A8_DMM_BOOKS_BASE_URL =
+  'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3LSINM+6HW+3YVLR6&a8ejpredirect=';
+
+export const A8_DMM_BOOKS_PIXEL =
+  'https://www10.a8.net/0.gif?a8mat=4BIV7T+3LSINM+6HW+3YVLR6';
+
+export const getDmmBooksSearchUrl = (keyword: string): string =>
+  `${A8_DMM_BOOKS_BASE_URL}${encodeURIComponent(`https://book.dmm.com/search/?searchstr=${encodeURIComponent(keyword)}`)}`;
+
 export const getAmazonSearchUrl = (keyword: string): string => {
   return `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
 };
@@ -191,5 +201,33 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
     icon: '',
     recommendPoint: 'ラズパイやタッチ液晶パネルなど、実機でQt GUIを動かすハードウェアを楽天ポイントでお得に調達だよ！'
+  },
+  {
+    id: 'a8-strategy-career-qt',
+    programId: 's00000026573001',
+    name: '明光キャリアパートナーズ【strategy career】',
+    category: 'career',
+    badge: 'エンジニアキャリア',
+    description: '車載HMI・産業機器GUI・組込みLinux/Qt開発スキルを活かせる案件・キャリアを相談できる転職支援。',
+    priceNote: '無料キャリア相談',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGNCK+D3K36+5P1E+5YJRM',
+    officialAnchorText: '自分らしく働けるエンジニア転職を目指すなら【strategy career】',
+    trackingPixelUrl: 'https://www10.a8.net/0.gif?a8mat=4BGNCK+D3K36+5P1E+5YJRM',
+    icon: '',
+    recommendPoint: 'Qt/QMLや組込みGUIの知見は車載・ロボティクス領域で希少価値が高いから、市場価値も確認してみよう！'
+  },
+  {
+    id: 'a8-sycom-qt',
+    programId: 's00000014633001',
+    name: '@Sycom（サイコム）カスタムBTO PC',
+    category: 'shopping',
+    badge: 'クロス開発PC',
+    description: 'QtソースビルドやYocto SDKイメージ構築・GPUシェーダ検証に耐える静音・高耐久BTOパソコン。',
+    priceNote: '厳選パーツBTO構成',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BACLE+56Y4QA+34WQ+5YJRM',
+    officialAnchorText: 'BTOパソコンのサイコム',
+    trackingPixelUrl: 'https://www18.a8.net/0.gif?a8mat=4BACLE+56Y4QA+34WQ+5YJRM',
+    icon: '',
+    recommendPoint: 'Qt本体やLinuxイメージをローカルビルドするなら冷却とメモリをカスタムできるサイコムが強いよ！'
   }
 ];

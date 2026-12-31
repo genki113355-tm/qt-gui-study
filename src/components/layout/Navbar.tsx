@@ -78,6 +78,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* ☀️ / 🌙 テーマ切り替えトグル（重要） */}
         <ThemeToggle showLabel={true} />
+
+        <a
+          href="https://shirokuma-tech.jp/"
+          className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 transition-colors whitespace-nowrap shrink-0"
+          title="シロクマTech 総合ポータルトップへ戻る"
+        >
+          総合トップ
+        </a>
       </div>
     </header>
   );

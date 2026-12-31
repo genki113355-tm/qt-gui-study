@@ -202,7 +202,7 @@ export const Footer: React.FC = () => {
 
               {/* リンク6: ネットワーク技術＆新試験ラボ */}
               <a
-                href="/nw/"
+                href="/exam/nw/"
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-sky-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 dark:hover:border-sky-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(14,165,233,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -227,7 +227,7 @@ export const Footer: React.FC = () => {
 
               {/* リンク7: 組込みES対策ラボ */}
               <a
-                href="/es/"
+                href="/exam/es/"
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0f1522] hover:bg-teal-50/50 dark:hover:bg-[#131b2c] border border-slate-200 dark:border-slate-800 hover:border-teal-400/60 dark:hover:border-teal-500/30 transition-all duration-300 shadow-sm dark:shadow-lg hover:shadow-[0_0_20px_rgba(20,184,166,0.1)] text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">

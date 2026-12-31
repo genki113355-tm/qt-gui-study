@@ -266,7 +266,7 @@ export const RightSidebarBanners: React.FC<RightSidebarBannersProps> = ({
             <span className="text-xs text-cyan-700 dark:text-cyan-400 font-mono">OOP実践 ➔</span>
           </a>
           <a
-            href="/nw/"
+            href="/exam/nw/"
             className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-500/50 hover:bg-emerald-50/50 dark:hover:bg-slate-700/50 transition-colors text-slate-700 dark:text-slate-300"
           >
             <span className="font-semibold">NW・新試験ラボ</span>

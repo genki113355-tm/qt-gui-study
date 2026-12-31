@@ -520,6 +520,44 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         </div>
       </section>
 
+      {/* レガシー C++98 × Qt 6 / X11・Motif 実践移行トラック */}
+      <section aria-label="レガシー C++98 から Qt 6 への実践トラック" className="rounded-2xl border border-cyan-300/70 dark:border-cyan-500/30 bg-gradient-to-r from-sky-50 via-cyan-50/80 to-indigo-50/80 dark:from-slate-900 dark:via-[#0b192c] dark:to-slate-900 p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-sky-600/10 dark:bg-sky-500/20 text-sky-900 dark:text-sky-300 font-mono text-[11px] font-bold">
+              <span>C++98 × X11/MOTIF → QT 6.11 ARCHITECTURE</span>
+            </div>
+            <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white font-sans">
+              レガシー C++98 コアを守りながら Qt 6 GUI へ段階移行する実務パターン（Qt98Lab ＆ SonarSim）
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+              既存 X11/Motif 計器コード（<strong>SonarSim v1.0</strong>）から学べるプロセス間通信と描画分離を、厳密 <code className="px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">-std=c++98</code> のコア層＋Qt 6 Widgets UI 層の 2 層構成（<strong>Qt98Lab</strong>）および QPA 仕組み解説へ繋いでいます。
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onSelectChapter('x11-wayland-linux-graphics')}
+              className="px-3.5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs sm:text-sm transition shadow-sm cursor-pointer"
+            >
+              X11・Motif vs Qt QPA 解説 →
+            </button>
+            <a
+              href="https://shirokuma-tech.jp/sonarsim/code.html"
+              className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-bold text-xs sm:text-sm transition no-underline"
+            >
+              SonarSim C++98 コード →
+            </a>
+            <a
+              href="https://shirokuma-tech.jp/cpp/"
+              className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-bold text-xs sm:text-sm transition no-underline"
+            >
+              C++98〜20 設計ラボ →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Introduction / Overview Section (折りたたみ整理) */}
       <details className="rounded-3xl bg-white/95 dark:bg-[#0a0f18] border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden group">
         <summary className="list-none cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-sky-50/50 dark:hover:bg-slate-900/60 transition-colors">

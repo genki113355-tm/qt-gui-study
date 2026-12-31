@@ -302,7 +302,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* 6. ネットワーク技術＆新試験ラボ */}
             <a
-              href="/nw/"
+              href="/exam/nw/"
               className="group flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-900/80 hover:bg-sky-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-500/40 transition shadow-xs"
             >
               <div className="min-w-0 pr-2">
@@ -320,7 +320,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* 7. 組込みES対策ラボ */}
             <a
-              href="/es/"
+              href="/exam/es/"
               className="group flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-900/80 hover:bg-teal-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-teal-300 dark:hover:border-teal-500/40 transition shadow-xs"
             >
               <div className="min-w-0 pr-2">

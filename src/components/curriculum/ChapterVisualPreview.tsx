@@ -226,7 +226,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
                 <div>60FPS安定性: <span className="text-amber-400 font-bold">★★☆☆☆ (GC遅延)</span></div>
               </div>
             </div>
-            <div className="text-xs text-slate-500 border-t border-slate-850 pt-1.5">
+            <div className="text-xs text-slate-400 border-t border-slate-800 pt-1.5">
               主な用途: Slack, VSCode, 一般業務Webツール
             </div>
           </div>
@@ -244,7 +244,7 @@ export const ChapterVisualPreview: React.FC<ChapterVisualPreviewProps> = ({ chap
                 <div>産業用画面: <span className="text-rose-400 font-bold">★★☆☆☆ (装飾不向き)</span></div>
               </div>
             </div>
-            <div className="text-xs text-slate-500 border-t border-slate-850 pt-1.5">
+            <div className="text-xs text-slate-400 border-t border-slate-800 pt-1.5">
               主な用途: ゲーム内デバッグ、社内ツール、プロトタイプ
             </div>
           </div>

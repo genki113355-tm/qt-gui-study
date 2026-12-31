@@ -219,7 +219,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                   onChange={(e) => setStdin(e.target.value)}
                   placeholder="例: 10 20 hoge"
                   rows={2}
-                  className="w-full p-2 rounded-lg bg-white dark:bg-[#060a14] border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none outline-none focus:border-cyan-500"
+                  className="w-full p-2 rounded-lg bg-white dark:bg-[#060a14] border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 resize-none outline-none focus:border-cyan-500"
                 />
               </div>
             )}

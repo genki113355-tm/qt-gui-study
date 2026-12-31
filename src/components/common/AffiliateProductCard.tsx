@@ -19,7 +19,7 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
   const dmmBooksUrl = getDmmBooksSearchUrl(product.isbnOrKeyword);
 
   return (
-    <div className="bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md transition-all group">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md transition-all group">
       <div>
         {/* ヘッダー・カテゴリ */}
         <div className="bg-gradient-to-r from-emerald-500/10 via-teal-50 to-emerald-50 dark:from-emerald-950/40 dark:via-slate-800 dark:to-emerald-950/20 p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">

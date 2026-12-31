@@ -68,7 +68,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition text-xs font-sans truncate block">
                       技術コラム (CMake・BOM・Git)
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       ビルド・文字コード実務解決
                     </p>
                   </div>
@@ -93,7 +93,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition text-xs font-sans truncate block">
                       シロクマC++ラボ
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       ゲームで学ぶC++設計
                     </p>
                   </div>
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition text-xs font-sans truncate block">
                       シロクマC++自動化ラボ
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       Docker / CI / 自動評価
                     </p>
                   </div>
@@ -143,7 +143,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition text-xs font-sans truncate block">
                       水中音響・ソナー入門
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       波の物理 / FFT / 解析
                     </p>
                   </div>
@@ -168,7 +168,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition text-xs font-sans truncate block">
                       水中音響 ADVANCED
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       数理物理 / 空間フィルタ / MVDR
                     </p>
                   </div>
@@ -193,7 +193,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-orange-700 dark:group-hover:text-orange-300 transition text-xs font-sans truncate block">
                       Linux・Git実践ラボ
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       LinuC &amp; Git実践マスター
                     </p>
                   </div>
@@ -218,7 +218,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-700 dark:group-hover:text-sky-300 transition text-xs font-sans truncate block">
                       NW・新試験ラボ
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       午後記述 / DNS / 要点まとめ
                     </p>
                   </div>
@@ -243,7 +243,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition text-xs font-sans truncate block">
                       組込みES対策ラボ
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       組込みスペシャリスト合格戦略
                     </p>
                   </div>
@@ -268,7 +268,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition text-xs font-sans truncate block">
                       AIパスポートラボ
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       生成AIシラバス / 400問演習
                     </p>
                   </div>
@@ -292,7 +292,7 @@ export const Footer: React.FC = () => {
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition text-xs font-sans truncate block">
                       シロクマTech 動画講座
                     </span>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans mt-0.5 truncate">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 truncate">
                       SonarSim C++98 ＆解説動画
                     </p>
                   </div>

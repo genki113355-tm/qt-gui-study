@@ -277,7 +277,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 この章を始める前の前提知識チェック
               </span>
             </div>
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-850 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700">
+            <span className="text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700">
               チェックを付けて理解度を確認
             </span>
           </div>
@@ -777,7 +777,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     <span className="text-xs sm:text-sm font-mono text-cyan-700 dark:text-cyan-400 font-bold">
                       {lab.labName}
                     </span>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-850 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-semibold">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-semibold">
                       {lab.badge}
                     </span>
                   </div>

@@ -280,10 +280,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             <span>シロクマ Qt×C++ラボ • Linux / WSLg 実践</span>
           </div>
 
-          <h1
-            className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.2]"
-            style={{ wordBreak: 'auto-phrase' }}
-          >
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.2]">
             Qt 6 × C++17 で<span className="text-sky-700 dark:text-sky-300"> 60fps 産業用 GUI / HMI</span> を作る
           </h1>
 
@@ -675,16 +672,10 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                   {renderChapterMiniGraphic(chapter.id)}
                 </div>
 
-                <h3
-                  className="text-slate-900 dark:text-slate-100 font-extrabold font-sans text-base leading-snug group-hover:text-sky-700 dark:group-hover:text-white transition-colors"
-                  style={{ wordBreak: 'auto-phrase', overflowWrap: 'anywhere' }}
-                >
+                <h3 className="text-slate-900 dark:text-slate-100 font-extrabold font-sans text-base leading-snug group-hover:text-sky-700 dark:group-hover:text-white transition-colors">
                   {chapter.title}
                 </h3>
-                <p
-                  className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2"
-                  style={{ wordBreak: 'auto-phrase' }}
-                >
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
                   {chapter.description}
                 </p>
               </div>

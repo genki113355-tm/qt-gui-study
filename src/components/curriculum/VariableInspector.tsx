@@ -68,14 +68,14 @@ export const VariableInspector: React.FC<VariableInspectorProps> = ({ variables 
               <div>
                 {/* カード上部：変数名とバッジ類 */}
                 <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-slate-200 dark:border-slate-800 mb-4">
-                  <div className="font-mono font-bold text-cyan-300 text-lg sm:text-xl tracking-wide group-hover:text-cyan-200 transition-colors">
+                  <div className="font-mono font-bold text-cyan-800 dark:text-cyan-300 text-lg sm:text-xl tracking-wide group-hover:text-cyan-700 dark:group-hover:text-cyan-200 transition-colors">
                     <code>{v.name}</code>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
-                    <span className="text-xs sm:text-sm font-mono font-semibold px-2.5 py-1 rounded-lg bg-amber-950/70 text-amber-300 border border-amber-500/40 shadow-sm whitespace-nowrap">
+                    <span className="text-xs sm:text-sm font-mono font-semibold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40 shadow-sm whitespace-nowrap">
                       {v.type}
                     </span>
-                    <span className="text-xs sm:text-sm font-mono px-2.5 py-1 rounded-lg bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm whitespace-nowrap">
+                    <span className="text-xs sm:text-sm font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm whitespace-nowrap">
                       {v.scope}
                     </span>
                   </div>

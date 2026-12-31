@@ -221,7 +221,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
             href={godboltUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-mono transition border border-slate-300 dark:border-slate-700"
+            className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-mono transition border border-slate-300 dark:border-slate-700"
             title="Compiler Explorer (Godbolt) でアセンブリを確認"
           >
             <span>Godboltで開く</span>
@@ -233,7 +233,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowHint((p) => !p)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-950/40 hover:bg-amber-950/60 border border-amber-500/40 text-amber-300 text-xs font-mono font-semibold transition"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-950/60 border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300 text-xs font-mono font-semibold transition"
           >
             <Lightbulb className="w-3.5 h-3.5" />
             <span>ヒント {showHint ? <ChevronUp className="w-3 h-3 inline" /> : <ChevronDown className="w-3 h-3 inline" />}</span>
@@ -241,7 +241,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
 
           <button
             onClick={() => setShowSolution((p) => !p)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono transition"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-mono transition"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>模範解答 {showSolution ? <ChevronUp className="w-3 h-3 inline" /> : <ChevronDown className="w-3 h-3 inline" />}</span>
@@ -251,8 +251,8 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
 
       {/* 折りたたみヒント */}
       {showHint && (
-        <div className="relative z-10 mt-4 p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 text-xs sm:text-sm text-amber-200/90 leading-relaxed font-sans">
-          <div className="font-bold flex items-center gap-1.5 mb-1 text-amber-400">
+        <div className="relative z-10 mt-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-500/30 text-xs sm:text-sm text-amber-950 dark:text-amber-200/90 leading-relaxed font-sans">
+          <div className="font-bold flex items-center gap-1.5 mb-1 text-amber-800 dark:text-amber-400">
             <Lightbulb className="w-4 h-4" />
             <span>攻略のヒント:</span>
           </div>

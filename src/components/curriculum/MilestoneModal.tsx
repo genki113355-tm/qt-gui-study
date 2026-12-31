@@ -179,7 +179,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
             <div className="space-y-6">
               <button
                 onClick={() => setSelectedMilestoneId(null)}
-                className="text-slate-600 dark:text-slate-400 hover:text-white font-bold text-sm flex items-center gap-2 mb-4"
+                className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold text-sm flex items-center gap-2 mb-4"
               >
                 <span>← マイルストーン一覧に戻る</span>
               </button>
@@ -199,39 +199,39 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                   </div>
 
                   <div className="py-6 w-full max-w-md">
-                    <div className="text-slate-600 dark:text-slate-400 font-bold mb-2 text-sm">授与対象者</div>
+                    <div className="text-slate-300 font-bold mb-2 text-sm">授与対象者</div>
                     <input 
                       type="text" 
                       value={userName}
                       onChange={(e) => setUserName(e.target.value)}
-                      className="w-full bg-white/80 dark:bg-slate-950/50 border-b-2 border-cyan-500/50 text-center text-2xl sm:text-3xl font-black text-white p-2 focus:outline-none focus:border-cyan-400 transition-colors"
+                      className="w-full bg-slate-900/80 border-b-2 border-cyan-400/70 rounded-t-xl text-center text-2xl sm:text-3xl font-black text-white placeholder:text-slate-400 p-2 focus:outline-none focus:border-cyan-300 transition-colors"
                       placeholder="あなたの名前"
                     />
                   </div>
 
-                  <div className="w-full max-w-lg bg-white/80 dark:bg-slate-900/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 text-left">
-                    <div className="text-slate-600 dark:text-slate-400 text-xs font-bold mb-3 flex items-center gap-2">
+                  <div className="w-full max-w-lg bg-slate-900/75 p-5 rounded-2xl border border-slate-700 text-left">
+                    <div className="text-slate-300 text-xs font-bold mb-3 flex items-center gap-2">
                       <Shield className="w-4 h-4 text-emerald-400" />
                       獲得したコアスキル
                     </div>
                     <ul className="space-y-2.5">
                       {selectedMilestone.skills.map((skill, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-slate-800 dark:text-slate-200 font-bold">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <li key={i} className="flex items-start gap-2 text-sm text-slate-100 font-bold">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                           <span className="leading-snug">{skill}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="pt-6 w-full flex justify-between items-end border-t border-slate-200 dark:border-slate-800/60">
+                  <div className="pt-6 w-full flex justify-between items-end border-t border-slate-700/80">
                     <div className="text-left">
-                      <div className="text-slate-500 font-bold text-xs">発行元</div>
-                      <div className="text-slate-700 dark:text-slate-300 font-black font-mono">シロクマQt×C++ラボ</div>
+                      <div className="text-slate-400 font-bold text-xs">発行元</div>
+                      <div className="text-slate-100 font-black font-mono">シロクマQt×C++ラボ</div>
                     </div>
                     <div className="text-right">
-                      <div className="text-slate-500 font-bold text-xs">認定日</div>
-                      <div className="text-slate-700 dark:text-slate-300 font-black font-mono">{new Date().toLocaleDateString('ja-JP')}</div>
+                      <div className="text-slate-400 font-bold text-xs">認定日</div>
+                      <div className="text-slate-100 font-black font-mono">{new Date().toLocaleDateString('ja-JP')}</div>
                     </div>
                   </div>
                 </div>

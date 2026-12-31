@@ -114,11 +114,11 @@ export const InteractiveCodeEditor: React.FC<InteractiveCodeEditorProps> = ({
           </span>
 
           {!readOnly ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 text-xs font-bold animate-pulse">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-500/40 text-xs font-bold">
               <span>直接入力・編集できます</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-slate-600 dark:text-slate-400 text-xs">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300 text-xs">
               <span>閲覧専用</span>
             </span>
           )}
@@ -234,10 +234,10 @@ export const InteractiveCodeEditor: React.FC<InteractiveCodeEditorProps> = ({
       {/* フッター小ヒント */}
       <div 
         onClick={(e) => e.stopPropagation()}
-        className="px-3 py-1.5 bg-[#03060c] border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-xs font-mono text-slate-500 cursor-default"
+        className="px-3 py-1.5 bg-[#03060c] border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-300 cursor-default"
       >
         <span className="hidden sm:inline">コードを修正したら、下の「▶ コードをテスト実行する」ボタンを押してください</span>
-        <span className="ml-auto text-slate-600 dark:text-slate-400">GCC (gnu++2b / -O2 -Wall)</span>
+        <span className="ml-auto text-slate-300">GCC (gnu++2b / -O2 -Wall)</span>
       </div>
     </div>
   );

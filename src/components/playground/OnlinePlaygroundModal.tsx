@@ -94,9 +94,9 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
               className="w-8 h-8 rounded-xl object-cover border border-cyan-400/50 shadow-md flex-shrink-0"
             />
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2 font-sans leading-tight">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 font-sans leading-tight">
                 <span>C++オンライン実行ラボ</span>
-                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-500/30">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/30">
                   GCC C++23
                 </span>
               </h2>
@@ -112,7 +112,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
               href={godboltUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-mono transition border border-slate-300 dark:border-slate-700"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-mono transition border border-slate-300 dark:border-slate-700"
               title="Compiler Explorerで開く"
             >
               <span>Godbolt</span>
@@ -121,7 +121,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
 
             <button
               onClick={onClose}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:hover:text-white dark:hover:bg-slate-800 transition cursor-pointer"
               aria-label="閉じる"
             >
               <X className="w-5 h-5" />
@@ -130,9 +130,9 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
         </div>
 
         {/* テンプレート選択ピルバー */}
-        <div className="px-4 sm:px-6 py-2 bg-[#040812] border-b border-slate-200 dark:border-slate-800/80 flex items-center gap-2 overflow-x-auto no-scrollbar select-none">
-          <span className="text-xs font-mono text-slate-600 dark:text-slate-400 font-bold whitespace-nowrap flex items-center gap-1">
-            <Layers className="w-3.5 h-3.5 text-cyan-400" />
+        <div className="px-4 sm:px-6 py-2 bg-slate-100 dark:bg-[#040812] border-b border-slate-200 dark:border-slate-800/80 flex items-center gap-2 overflow-x-auto no-scrollbar select-none">
+          <span className="text-xs font-mono text-slate-700 dark:text-slate-300 font-bold whitespace-nowrap flex items-center gap-1">
+            <Layers className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
             <span>演習テンプレート:</span>
           </span>
           <div className="flex items-center gap-1.5">
@@ -145,7 +145,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                   className={`px-2.5 py-1 rounded-lg text-xs font-mono whitespace-nowrap transition-all flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
-                      : 'bg-white/90 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
+                      : 'bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-800'
                   }`}
                   title={tmpl.description}
                 >
@@ -200,8 +200,8 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                 onClick={() => setShowStdin((p) => !p)}
                 className={`text-xs font-mono px-2.5 py-1.5 rounded-lg border transition ${
                   showStdin
-                    ? 'bg-cyan-950 text-cyan-300 border-cyan-500/40'
-                    : 'bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:text-slate-800 dark:text-slate-200'
+                    ? 'bg-cyan-100 text-cyan-900 border-cyan-400 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/40'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:border-slate-700'
                 }`}
               >
                 標準入力 (stdin)
@@ -210,8 +210,8 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
 
             {/* 標準入力ボックス（展開時） */}
             {showStdin && (
-              <div className="p-3 bg-slate-950 border-b border-slate-200 dark:border-slate-800">
-                <label className="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1">
+              <div className="p-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+                <label className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1">
                   標準入力（cin に渡す値）:
                 </label>
                 <textarea
@@ -219,15 +219,15 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                   onChange={(e) => setStdin(e.target.value)}
                   placeholder="例: 10 20 hoge"
                   rows={2}
-                  className="w-full p-2 rounded-lg bg-[#060a14] border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 resize-none outline-none focus:border-cyan-500"
+                  className="w-full p-2 rounded-lg bg-white dark:bg-[#060a14] border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none outline-none focus:border-cyan-500"
                 />
               </div>
             )}
 
             {/* 出力エリア */}
             <div className="flex-1 flex flex-col min-h-[220px] overflow-hidden">
-              <div className="px-3 py-2 bg-[#02050d] border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-600 dark:text-slate-400">
-                <span className="flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-300">
+              <div className="px-3 py-2 bg-[#02050d] border-b border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span className="flex items-center gap-1.5 font-bold text-slate-100">
                   <Terminal className="w-4 h-4 text-cyan-400" />
                   <span>コンソール出力</span>
                 </span>
@@ -291,7 +291,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                   </>
                 ) : (
                   !isRunning && (
-                    <div className="text-slate-600 text-xs italic space-y-1">
+                    <div className="text-slate-400 text-xs italic space-y-1">
                       <p>「▶ 実行する」を押すと、ここに結果が表示されます。</p>
                       <p>上のテンプレートを切り替えることで、各章の主要コードをすぐに試せます。</p>
                     </div>
@@ -311,14 +311,14 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
               className="w-5 h-5 rounded-full object-cover border border-cyan-400/50 shadow flex-shrink-0"
             />
             <span className="text-slate-700 dark:text-slate-300">
-              <b className="text-cyan-300 font-mono">シロクマ指導官 : </b>
+              <b className="text-cyan-700 dark:text-cyan-300 font-mono">シロクマ指導官 : </b>
               どんな実験をしても壊れない安全な環境だよ！どんどんコードを書き換えてC++の挙動を体感してみよう！
             </span>
           </div>
 
           <button
             onClick={onClose}
-            className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs transition"
+            className="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs transition"
           >
             閉じる
           </button>

@@ -187,11 +187,11 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
           {/* 2. メインタイトル ＆ サブタイトル（全幅で堂々と表示） */}
           <div className="space-y-3">
-            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-snug break-keep [word-break:auto-phrase]">
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
               {renderFormattedChapterTitle(chapter.title)}
             </h1>
 
-            <p className="text-base sm:text-xl md:text-2xl text-cyan-700 dark:text-cyan-300 font-bold leading-snug break-keep [word-break:auto-phrase]">
+            <p className="text-base sm:text-xl md:text-2xl text-cyan-700 dark:text-cyan-300 font-bold leading-snug">
               {chapter.subtitle}
             </p>
           </div>

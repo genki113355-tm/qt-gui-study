@@ -36,30 +36,30 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
           </div>
 
           {/* main関数の中身 */}
-          <div className="p-5 rounded-xl bg-slate-800/40 border border-slate-300 dark:border-slate-700/60">
-            <h4 className="text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3">
+          <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700/60">
+            <h4 className="text-xs sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-3">
               巨大な main() 関数 (100行以上)
             </h4>
             <div className="space-y-2 text-xs sm:text-sm font-mono">
-              <div className="p-2 rounded-lg bg-slate-800 text-slate-800 dark:text-slate-200 border-l-3 border-red-500 flex items-center justify-between">
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 border-l-4 border-l-red-500 flex items-center justify-between gap-2">
                 <span>キー入力処理 (kbhit)</span>
-                <span className="text-xs text-red-400 font-bold">playerXを直接変更</span>
+                <span className="text-xs text-red-700 dark:text-red-400 font-bold">playerXを直接変更</span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-800 text-slate-800 dark:text-slate-200 border-l-3 border-red-500 flex items-center justify-between">
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 border-l-4 border-l-red-500 flex items-center justify-between gap-2">
                 <span>弾の移動 &amp; 画面外判定</span>
-                <span className="text-xs text-red-400 font-bold">bulletActiveを直接変更</span>
+                <span className="text-xs text-red-700 dark:text-red-400 font-bold">bulletActiveを直接変更</span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-800 text-slate-800 dark:text-slate-200 border-l-3 border-red-500 flex items-center justify-between">
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 border-l-4 border-l-red-500 flex items-center justify-between gap-2">
                 <span>敵の移動 &amp; 壁バウンド</span>
-                <span className="text-xs text-red-400 font-bold">invaderX/Yを直接変更</span>
+                <span className="text-xs text-red-700 dark:text-red-400 font-bold">invaderX/Yを直接変更</span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-800 text-slate-800 dark:text-slate-200 border-l-3 border-red-500 flex items-center justify-between">
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 border-l-4 border-l-red-500 flex items-center justify-between gap-2">
                 <span>当たり判定 2重ループ</span>
-                <span className="text-xs text-red-400 font-bold">全変数が絡み合う</span>
+                <span className="text-xs text-red-700 dark:text-red-400 font-bold">全変数が絡み合う</span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-800 text-slate-800 dark:text-slate-200 border-l-3 border-red-500 flex items-center justify-between">
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 border-l-4 border-l-red-500 flex items-center justify-between gap-2">
                 <span>文字バッファ描画 &amp; Sleep</span>
-                <span className="text-xs text-red-400 font-bold">全変数を参照</span>
+                <span className="text-xs text-red-700 dark:text-red-400 font-bold">全変数を参照</span>
               </div>
             </div>
           </div>
